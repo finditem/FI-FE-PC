@@ -8,7 +8,7 @@ FI-FE(모바일 웹 리포)의 환경과 규칙을 기반으로 FI-FE-PC를 세�
 - 다국어(ko/en)를 FI-FE와 동일하게 지원한다.
 - FI-FE 파일은 로컬 작업 트리가 아니라 `git fetch` 후 `origin/develop` 기준으로 가져온다.
 - FI-FE와의 공통 코드 공유 방식(공통 패키지 분리 여부)은 보류하고, 우선 필요한 만큼 복사한다.
-- 워크플로용 GitHub App은 FI-FE의 finditem-bot을 쓰지 않고 PC 전용 App(`finditem-pc-bot`)을 새로 만든다. 생성과 연결은 나중에 처리한다.
+- 워크플로용 GitHub App은 FI-FE의 finditem-bot을 쓰지 않고 PC 전용 App(`finditem-pc-bot`)을 새로 만든다.
 - 0단계를 제외한 모든 단계는 `develop`에서 분기한 브랜치 하나와 PR 하나로 진행하고 `develop`으로 머지한다.
 - `CLAUDE.md`는 3단계에서 규칙 부분만 먼저 넣고, 스택과 구조, 코드 컨벤션 부분은 해당 코드가 들어오는 단계에서 함께 채운다. 아직 없는 코드를 가리키는 규칙이 섞이지 않게 하기 위함이다.
 
@@ -50,52 +50,53 @@ FI-FE(모바일 웹 리포)의 환경과 규칙을 기반으로 FI-FE-PC를 세�
 
 ## 4단계. GitHub 자동화 워크플로 (`chore/github-workflows`)
 
-- [ ] `.github/auto_assign.yml`, `.github/drafter-config.yml`을 가져온다.
-- [ ] 워크플로 `auto-assign`, `auto-label`, `auto-assign-issue`, `re-request-review`, `drafter`, `release-promotion`, `hotfix-sync`를 가져온다.
-- [ ] `finditem-pc-bot` 연결 후 머지한다. 연결 전에 머지하면 모든 PR에서 워크플로가 실패한다. 워크플로는 `vars.APP_ID`와 `secrets.APP_PRIVATE_KEY`만 읽으므로 FI-FE 파일을 수정 없이 그대로 쓴다.
+- [x] `.github/auto_assign.yml`, `.github/drafter-config.yml`을 가져온다.
+- [x] 워크플로 `auto-assign`, `auto-label`, `auto-assign-issue`, `re-request-review`, `drafter`, `release-promotion`, `hotfix-sync`를 가져온다.
+- [x] `finditem-pc-bot` 연결 후 머지한다. 연결 전에 머지하면 모든 PR에서 워크플로가 실패한다. 워크플로는 `vars.APP_ID`와 `secrets.APP_PRIVATE_KEY`만 읽으므로 FI-FE 파일을 수정 없이 그대로 쓴다.
 
 ## 5단계. 디자인 기반 (`chore/design-foundation`)
 
-- [ ] `src/utils/tokens/`, `src/utils/customStylePlugins/`, `src/utils/customFonts/`를 가져온다.
-- [ ] `tailwind.config.ts`, `src/app/globals.css`, 폰트를 가져온다.
-- [ ] `scripts/generate-icon-sprite.js`, 아이콘 원본, `predev`/`prebuild` 스크립트를 가져온다.
-- [ ] 토큰 클래스와 커스텀 유틸리티가 빌드에 반영되는지 확인한다.
-- [ ] `CLAUDE.md`에 스택, 코드 컨벤션(상수 분리, TSDoc, TODO 주석), React Compiler 섹션을 추가하고 `docs/tsdoc-guide.md`를 가져온다.
+- [x] `src/utils/tokens/`, `src/utils/customStylePlugins/`, `src/utils/customFonts/`를 가져온다.
+- [x] `tailwind.config.ts`, `src/app/globals.css`, 폰트를 가져온다.
+- [x] `scripts/generate-icon-sprite.js`, 아이콘 원본, `predev`/`prebuild` 스크립트를 가져온다.
+- [x] 토큰 클래스와 커스텀 유틸리티가 빌드에 반영되는지 확인한다.
+- [x] `CLAUDE.md`에 스택, 코드 컨벤션(상수 분리, TSDoc, TODO 주석), React Compiler 섹션을 추가하고 `docs/tsdoc-guide.md`를 가져온다.
 
 ## 6단계. 다국어 (`chore/i18n`)
 
-- [ ] next-intl을 설치한다.
-- [ ] `src/i18n/`, `src/messages/{ko,en}.json`(골격), `src/middleware.ts`, `src/app/[locale]/` 라우트 구조를 가져온다.
-- [ ] `eslint.config.mjs`, `eslint-rules/no-korean-literal.js`, `scripts/check-i18n-keys.js`와 관련 npm 스크립트를 가져온다.
-- [ ] `/`, `/en` 접속과 `npm run check:i18n-keys` 통과를 확인한다.
-- [ ] `.claude/skills/plan-route`를 가져온다.
-- [ ] `CLAUDE.md`에 구조, 라우트 작업 계획 섹션을 추가한다.
+- [x] next-intl을 설치한다.
+- [x] `src/i18n/`, `src/messages/{ko,en}.json`(골격), `src/middleware.ts`, `src/app/[locale]/` 라우트 구조를 가져온다.
+- [x] `eslint.config.mjs`, `eslint-rules/no-korean-literal.js`, `scripts/check-i18n-keys.js`와 관련 npm 스크립트를 가져온다.
+- [x] `/`, `/en` 접속과 `npm run check:i18n-keys` 통과를 확인한다.
+- [x] `.claude/skills/plan-route`를 가져온다.
+- [x] `CLAUDE.md`에 구조, 라우트 작업 계획 섹션을 추가한다.
 
 ## 7단계. 테스트 환경 (`test/setup`)
 
 팀 규칙에 따라 테스트 관련 작업은 `test/*` 브랜치로 분리한다.
 
-- [ ] Jest: `jest.config.js`, `jest.setup.ts`와 관련 패키지를 가져온다.
-- [ ] MSW: `src/mock/`(handlers, `data/index.ts` 골격), `public/mockServiceWorker.js`를 가져온다.
-- [ ] Playwright: `playwright.config.ts`, `tests/e2e/`를 가져온다.
-- [ ] Storybook: `.storybook/`을 가져온다.
-- [ ] 5단계에서 제외한 `Icon`의 테스트와 스토리를 가져온다.
-- [ ] 샘플 테스트로 `npm run test`, `npm run test:e2e`, `npm run storybook`이 동작하는지 확인한다.
-- [ ] `AGENTS.md`(mock 데이터 규칙)를 가져오고 `CLAUDE.md`에 검증 커맨드 섹션을 추가한다.
+- [x] Jest: `jest.config.js`, `jest.setup.ts`와 관련 패키지를 가져온다.
+- [x] MSW: `src/mock/`(handlers, `data/index.ts` 골격), `public/mockServiceWorker.js`를 가져온다.
+- [x] Playwright: `playwright.config.ts`, `tests/e2e/`를 가져온다.
+- [x] Storybook: `.storybook/`을 가져온다.
+- [x] 5단계에서 제외한 `Icon`의 테스트와 스토리를 가져온다.
+- [x] 샘플 테스트로 `npm run test`, `npm run test:e2e`, `npm run storybook`이 동작하는지 확인한다.
+- [x] `AGENTS.md`(mock 데이터 규칙)를 가져오고 `CLAUDE.md`에 검증 커맨드 섹션을 추가한다.
 
 ## 8단계. CI와 보안 스캔 (`chore/ci`)
 
-- [ ] 워크플로 `jest`, `playwright`, `chromatic`, `trufflehog`, `osv-scanner`를 가져온다.
-- [ ] secret `NEXT_PUBLIC_API_URL`, `CHROMATIC_PROJECT_TOKEN`(PC용 Chromatic 프로젝트)을 등록한다.
+- [x] 워크플로 `jest`, `playwright`, `chromatic`, `trufflehog`, `osv-scanner`를 가져온다.
+- [ ] secret `NEXT_PUBLIC_API_URL`, `CHROMATIC_PROJECT_TOKEN`(PC용 Chromatic 프로젝트)을 등록한다. `NEXT_PUBLIC_API_URL`은 쓰는 코드가 없어 지금은 비어 있어도 CI가 통과하고, `CHROMATIC_PROJECT_TOKEN`이 없으면 `🎨 design` 라벨이 붙은 PR의 Chromatic 작업만 실패한다.
 
 ## 9단계. 배포 흐름 검증
 
 - [ ] Vercel에 PC 프로젝트를 연결하고 환경 변수를 등록한다.
 - [ ] 도메인 구성: PC(이 리포)는 `www.finditem.kr`, 모바일(FI-FE)은 `m.finditem.kr`을 쓴다. PC에 실제 화면이 생기기 전에 도메인을 옮기면 운영 주소에 빈 페이지가 뜨므로, 전환은 PC 첫 화면들이 준비된 뒤 FI-FE 팀과 함께 진행한다.
   - [ ] FI-FE의 `PRODUCTION_HOST`를 `m.finditem.kr`로 바꾸고, 메타데이터, 사이트맵, 소셜 로그인 리다이렉트 등 `www.finditem.kr`을 가리키는 곳을 함께 옮긴다.
-  - [ ] 기기에 맞는 도메인으로 보내는 리다이렉트(PC 주소로 들어온 모바일 기기는 `m.finditem.kr`로, 그 반대도 마찬가지)를 정한다.
+  - [ ] 기기에 맞는 도메인으로 보내는 리다이렉트(PC 주소로 들어온 모바일 기기는 `m.finditem.kr`로, 그 반대도 마찬가지)를 정한다. 검색 크롤러와 카카오톡 공유 크롤러는 리다이렉트하지 않고, 사용자가 직접 다른 버전을 고를 수 있게 쿠키로 선택을 기억한다. 경로가 두 리포에서 다르면 대응하는 경로로 보내야 하므로 리다이렉트 전에 경로 매핑을 정한다.
+  - [ ] 카카오, 애플 로그인 콘솔에 PC 도메인의 리다이렉트 주소를 추가한다.
   - [ ] Vercel에서 `www.finditem.kr`을 PC 프로젝트로, `m.finditem.kr`을 FI-FE 프로젝트로 연결한다.
-- [ ] FI-FE처럼 `src/constants/PRODUCTION_HOST.ts`(`www.finditem.kr`), 운영 외 호스트의 `X-Robots-Tag: noindex` 헤더(`next.config.ts`), `src/app/robots.ts`를 가져온다.
+- [x] FI-FE처럼 `src/constants/PRODUCTION_HOST.ts`(`www.finditem.kr`), 운영 외 호스트의 `X-Robots-Tag: noindex` 헤더(`next.config.ts`), `src/app/robots.ts`를 가져온다.
 - [ ] FI-FE와 동일하게 `develop`(최신 base 기준 검사), `release` Ruleset에 `Vercel` 필수 상태 검사를 추가한다.
 - [ ] `develop` 머지 → release PR 자동 생성 → `release` 머지 → `main` 머지 → 릴리즈 초안 생성까지 전체 흐름을 한 번 실행해 확인한다.
 
@@ -135,9 +136,9 @@ FI-FE(모바일 웹 리포)의 환경과 규칙을 기반으로 FI-FE-PC를 세�
 
 ## 외부 의존 항목
 
-| 항목                                                                                                                                       | 영향받는 단계          |
-| ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- |
-| `finditem-pc-bot` App 생성(Contents, Pull requests, Issues 쓰기 권한, Webhook 비활성화)과 FI-FE-PC 설치, `APP_ID`와 `APP_PRIVATE_KEY` 등록 | 4단계 머지             |
-| `.env.local` 실제 값                                                                                                                       | 데이터와 상태 레이어   |
-| Sentry, Chromatic 프로젝트 결정과 토큰                                                                                                     | 8단계, 모니터링과 분석 |
-| Vercel 프로젝트 연결                                                                                                                       | 9단계                  |
+| 항목                                                                                                                                              | 영향받는 단계          |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `finditem-pc-bot` App 생성(Contents, Pull requests, Issues 쓰기 권한, Webhook 비활성화)과 FI-FE-PC 설치, `APP_ID`와 `APP_PRIVATE_KEY` 등록 (완료) | 4단계 머지             |
+| `.env.local` 실제 값                                                                                                                              | 데이터와 상태 레이어   |
+| Sentry, Chromatic 프로젝트 결정과 토큰                                                                                                            | 8단계, 모니터링과 분석 |
+| Vercel 프로젝트 연결                                                                                                                              | 9단계                  |
