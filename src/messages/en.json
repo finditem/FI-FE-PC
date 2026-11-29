@@ -5,5 +5,33 @@
     "description": "The fastest, easiest lost-and-found center. From police lost-and-found reports to items nearby, check them all on the map!",
     "ogAlt": "finditem!",
     "siteName": "finditem!"
+  },
+  "LoginLayout": {
+    "title": "Log In",
+    "description": "Log in to your finditem account to search for lost items and share what you've found."
+  },
+  "Login": {
+    "heading": "Log in to finditem!",
+    "kakaoAriaLabel": "Login with Kakao",
+    "kakaoButton": "Login with Kakao",
+    "appleAriaLabel": "Sign in with Apple",
+    "appleButton": "Sign in with Apple",
+    "recentLogin": "Last used",
+    "divider": "Or",
+    "emailAriaLabel": "Log in",
+    "emailButton": "Log in with email",
+    "createAccount": "Create account",
+    "languageLabel": "Language",
+    "languageAriaLabel": "Select language"
+  },
+  "LogoLink": {
+    "homeAriaLabel": "Go to home",
+    "logoIconTitle": "Logo",
+    "brandName": "finditem!",
+    "slogan": "Location-based lost and found matching"
+  },
+  "LanguageSwitcher": {
+    "ko": "한국어",
+    "en": "English"
   }
 }

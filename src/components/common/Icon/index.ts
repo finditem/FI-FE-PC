@@ -50,6 +50,8 @@ export const iconImports = {
   NoWithdrawalAdmin: () => import("@/assets/no-withdrawal-admin.svg"),
   Marker: () => import("@/assets/marker.svg"),
   NoPublicDataSearch: () => import("@/assets/no-public-data-search.svg"),
+  // filter와 mask를 써서 <use> 클로닝 시 그림자와 테두리가 깨지지 않도록 스프라이트에서 제외합니다.
+  RecentLoginBubble: () => import("@/assets/recent-login-bubble.svg"),
 } satisfies Record<string, IconImporter>;
 
 export type IconName = SpriteIconName | keyof typeof iconImports;
