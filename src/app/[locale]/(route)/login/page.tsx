@@ -86,9 +86,9 @@ const page = () => {
           <div className="flex w-full flex-col items-center gap-2">
             {/* divider 구분선 */}
             <div className="flex h-4 w-full items-center gap-4">
-              <span className="h-px flex-1 bg-flatGray-100" aria-hidden={true} />
+              <span className="flex-1 border-t border-divider-default" aria-hidden={true} />
               <span className="text-caption1-medium text-layout-body-default">{t("divider")}</span>
-              <span className="h-px flex-1 bg-flatGray-100" aria-hidden={true} />
+              <span className="flex-1 border-t border-divider-default" aria-hidden={true} />
             </div>
 
             {/* 이메일 로그인 및 회원가입 */}

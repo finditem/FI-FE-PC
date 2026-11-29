@@ -40,7 +40,7 @@ const LanguageDropdown = () => {
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           onClick={toggleDropdown}
-          className="h-12 gap-2 rounded-[10px] border border-neutral-normal-default bg-white px-5 text-body1-semibold text-neutral-normal-default flex-center"
+          className="h-12 gap-2 rounded-[10px] border border-neutral-normal-default bg-white px-[19px] text-body1-semibold text-neutral-normal-default flex-center"
         >
           {locale === routing.defaultLocale ? t("languageLabel") : tLanguage(locale)}
           <Icon name="ChevronDown" size={20} className={cn(isOpen && "rotate-180")} />
