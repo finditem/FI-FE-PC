@@ -140,5 +140,8 @@
   "MypageContentPolicy": "mypage-content-policy",
   "LogoNameChatgil": "logo-name-chatgil",
   "ChevronDown": "chevron-down",
-  "XCircleFilled": "x-circle-filled"
+  "XCircleFilled": "x-circle-filled",
+  "ArrowLeft": "arrow-left",
+  "ChevronRight": "chevron-right",
+  "X01": "x-01"
 }

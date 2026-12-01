@@ -61,5 +61,75 @@
   },
   "DeleteButton": {
     "ariaLabel": "입력값 전체 삭제"
+  },
+  "SignUpLayout": {
+    "title": "회원가입",
+    "description": "찾길 계정을 만들어 분실물을 찾고 습득물을 공유해 보세요."
+  },
+  "SignUpField": {
+    "title": "회원가입",
+    "nextAriaLabel": "다음 버튼",
+    "next": "다음"
+  },
+  "SignUpItem": {
+    "emailRequired": "이메일을 입력해 주세요.",
+    "emailInvalid": "이메일 형식을 입력해 주세요.",
+    "emailAuthRequired": "이메일 인증이 필요해요.",
+    "passwordRequired": "비밀번호를 입력해 주세요.",
+    "passwordInvalid": "대문자/소문자/숫자/특수 문자 포함 8자리 이상을 입력해 주세요.",
+    "passwordMismatch": "비밀번호가 일치하지 않습니다.",
+    "nicknameRequired": "닉네임을 입력해 주세요.",
+    "nicknameInvalidChars": "자음·모음 및 특수문자는 입력할 수 없습니다.",
+    "nicknameLength": "2~10자 사이의 닉네임을 입력해 주세요."
+  },
+  "SignUpInputConfig": {
+    "emailPlaceholder": "이메일을 입력해 주세요.",
+    "emailLabel": "아이디(이메일)",
+    "emailBtnLabel": "인증번호 발송",
+    "emailAuthPlaceholder": "인증번호를 입력해 주세요.",
+    "emailAuthBtnLabel": "인증번호 확인",
+    "emailAuthSuccessMessage": "인증되었습니다.",
+    "emailAuthLabel": "이메일 인증",
+    "passwordPlaceholder": "비밀번호를 입력해 주세요.",
+    "passwordRule": "8~16자리, 대문자/소문자/숫자/특수 문자 포함",
+    "passwordSuccessMessage": "대문자/소문자/숫자/특수 문자 포함 8~16자리 사이",
+    "passwordLabel": "비밀번호",
+    "passwordConfirmPlaceholder": "비밀번호를 한 번 더 입력해 주세요.",
+    "passwordConfirmSuccessMessage": "비밀번호가 일치합니다.",
+    "passwordConfirmLabel": "비밀번호 확인",
+    "nicknamePlaceholder": "닉네임을 입력해 주세요.",
+    "nicknameBtnLabel": "중복 확인",
+    "nicknameRule": "2~10자, 특수문자/금칙어 제한",
+    "nicknameSuccessMessage": "사용할 수 있는 닉네임입니다.",
+    "nicknameLabel": "닉네임"
+  },
+  "RoutingGard": {
+    "invalidAccess": "잘못된 접근이에요"
+  },
+  "TermsAgreement": {
+    "defaultTitle": "회원가입",
+    "descriptionLine1": "서비스 이용을 위해",
+    "descriptionLine2": "약관 동의가 필요합니다.",
+    "selectAll": "약관 전체 동의",
+    "submit": "가입 완료",
+    "prev": "이전으로",
+    "openDetail": "{term} 전문 보기"
+  },
+  "TermsConfig": {
+    "over14Age": "만 14세 이상입니다. (필수)",
+    "privacyPolicyAgreed": "개인정보 수집 및 이용 동의 (필수)",
+    "termsOfServiceAgreed": "이용 약관 동의 (필수)",
+    "marketingConsent": "마케팅 수신 동의 (선택)",
+    "contentPolicyAgreed": "콘텐츠 활용 동의 (선택)"
+  },
+  "TermsModal": {
+    "title": {
+      "privacyPolicyAgreed": "개인정보 수집 및 이용 동의",
+      "termsOfServiceAgreed": "이용 약관 동의",
+      "marketingConsent": "마케팅 수신 동의",
+      "contentPolicyAgreed": "콘텐츠 활용 동의"
+    },
+    "close": "닫기",
+    "agree": "동의"
   }
 }

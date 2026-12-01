@@ -11,6 +11,7 @@ import Caption from "../_internal/Caption/Caption";
 import Counter from "../_internal/Counter/Counter";
 import { useFormInput } from "../_internal/_hooks/useFormInput";
 import Button from "../../Buttons/Button/Button";
+import { BASE_STYLES, VARIANT_STYLES } from "../../Buttons/Button/constantButton";
 import Icon from "../../Icon/Icon";
 
 /**
@@ -50,6 +51,8 @@ export interface InputTextProps {
   inputOption: InputType;
   /** 필드 상단에 표시될 라벨 */
   label?: string;
+  /** 라벨 글꼴 클래스. 화면마다 라벨 크기가 달라 바꿀 수 있게 둡니다. (default: 'text-body2-medium') */
+  labelStyle?: string;
   /** 우측 결합 버튼 설정 객체 */
   btnOption?: InputButtonType;
   /** 하단 안내 문구 설정 객체 */
@@ -129,6 +132,7 @@ const BASE_INPUT_STYLE = cn(
 const InputText = ({
   inputOption = { name: "" },
   label,
+  labelStyle,
   btnOption = {},
   caption = {},
 }: InputTextProps) => {
@@ -173,7 +177,11 @@ const InputText = ({
         name={name}
         label={label}
         required={!!validation?.required}
-        className="flex items-center px-1 text-body1-medium text-layout-header-default"
+        // 기본 글꼴과 labelStyle이 함께 붙으면 CSS 순서에 따라 기본 글꼴이 이길 수 있어 하나만 붙인다.
+        className={cn(
+          "flex items-center px-1 text-layout-header-default",
+          labelStyle ?? "text-body2-medium"
+        )}
       />
 
       <div className="flex w-full flex-row gap-2">
@@ -226,13 +234,18 @@ const InputText = ({
 
         {/* with Button */}
         {btnLabel && (
+          // Button의 big 크기(44px)와 높이 클래스가 충돌하지 않도록 기본 스타일을 끄고 Figma 높이(48px)로 직접 맞춘다.
           <Button
             variant="outlined"
             type={btnType}
             onClick={() => btnOnClick?.(isValue)}
             disabled={disabled}
-            size="big"
-            className="flex h-11 w-fit flex-shrink-0 whitespace-nowrap px-5 py-[10px]"
+            ignoreBase
+            className={cn(
+              BASE_STYLES,
+              VARIANT_STYLES.outlined.base,
+              "h-12 w-fit flex-shrink-0 whitespace-nowrap px-5 text-body1-semibold"
+            )}
             {...restBtnOption}
           >
             {btnLabel}
@@ -242,7 +255,7 @@ const InputText = ({
 
       {/* caption: 안내할 내용이 없으면 그리지 않아 입력칸 아래 여백이 생기지 않게 한다. */}
       {hasCaption && (
-        <div className="flex w-full justify-between text-caption1-regular text-layout-body-default">
+        <div className="flex w-full justify-between px-1 text-caption1-regular text-layout-body-default">
           <Caption
             isSuccess={isSuccess}
             successMessage={successMessage}
@@ -257,7 +270,8 @@ const InputText = ({
           {/* timer */}
           {timer && timer > 0 && (
             <time className="text-caption1-regular text-brand-normal-default">
-              {Math.floor(timer / 60)}:{String(timer % 60).padStart(2, "0")}
+              {String(Math.floor(timer / 60)).padStart(2, "0")}:
+              {String(timer % 60).padStart(2, "0")}
             </time>
           )}
         </div>
