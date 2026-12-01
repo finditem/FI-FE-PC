@@ -16,14 +16,6 @@ interface TermsModalProps {
   onClose: () => void;
 }
 
-// 약관 본문 스크롤바를 Figma처럼 왼쪽 구분선이 있는 14px 트랙과 9px 회색 막대로 그린다.
-const SCROLLBAR_STYLE = cn(
-  "[&::-webkit-scrollbar]:w-[14px]",
-  "[&::-webkit-scrollbar-track]:border-l [&::-webkit-scrollbar-track]:border-labelsVibrant-quaternary",
-  "[&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-labelsVibrant-quaternary [&::-webkit-scrollbar-thumb]:bg-clip-padding",
-  "[&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-[rgba(0,0,0,0)] [&::-webkit-scrollbar-thumb]:border-l-[2px] [&::-webkit-scrollbar-thumb]:border-r-[3px]"
-);
-
 /**
  * 회원가입 약관 동의 화면에서 약관 전문을 보여 주는 모달입니다.
  *
@@ -94,12 +86,7 @@ const TermsModal = ({ termName, onAgree, onClose }: TermsModalProps) => {
             </button>
           </header>
 
-          <div
-            className={cn(
-              "max-h-[624px] min-h-0 flex-1 overflow-y-auto pb-6 pr-12 text-body2-regular text-layout-body-default",
-              SCROLLBAR_STYLE
-            )}
-          >
+          <div className="max-h-[624px] min-h-0 flex-1 overflow-y-auto pb-6 pr-12 text-body2-regular text-layout-body-default pc-scrollbar">
             {term.content.split("\n").map((line, index) => (
               <p
                 key={index}
