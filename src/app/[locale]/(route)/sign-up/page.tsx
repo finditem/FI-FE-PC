@@ -14,13 +14,14 @@ const Page = () => {
   });
 
   return (
-    <main className="flex min-h-screen w-full flex-col">
+    // 루트 레이아웃이 이미 <main>으로 감싸므로 여기서는 <div>로 둔다.
+    <div className="flex min-h-screen w-full flex-col">
       <Suspense fallback="">
         <FormProvider {...methods}>
           <SignUpContainer />
         </FormProvider>
       </Suspense>
-    </main>
+    </div>
   );
 };
 
