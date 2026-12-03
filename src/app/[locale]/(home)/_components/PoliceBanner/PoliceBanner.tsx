@@ -23,10 +23,7 @@ const PoliceBanner = () => {
   return (
     <section className="flex h-[177px] w-full flex-col justify-center gap-5 rounded-2xl px-6 py-[11px] bg-fill-accent-foundItem">
       <div className="flex items-center gap-5">
-        <div className="flex h-16 w-[72px] flex-col items-center">
-          <Image src="/main/police-emblem.png" alt="" width={46} height={45} />
-          <Image src="/main/police-wordmark.png" alt={t("logoAlt")} width={72} height={20} />
-        </div>
+        <Image src="/main/police-logo.png" alt={t("logoAlt")} width={72} height={65} />
         <div className="flex flex-col gap-0.5">
           <h2 className="text-h2-bold leading-[30px] tracking-[-0.3px] text-labelsVibrant-primary">
             {t("title")}

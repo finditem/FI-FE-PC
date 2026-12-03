@@ -17,6 +17,7 @@ const STATUS_LABEL_KEY = {
  *
  * @remarks
  * - 팝업은 달력 아이콘과 운영 기간을, 카페·맛집은 시계 아이콘과 운영 시간을 보여 줍니다.
+ * - 장소 정보 마커와 시계는 Figma에서 PNG 2배로 내보낸 이미지를 씁니다.
  * - 찜 버튼은 아직 API가 없어 누름 상태만 표시합니다.
  *
  * @author suhyeon
@@ -71,11 +72,15 @@ const HomePlaceCard = ({ place }: { place: HomePlace }) => {
         </div>
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1 whitespace-nowrap text-body2-regular text-layout-header-default">
-            <Icon name="PlaceMarker" size={20} />
+            <Image src="/main/place-marker.png" alt="" width={20} height={20} />
             {t("distance", { station, distance: stationDistanceMeters })}
           </span>
           <span className="flex items-center gap-1 whitespace-nowrap text-body2-medium text-labelsVibrant-primary">
-            <Icon name={type === "POPUP" ? "PlaceCalendar" : "PlaceClock"} size={20} />
+            {type === "POPUP" ? (
+              <Icon name="PlaceCalendar" size={20} />
+            ) : (
+              <Image src="/main/place-stopwatch.png" alt="" width={20} height={20} />
+            )}
             {schedule}
           </span>
         </div>
