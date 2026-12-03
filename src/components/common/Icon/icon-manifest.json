@@ -138,5 +138,7 @@
   "MypageServiceTerms": "mypage-service-terms",
   "MypageMarketingTerms": "mypage-marketing-terms",
   "MypageContentPolicy": "mypage-content-policy",
-  "LogoNameChatgil": "logo-name-chatgil"
+  "LogoNameChatgil": "logo-name-chatgil",
+  "ChevronDown": "chevron-down",
+  "XCircleFilled": "x-circle-filled"
 }
