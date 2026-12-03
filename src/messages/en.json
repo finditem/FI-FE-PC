@@ -33,5 +33,33 @@
   "LanguageSwitcher": {
     "ko": "한국어",
     "en": "English"
+  },
+  "EmailLoginPage": {
+    "srHeading": "Email login"
+  },
+  "EmailLoginForm": {
+    "legend": "Enter your login details",
+    "rememberId": "Remember me",
+    "submit": "Log in",
+    "troubleLoggingIn": "Having trouble logging in?",
+    "findPassword": "Forgot password",
+    "signUp": "Sign up"
+  },
+  "EmailLoginConfig": {
+    "emailLabel": "Email",
+    "emailPlaceholder": "Enter your email",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password"
+  },
+  "InputText": {
+    "hidePassword": "Hide password",
+    "showPassword": "Show password"
+  },
+  "CheckBox": {
+    "checked": "Checked",
+    "unchecked": "Unchecked"
+  },
+  "DeleteButton": {
+    "ariaLabel": "Clear input"
   }
 }
