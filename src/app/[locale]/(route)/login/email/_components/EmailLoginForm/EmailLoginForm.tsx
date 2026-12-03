@@ -28,7 +28,7 @@ const EmailLoginForm = () => {
           <fieldset className="flex w-full flex-col gap-4">
             <legend className="sr-only">{t("legend")}</legend>
             {emailLoginConfig.map((item) => (
-              <InputText key={item.inputOption.name} {...item} />
+              <InputText key={item.inputOption.name} {...item} labelStyle="text-body1-medium" />
             ))}
 
             {/* 체크박스 */}
