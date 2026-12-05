@@ -1,0 +1,43 @@
+# (home) 작업 계획
+
+## 메인홈 레이아웃과 정적 UI 퍼블리싱 (PC)
+
+Figma(🎨 Desktop > 메인홈): https://www.figma.com/design/BnMhrCOz7goLFef2jr8Zpf/찾길-v2.0?node-id=19234-13352
+
+공통 헤더, 왼쪽 패널(분실/발견 등록 카드, 동네 분실물 보관함, 경찰청 배너, 동네 장소)과 오른쪽 지도 영역의 자리를 만든다. 게시글·장소 API, 네이버 지도, 검색, 찜, 경찰청 유실물 화면은 데이터 레이어와 지도 설정이 필요해 이번 범위에서 제외하고, 카드 목록은 `src/mock/data`의 mock 데이터로 그린다.
+
+### 공통 코드
+
+- [x] 아이콘(헤더 로고, 알림, 마이페이지, 번역, 원형 화살표, 긴 화살표, 장소 찜)과 이미지(분실·발견 일러스트, 경찰청 로고, 국기)를 추가한다.
+- [x] 래스터 이미지(분실·발견 일러스트, 경찰청 로고, 국기, 장소 정보 마커, 시계)는 Talk to Figma로 노드를 PNG 2배 내보내기한 뒤 무손실 WebP로 바꿔 `public/main`, `public/header`에 둔다.
+- [x] `pc-scrollbar` 유틸리티: 회원가입 약관 모달과 홈 패널이 함께 쓰는 Figma 스크롤바
+- [x] `src/components/layout/Header`: 로고, 탭(홈/게시글 목록/채팅), 검색창, 언어 선택 메뉴, 알림, 마이페이지
+- [x] `src/mock/data/home.data.ts`: 동네 분실물 6개, 동네 장소 3개
+
+### 라우트
+
+- [x] `layout.tsx`, `page.tsx`: 헤더 아래 왼쪽 패널(634px, 스크롤)과 지도 영역으로 나눈다. 기존 `[locale]/page.tsx` 자리 표시 화면을 대체한다.
+- [x] `_components/LostFindActions`: 분실했어요, 발견했어요 카드
+- [x] `_components/NeighborhoodItemSection`, `_components/HomeItemCard`: 동네 분실물 보관함 제목, 더보기, 카드 3열
+- [x] `_components/PoliceBanner`: 경찰청 분실물 배너와 버튼
+- [x] `_components/NeighborhoodPlaceSection`, `_components/HomePlaceCard`: 제목, 종류 필터 칩, 장소 카드 가로 스크롤, 다음 버튼
+- [x] `_components/HomeMapArea`: 지도 자리
+
+### 번역
+
+- [x] 네임스페이스 정하기: `Header`, `HeaderLanguageMenu`, `LostFindActions`, `NeighborhoodItemSection`, `HomeItemCard`, `PoliceBanner`, `NeighborhoodPlaceSection`, `HomePlaceCard`, `HomeMapArea`
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+
+### 검증
+
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 헤더와 왼쪽 패널을 Figma 값과 비교 (위치, 크기, 색, 글꼴)
+
+### 후속 작업 (별도 PR)
+
+- [ ] 네이버 지도, 핀, 지도 위 필터 칩, 내 위치·확대 버튼
+- [ ] 게시글·장소 API 연동으로 mock 데이터 교체, 빈 화면과 로딩 상태
+- [ ] 헤더 검색(최근 검색, 자동 완성), 알림·마이페이지 연결, 로그인 상태별 헤더
+- [ ] `test/home`: 헤더와 홈 섹션 테스트, 스토리

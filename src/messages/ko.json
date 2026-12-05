@@ -131,5 +131,78 @@
     },
     "close": "닫기",
     "agree": "동의"
+  },
+  "Header": {
+    "homeAriaLabel": "찾길 홈으로 이동",
+    "navAriaLabel": "주요 메뉴",
+    "home": "홈",
+    "list": "게시글 목록",
+    "chat": "채팅",
+    "searchLabel": "위치 검색",
+    "searchPlaceholder": "이 동네 어디서 잃어버리셨나요?",
+    "alertAriaLabel": "알림",
+    "mypageAriaLabel": "마이페이지"
+  },
+  "HeaderLanguageMenu": {
+    "ariaLabel": "언어 선택: {language}",
+    "listAriaLabel": "언어 목록"
+  },
+  "LostFindActions": {
+    "lostTitle": "분실했어요",
+    "foundTitle": "발견했어요",
+    "lostSubtitle": "물건을 등록하고\n찾아보세요",
+    "foundSubtitle": "물건을 등록하고\n주인을 찾아주세요",
+    "lostAriaLabel": "분실했어요 글쓰기 페이지로 이동",
+    "foundAriaLabel": "발견했어요 글쓰기 페이지로 이동"
+  },
+  "NeighborhoodItemSection": {
+    "title": "동네 분실물 보관함",
+    "more": "더보기"
+  },
+  "HomeItemCard": {
+    "thumbnailAlt": "{title} 사진",
+    "postType": {
+      "LOST": "분실",
+      "FOUND": "발견"
+    },
+    "category": {
+      "ELECTRONICS": "전자기기",
+      "WALLET": "지갑",
+      "ID_CARD": "신분증",
+      "JEWELRY": "귀금속",
+      "BAG": "가방",
+      "CARD": "카드",
+      "ETC": "기타"
+    }
+  },
+  "PoliceBanner": {
+    "logoAlt": "경찰민원24 로고",
+    "title": "경찰청 분실물도 확인해요",
+    "subtitle": "찾길에서 한번에 모아봤어요",
+    "button": "경찰청 유실물 보기"
+  },
+  "NeighborhoodPlaceSection": {
+    "title": "찾는 동안 동네 구경하실래요?",
+    "subtitle": "분실 장소 근처의 팝업과 카페를 모았어요.",
+    "filterAriaLabel": "장소 종류",
+    "filter": {
+      "ALL": "모두보기",
+      "POPUP": "팝업",
+      "CAFE": "카페",
+      "RESTAURANT": "맛집"
+    },
+    "nextAriaLabel": "다음 장소 보기"
+  },
+  "HomePlaceCard": {
+    "statusOpen": "운영중",
+    "statusUpcoming": "오픈 예정",
+    "statusBreakTime": "브레이크 타임",
+    "statusClosed": "영업 종료",
+    "favoriteAriaLabel": "{name} 찜하기",
+    "distance": "{station} {distance}m"
+  },
+  "HomeMapArea": {
+    "ariaLabel": "지도",
+    "placeholder": "지도가 표시될 영역이에요."
   }
 }

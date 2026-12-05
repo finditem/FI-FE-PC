@@ -131,5 +131,78 @@
     },
     "close": "Close",
     "agree": "Agree"
+  },
+  "Header": {
+    "homeAriaLabel": "Go to finditem home",
+    "navAriaLabel": "Main menu",
+    "home": "Home",
+    "list": "Posts",
+    "chat": "Chat",
+    "searchLabel": "Search location",
+    "searchPlaceholder": "Where in this area did you lose it?",
+    "alertAriaLabel": "Notifications",
+    "mypageAriaLabel": "My page"
+  },
+  "HeaderLanguageMenu": {
+    "ariaLabel": "Select language: {language}",
+    "listAriaLabel": "Languages"
+  },
+  "LostFindActions": {
+    "lostTitle": "I lost it",
+    "foundTitle": "I found it",
+    "lostSubtitle": "Post it and\nstart searching",
+    "foundSubtitle": "Post it and\nfind its owner",
+    "lostAriaLabel": "Go to the lost item post form",
+    "foundAriaLabel": "Go to the found item post form"
+  },
+  "NeighborhoodItemSection": {
+    "title": "Lost & found nearby",
+    "more": "See more"
+  },
+  "HomeItemCard": {
+    "thumbnailAlt": "Photo of {title}",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
+  "PoliceBanner": {
+    "logoAlt": "Korean National Police Agency Lost & Found logo",
+    "title": "Police lost & found, too",
+    "subtitle": "All gathered on finditem",
+    "button": "View police lost & found"
+  },
+  "NeighborhoodPlaceSection": {
+    "title": "Explore the neighborhood while you wait?",
+    "subtitle": "Pop-ups and cafes near where items were lost.",
+    "filterAriaLabel": "Place type",
+    "filter": {
+      "ALL": "All",
+      "POPUP": "Pop-up",
+      "CAFE": "Cafe",
+      "RESTAURANT": "Restaurant"
+    },
+    "nextAriaLabel": "Show next place"
+  },
+  "HomePlaceCard": {
+    "statusOpen": "Open now",
+    "statusUpcoming": "Opening soon",
+    "statusBreakTime": "On break",
+    "statusClosed": "Closed",
+    "favoriteAriaLabel": "Add {name} to favorites",
+    "distance": "{distance}m from {station}"
+  },
+  "HomeMapArea": {
+    "ariaLabel": "Map",
+    "placeholder": "The map will appear here."
   }
 }
