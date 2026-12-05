@@ -75,7 +75,7 @@ const LanguageMenu = () => {
                 index > 0 && "border-t border-white"
               )}
             >
-              <Image src={`/header/flag-${option}.png`} alt="" width={24} height={24} />
+              <Image src={`/header/flag-${option}.webp`} alt="" width={24} height={24} />
               {tLanguage(option)}
             </button>
           ))}

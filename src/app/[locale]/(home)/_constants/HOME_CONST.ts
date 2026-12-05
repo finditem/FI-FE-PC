@@ -6,7 +6,7 @@ export const LOST_FIND_ACTIONS = [
   {
     type: "lost",
     href: "/write/post?type=lost",
-    image: { src: "/main/home-lost-action.png", width: 71, height: 65 },
+    image: { src: "/main/home-lost-action.webp", width: 71, height: 65 },
     // Figma `gradient/bg/cta/lost`, `gradient/bg/cta/found`는 대응하는 토큰이 없어 값을 그대로 쓴다.
     cardClassName: "bg-[linear-gradient(128.76deg,#fdf1ed_31.83%,#fdefeb_40.51%,#ffd6c8_182.19%)]",
     subtitleClassName: "text-[#907b74]",
@@ -14,7 +14,7 @@ export const LOST_FIND_ACTIONS = [
   {
     type: "found",
     href: "/write/post?type=find",
-    image: { src: "/main/home-found-action.png", width: 68, height: 50 },
+    image: { src: "/main/home-found-action.webp", width: 68, height: 50 },
     cardClassName: "bg-[linear-gradient(128.29deg,#ebfbf1_32.03%,#c4f5d6_101.49%)]",
     subtitleClassName: "text-[#54695c]",
   },
