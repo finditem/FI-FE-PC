@@ -61,5 +61,75 @@
   },
   "DeleteButton": {
     "ariaLabel": "Clear input"
+  },
+  "SignUpLayout": {
+    "title": "Sign Up",
+    "description": "Create a finditem account to search for lost items and share what you've found."
+  },
+  "SignUpField": {
+    "title": "Sign Up",
+    "nextAriaLabel": "Next",
+    "next": "Next"
+  },
+  "SignUpItem": {
+    "emailRequired": "Please enter your email.",
+    "emailInvalid": "Please enter a valid email address.",
+    "emailAuthRequired": "Email verification is required.",
+    "passwordRequired": "Please enter your password.",
+    "passwordInvalid": "Use at least 8 characters with uppercase, lowercase, a number, and a special character.",
+    "passwordMismatch": "Passwords don't match.",
+    "nicknameRequired": "Please enter a nickname.",
+    "nicknameInvalidChars": "Nicknames can't contain special characters.",
+    "nicknameLength": "Nicknames must be 2-10 characters."
+  },
+  "SignUpInputConfig": {
+    "emailPlaceholder": "Enter your email",
+    "emailLabel": "Email",
+    "emailBtnLabel": "Send code",
+    "emailAuthPlaceholder": "Enter verification code",
+    "emailAuthBtnLabel": "Verify code",
+    "emailAuthSuccessMessage": "Verified.",
+    "emailAuthLabel": "Email Verification",
+    "passwordPlaceholder": "Enter your password",
+    "passwordRule": "8-16 characters, with uppercase, lowercase, a number, and a special character",
+    "passwordSuccessMessage": "8-16 chars with uppercase, lowercase, numbers, and symbols",
+    "passwordLabel": "Password",
+    "passwordConfirmPlaceholder": "Re-enter your password",
+    "passwordConfirmSuccessMessage": "Passwords match.",
+    "passwordConfirmLabel": "Confirm Password",
+    "nicknamePlaceholder": "Enter a nickname",
+    "nicknameBtnLabel": "Check availability",
+    "nicknameRule": "2-10 characters, no special characters or banned words",
+    "nicknameSuccessMessage": "This nickname is available.",
+    "nicknameLabel": "Nickname"
+  },
+  "RoutingGard": {
+    "invalidAccess": "Invalid access"
+  },
+  "TermsAgreement": {
+    "defaultTitle": "Sign up",
+    "descriptionLine1": "Please review and agree to",
+    "descriptionLine2": "the terms to continue.",
+    "selectAll": "Agree to all",
+    "submit": "Complete sign up",
+    "prev": "Back",
+    "openDetail": "View full {term}"
+  },
+  "TermsConfig": {
+    "over14Age": "I'm 14 or older (required)",
+    "privacyPolicyAgreed": "Privacy policy (required)",
+    "termsOfServiceAgreed": "Terms of service (required)",
+    "marketingConsent": "Marketing communications (optional)",
+    "contentPolicyAgreed": "Content policy (optional)"
+  },
+  "TermsModal": {
+    "title": {
+      "privacyPolicyAgreed": "Privacy policy",
+      "termsOfServiceAgreed": "Terms of service",
+      "marketingConsent": "Marketing communications",
+      "contentPolicyAgreed": "Content policy"
+    },
+    "close": "Close",
+    "agree": "Agree"
   }
 }
