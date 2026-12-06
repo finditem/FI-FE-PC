@@ -1,0 +1,208 @@
+{
+  "Metadata": {
+    "title": "Find lost items near you, finditem!",
+    "titleTemplate": "%s | finditem!",
+    "description": "The fastest, easiest lost-and-found center. From police lost-and-found reports to items nearby, check them all on the map!",
+    "ogAlt": "finditem!",
+    "siteName": "finditem!"
+  },
+  "LoginLayout": {
+    "title": "Log In",
+    "description": "Log in to your finditem account to search for lost items and share what you've found."
+  },
+  "Login": {
+    "heading": "Log in to finditem!",
+    "kakaoAriaLabel": "Login with Kakao",
+    "kakaoButton": "Login with Kakao",
+    "appleAriaLabel": "Sign in with Apple",
+    "appleButton": "Sign in with Apple",
+    "recentLogin": "Last used",
+    "divider": "Or",
+    "emailAriaLabel": "Log in",
+    "emailButton": "Log in with email",
+    "createAccount": "Create account",
+    "languageLabel": "Language",
+    "languageAriaLabel": "Select language"
+  },
+  "LogoLink": {
+    "homeAriaLabel": "Go to home",
+    "logoIconTitle": "Logo",
+    "brandName": "finditem!",
+    "slogan": "Location-based lost and found matching"
+  },
+  "LanguageSwitcher": {
+    "ko": "한국어",
+    "en": "English"
+  },
+  "EmailLoginPage": {
+    "srHeading": "Email login"
+  },
+  "EmailLoginForm": {
+    "legend": "Enter your login details",
+    "rememberId": "Remember me",
+    "submit": "Log in",
+    "troubleLoggingIn": "Having trouble logging in?",
+    "findPassword": "Forgot password",
+    "signUp": "Sign up"
+  },
+  "EmailLoginConfig": {
+    "emailLabel": "Email",
+    "emailPlaceholder": "Enter your email",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password"
+  },
+  "InputText": {
+    "hidePassword": "Hide password",
+    "showPassword": "Show password"
+  },
+  "CheckBox": {
+    "checked": "Checked",
+    "unchecked": "Unchecked"
+  },
+  "DeleteButton": {
+    "ariaLabel": "Clear input"
+  },
+  "SignUpLayout": {
+    "title": "Sign Up",
+    "description": "Create a finditem account to search for lost items and share what you've found."
+  },
+  "SignUpField": {
+    "title": "Sign Up",
+    "nextAriaLabel": "Next",
+    "next": "Next"
+  },
+  "SignUpItem": {
+    "emailRequired": "Please enter your email.",
+    "emailInvalid": "Please enter a valid email address.",
+    "emailAuthRequired": "Email verification is required.",
+    "passwordRequired": "Please enter your password.",
+    "passwordInvalid": "Use at least 8 characters with uppercase, lowercase, a number, and a special character.",
+    "passwordMismatch": "Passwords don't match.",
+    "nicknameRequired": "Please enter a nickname.",
+    "nicknameInvalidChars": "Nicknames can't contain special characters.",
+    "nicknameLength": "Nicknames must be 2-10 characters."
+  },
+  "SignUpInputConfig": {
+    "emailPlaceholder": "Enter your email",
+    "emailLabel": "Email",
+    "emailBtnLabel": "Send code",
+    "emailAuthPlaceholder": "Enter verification code",
+    "emailAuthBtnLabel": "Verify code",
+    "emailAuthSuccessMessage": "Verified.",
+    "emailAuthLabel": "Email Verification",
+    "passwordPlaceholder": "Enter your password",
+    "passwordRule": "8-16 characters, with uppercase, lowercase, a number, and a special character",
+    "passwordSuccessMessage": "8-16 chars with uppercase, lowercase, numbers, and symbols",
+    "passwordLabel": "Password",
+    "passwordConfirmPlaceholder": "Re-enter your password",
+    "passwordConfirmSuccessMessage": "Passwords match.",
+    "passwordConfirmLabel": "Confirm Password",
+    "nicknamePlaceholder": "Enter a nickname",
+    "nicknameBtnLabel": "Check availability",
+    "nicknameRule": "2-10 characters, no special characters or banned words",
+    "nicknameSuccessMessage": "This nickname is available.",
+    "nicknameLabel": "Nickname"
+  },
+  "RoutingGard": {
+    "invalidAccess": "Invalid access"
+  },
+  "TermsAgreement": {
+    "defaultTitle": "Sign up",
+    "descriptionLine1": "Please review and agree to",
+    "descriptionLine2": "the terms to continue.",
+    "selectAll": "Agree to all",
+    "submit": "Complete sign up",
+    "prev": "Back",
+    "openDetail": "View full {term}"
+  },
+  "TermsConfig": {
+    "over14Age": "I'm 14 or older (required)",
+    "privacyPolicyAgreed": "Privacy policy (required)",
+    "termsOfServiceAgreed": "Terms of service (required)",
+    "marketingConsent": "Marketing communications (optional)",
+    "contentPolicyAgreed": "Content policy (optional)"
+  },
+  "TermsModal": {
+    "title": {
+      "privacyPolicyAgreed": "Privacy policy",
+      "termsOfServiceAgreed": "Terms of service",
+      "marketingConsent": "Marketing communications",
+      "contentPolicyAgreed": "Content policy"
+    },
+    "close": "Close",
+    "agree": "Agree"
+  },
+  "Header": {
+    "homeAriaLabel": "Go to finditem home",
+    "navAriaLabel": "Main menu",
+    "home": "Home",
+    "list": "Posts",
+    "chat": "Chat",
+    "searchLabel": "Search location",
+    "searchPlaceholder": "Where in this area did you lose it?",
+    "alertAriaLabel": "Notifications",
+    "mypageAriaLabel": "My page"
+  },
+  "HeaderLanguageMenu": {
+    "ariaLabel": "Select language: {language}",
+    "listAriaLabel": "Languages"
+  },
+  "LostFindActions": {
+    "lostTitle": "I lost it",
+    "foundTitle": "I found it",
+    "lostSubtitle": "Post it and\nstart searching",
+    "foundSubtitle": "Post it and\nfind its owner",
+    "lostAriaLabel": "Go to the lost item post form",
+    "foundAriaLabel": "Go to the found item post form"
+  },
+  "NeighborhoodItemSection": {
+    "title": "Lost & found nearby",
+    "more": "See more"
+  },
+  "HomeItemCard": {
+    "thumbnailAlt": "Photo of {title}",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
+  "PoliceBanner": {
+    "logoAlt": "Korean National Police Agency Lost & Found logo",
+    "title": "Police lost & found, too",
+    "subtitle": "All gathered on finditem",
+    "button": "View police lost & found"
+  },
+  "NeighborhoodPlaceSection": {
+    "title": "Explore the neighborhood while you wait?",
+    "subtitle": "Pop-ups and cafes near where items were lost.",
+    "filterAriaLabel": "Place type",
+    "filter": {
+      "ALL": "All",
+      "POPUP": "Pop-up",
+      "CAFE": "Cafe",
+      "RESTAURANT": "Restaurant"
+    },
+    "nextAriaLabel": "Show next place"
+  },
+  "HomePlaceCard": {
+    "statusOpen": "Open now",
+    "statusUpcoming": "Opening soon",
+    "statusBreakTime": "On break",
+    "statusClosed": "Closed",
+    "favoriteAriaLabel": "Add {name} to favorites",
+    "distance": "{distance}m from {station}"
+  },
+  "HomeMapArea": {
+    "ariaLabel": "Map",
+    "placeholder": "The map will appear here."
+  }
+}
