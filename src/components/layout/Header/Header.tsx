@@ -1,0 +1,71 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { Icon } from "@/components/common";
+import NavTabs from "./_internal/NavTabs/NavTabs";
+import LanguageMenu from "./_internal/LanguageMenu/LanguageMenu";
+
+/**
+ * PC 화면 상단의 공통 헤더입니다. 로고, 화면 이동 탭, 위치 검색창, 언어 선택, 알림, 마이페이지를 보여 줍니다.
+ *
+ * @remarks
+ * - 높이는 80px로 고정이며, 아래 콘텐츠는 `h-[calc(100vh-80px)]`처럼 헤더 높이를 빼서 맞춥니다.
+ * - 검색, 알림, 마이페이지는 아직 연결된 화면이 없어 모양만 있습니다.
+ *
+ * @author suhyeon
+ *
+ * @example
+ * ```tsx
+ * <Header />
+ * ```
+ */
+const Header = () => {
+  const t = useTranslations("Header");
+
+  return (
+    <header className="relative z-40 flex h-20 w-full shrink-0 items-center justify-between border-b border-labelsVibrant-tertiary bg-white pl-[50px] pr-[50px] backdrop-blur-[10px]">
+      <div className="flex h-full items-center gap-[41px]">
+        <Link href="/" aria-label={t("homeAriaLabel")}>
+          <Icon name="HeaderLogo" width={62} height={28} />
+        </Link>
+        <NavTabs />
+      </div>
+
+      <div className="flex items-center gap-[85px]">
+        {/* TODO(수현): 홈 검색(최근 검색, 자동 완성)을 옮길 때 입력값으로 위치 검색을 연결한다. */}
+        <label className="flex h-[54px] w-[450px] items-center gap-2 rounded-[10px] border-[1.2px] border-labelsVibrant-quaternary bg-white px-5 shadow-[0_0_5px_rgba(0,0,0,0.1)]">
+          <Icon name="HomeSearch" size={20} />
+          <span className="sr-only">{t("searchLabel")}</span>
+          <input
+            type="search"
+            placeholder={t("searchPlaceholder")}
+            className="bg-transparent min-w-0 flex-1 text-h3-medium text-labelsVibrant-primary outline-none placeholder:text-labelsVibrant-tertiary"
+          />
+        </label>
+
+        <div className="flex items-center gap-2">
+          <LanguageMenu />
+          {/* TODO(수현): 알림 화면과 안 읽은 알림 표시를 옮길 때 연결한다. */}
+          <button
+            type="button"
+            aria-label={t("alertAriaLabel")}
+            className="size-10 rounded-full bg-fill-neutral-strong-default flex-center"
+          >
+            <Icon name="HeaderBell" size={24} className="text-labelsVibrant-primary" />
+          </button>
+          {/* TODO(수현): 마이페이지를 옮길 때 로그인 상태에 따라 마이페이지 또는 로그인 화면으로 이동한다. */}
+          <button
+            type="button"
+            aria-label={t("mypageAriaLabel")}
+            className="size-10 rounded-full bg-fill-neutral-strong-default flex-center"
+          >
+            <Icon name="HeaderMypage" size={22} className="text-labelsVibrant-primary" />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Header;

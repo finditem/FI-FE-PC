@@ -1,0 +1,51 @@
+import type { HomeItemCategory } from "../_types/HomeItem";
+import type { HomePlaceStatus, HomePlaceType } from "../_types/HomePlace";
+
+/** 분실했어요, 발견했어요 카드. 문구는 `LostFindActions` 번역 네임스페이스의 `{type}Title`, `{type}Subtitle` 키다. */
+export const LOST_FIND_ACTIONS = [
+  {
+    type: "lost",
+    href: "/write/post?type=lost",
+    image: { src: "/main/home-lost-action.webp", width: 71, height: 65 },
+    // Figma `gradient/bg/cta/lost`, `gradient/bg/cta/found`는 대응하는 토큰이 없어 값을 그대로 쓴다.
+    cardClassName: "bg-[linear-gradient(128.76deg,#fdf1ed_31.83%,#fdefeb_40.51%,#ffd6c8_182.19%)]",
+    subtitleClassName: "text-[#907b74]",
+  },
+  {
+    type: "found",
+    href: "/write/post?type=find",
+    image: { src: "/main/home-found-action.webp", width: 68, height: 50 },
+    cardClassName: "bg-[linear-gradient(128.29deg,#ebfbf1_32.03%,#c4f5d6_101.49%)]",
+    subtitleClassName: "text-[#54695c]",
+  },
+] as const;
+
+/** 썸네일이 없는 게시글 카드에 보여 줄 카테고리 아이콘 */
+export const CATEGORY_ICON = {
+  ELECTRONICS: "CategoryElectronics",
+  WALLET: "CategoryWallet",
+  ID_CARD: "CategoryIdCard",
+  JEWELRY: "CategoryJewelry",
+  BAG: "CategoryBag",
+  CARD: "CategoryCard",
+  ETC: "CategoryEtc",
+} as const satisfies Record<HomeItemCategory, string>;
+
+/** 동네 장소 종류 필터 칩. 라벨은 `NeighborhoodPlaceSection` 번역 네임스페이스의 `filter.{value}` 키다. */
+export const PLACE_FILTER_OPTIONS = [
+  "ALL",
+  "POPUP",
+  "CAFE",
+  "RESTAURANT",
+] as const satisfies readonly ("ALL" | HomePlaceType)[];
+
+/** 장소 운영 상태 뱃지 색. FI-FE `PlaceStatusBadge`와 같은 값이다. */
+export const PLACE_STATUS_STYLE = {
+  OPEN: "bg-[#d0ffee] text-brand-normal-default",
+  BREAK_TIME: "bg-fill-accent-lostBtn text-accent-lostItem",
+  UPCOMING: "bg-layout_2depth text-labelsVibrant-secondary",
+  CLOSED: "bg-layout_2depth text-labelsVibrant-secondary",
+} as const satisfies Record<HomePlaceStatus, string>;
+
+/** 경찰청 유실물 화면 경로. FI-FE `POLICE_BANNER`와 같다. */
+export const POLICE_LOST_ITEMS_HREF = "/public-data?type=lost";

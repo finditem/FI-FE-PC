@@ -149,3 +149,32 @@ export const footerAlertDot = plugin(function ({ addUtilities }) {
   };
   addUtilities(utilities);
 });
+
+/**
+ * pc-scrollbar
+ *
+ * Figma PC 시안의 세로 스크롤바(왼쪽 구분선이 있는 14px 트랙, 9px 회색 막대)를 그린다.
+ * 스크롤이 생기는 요소에 `overflow-y-auto`와 함께 붙인다.
+ */
+export const pcScrollbar = plugin(function ({ addUtilities }) {
+  const utilities: Record<string, CSSRuleObject> = {
+    ".pc-scrollbar": {
+      "&::-webkit-scrollbar": {
+        width: "14px",
+      },
+      "&::-webkit-scrollbar-track": {
+        borderLeft: "1px solid #d9d9d9",
+      },
+      "&::-webkit-scrollbar-thumb": {
+        borderRadius: "9999px",
+        backgroundColor: "#d9d9d9",
+        backgroundClip: "padding-box",
+        borderStyle: "solid",
+        borderColor: "transparent",
+        borderWidth: "0 3px 0 2px",
+      },
+    },
+  };
+
+  addUtilities(utilities);
+});
