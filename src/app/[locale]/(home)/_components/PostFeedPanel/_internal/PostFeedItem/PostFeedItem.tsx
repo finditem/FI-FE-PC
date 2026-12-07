@@ -47,9 +47,10 @@ const PostFeedItem = ({ post }: { post: HomeFeedPost }) => {
 
   return (
     <li>
+      {/* 찜·조회 수의 sr-only 텍스트(absolute)가 스크롤 영역 밖 문서 높이를 늘리지 않도록 기준 위치를 링크로 둔다. */}
       <Link
         href={`/list/${postId}`}
-        className="flex gap-3 border-b border-divider-default bg-white px-10 py-[30px]"
+        className="relative flex gap-3 border-b border-divider-default bg-white px-10 py-[30px]"
       >
         {/* Figma 썸네일 배경(#efefef)은 대응하는 토큰이 없어 값을 그대로 쓴다. */}
         <span className="relative size-[137px] shrink-0 overflow-hidden rounded-[15.22px] bg-[#efefef] flex-center">
