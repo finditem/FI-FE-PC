@@ -31,6 +31,35 @@ export const CATEGORY_ICON = {
   ETC: "CategoryEtc",
 } as const satisfies Record<HomeItemCategory, string>;
 
+/**
+ * 동네 분실물 보관함 더보기로 여는 게시글 목록 패널의 열림 표시 파라미터. FI-FE `FEED_PARAM`과 같다.
+ * `?feed=post`면 왼쪽 패널이 게시글 목록으로 바뀌고, 목록에서 카테고리 없이 "모두보기"를 다시 누르면 지워져 기본 패널로 돌아간다.
+ */
+export const FEED_PARAM = "feed";
+export const FEED_PARAM_VALUE = "post";
+
+/** 게시글 목록의 카테고리 필터 파라미터. FI-FE와 같이 값은 소문자(`?category=wallet`)로 둔다. */
+export const CATEGORY_PARAM = "category";
+
+/** 카테고리 드롭다운에 보여 줄 순서 */
+export const HOME_ITEM_CATEGORIES = [
+  "ELECTRONICS",
+  "WALLET",
+  "ID_CARD",
+  "JEWELRY",
+  "BAG",
+  "CARD",
+  "ETC",
+] as const satisfies readonly HomeItemCategory[];
+
+/** 게시글 목록 패널의 모두보기·카테고리 칩 모양과 색. 선택한 칩만 어두운 배경으로 그린다. 좌우 여백은 칩마다 달라 각 칩에서 정한다. */
+export const FEED_FILTER_CHIP_STYLE = {
+  // 선택 여부에 따라 칩 너비가 바뀌지 않도록 선택한 칩에도 투명 테두리를 둔다.
+  base: "h-9 rounded-full border text-body2-semibold flex-center",
+  selected: "border-transparent text-white bg-fill-neutralInversed-normal-enteredSelected",
+  unselected: "border-divider-default text-neutral-strong-default bg-fill-neutral-strong-default",
+} as const;
+
 /** 동네 장소 종류 필터 칩. 라벨은 `NeighborhoodPlaceSection` 번역 네임스페이스의 `filter.{value}` 키다. */
 export const PLACE_FILTER_OPTIONS = [
   "ALL",

@@ -175,6 +175,43 @@
       "ETC": "기타"
     }
   },
+  "PostFeedPanel": {
+    "title": "주인을 기다리는 물건이에요",
+    "subtitle": "혹시 내 물건인가요? 사진과 장소를 확인해 보세요",
+    "filterAriaLabel": "게시글 필터",
+    "all": "모두보기",
+    "categoryFilter": "카테고리",
+    "categoryAll": "전체",
+    "category": {
+      "ELECTRONICS": "전자기기",
+      "WALLET": "지갑",
+      "ID_CARD": "신분증",
+      "JEWELRY": "귀금속",
+      "BAG": "가방",
+      "CARD": "카드",
+      "ETC": "기타"
+    },
+    "empty": "표시할 게시글이 없어요."
+  },
+  "PostFeedItem": {
+    "thumbnailAlt": "{title} 사진",
+    "newBadge": "최신 글",
+    "favoriteCount": "찜 수",
+    "viewCount": "조회 수",
+    "postType": {
+      "LOST": "분실",
+      "FOUND": "발견"
+    },
+    "category": {
+      "ELECTRONICS": "전자기기",
+      "WALLET": "지갑",
+      "ID_CARD": "신분증",
+      "JEWELRY": "귀금속",
+      "BAG": "가방",
+      "CARD": "카드",
+      "ETC": "기타"
+    }
+  },
   "PoliceBanner": {
     "logoAlt": "경찰민원24 로고",
     "title": "경찰청 분실물도 확인해요",
