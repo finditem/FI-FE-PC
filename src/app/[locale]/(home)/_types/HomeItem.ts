@@ -23,6 +23,8 @@ export interface HomeFeedPost extends HomeItem {
   summary: string;
   favoriteCount: number;
   viewCount: number;
-  /** `true`면 제목 앞에 새 글 뱃지를 보여 줍니다. */
+  /** `true`면 제목 앞에 새 글 뱃지(N)를 보여 줍니다. */
   isNew: boolean;
+  /** `true`면 제목 앞에 인기 글 뱃지(H)를 보여 줍니다. 새 글 뱃지와 함께 올 수 있습니다. */
+  isHot: boolean;
 }

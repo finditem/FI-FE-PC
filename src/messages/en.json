@@ -196,6 +196,7 @@
   "PostFeedItem": {
     "thumbnailAlt": "Photo of {title}",
     "newBadge": "New",
+    "hotBadge": "Popular",
     "favoriteCount": "Favorites",
     "viewCount": "Views",
     "postType": {

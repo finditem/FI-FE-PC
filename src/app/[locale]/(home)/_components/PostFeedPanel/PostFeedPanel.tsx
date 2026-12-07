@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/utils";
 import CategoryFilter from "./_internal/CategoryFilter/CategoryFilter";
@@ -13,6 +14,7 @@ import type { HomeFeedPost } from "../../_types/HomeItem";
  *
  * @remarks
  * - 카테고리는 `?category` 쿼리로 거릅니다. 카테고리가 없을 때 모두보기를 다시 누르면 목록을 닫고 기본 패널로 돌아갑니다.
+ * - 모두보기 칩은 Figma 시안대로 세 모양을 가집니다. 카테고리가 없으면 어두운 배경, 그 상태에서 카테고리 드롭다운을 열면 흰 배경과 테두리, 카테고리를 고르면 회색 배경입니다.
  * - 게시글 API가 아직 없어 넘겨받은 목록을 카테고리로만 걸러 보여 줍니다.
  *
  * @param posts - 보여 줄 게시글 목록
@@ -27,6 +29,13 @@ import type { HomeFeedPost } from "../../_types/HomeItem";
 const PostFeedPanel = ({ posts }: { posts: readonly HomeFeedPost[] }) => {
   const t = useTranslations("PostFeedPanel");
   const { selectedCategory, setCategory, resetFilter } = useHomeFeedQuery();
+  const [isCategoryOpen, setIsCategoryOpen] = useState(false);
+
+  const allChipStyle = selectedCategory
+    ? FEED_FILTER_CHIP_STYLE.filled
+    : isCategoryOpen
+      ? FEED_FILTER_CHIP_STYLE.outlined
+      : FEED_FILTER_CHIP_STYLE.selected;
 
   // TODO(수현): 게시글 API를 옮길 때 FI-FE PostTypeSheetContent처럼 지도 중심과 카테고리로 요청하고 무한 스크롤, 로딩·오류 상태를 붙인다.
   const filteredPosts = selectedCategory
@@ -35,7 +44,7 @@ const PostFeedPanel = ({ posts }: { posts: readonly HomeFeedPost[] }) => {
 
   return (
     <div className="flex h-full w-[634px] shrink-0 flex-col">
-      <div className="relative z-10 flex shrink-0 flex-col gap-4 border-b border-divider-default px-10 pb-2 pt-10">
+      <div className="relative z-10 flex shrink-0 flex-col gap-4 px-10 pb-2 pt-10">
         <div className="flex flex-col gap-2">
           <h2 className="text-h1-bold text-labelsVibrant-primary">{t("title")}</h2>
           <p className="text-body2-medium text-labelsVibrant-secondary">{t("subtitle")}</p>
@@ -46,17 +55,16 @@ const PostFeedPanel = ({ posts }: { posts: readonly HomeFeedPost[] }) => {
             type="button"
             aria-pressed={!selectedCategory}
             onClick={resetFilter}
-            className={cn(
-              FEED_FILTER_CHIP_STYLE.base,
-              selectedCategory
-                ? FEED_FILTER_CHIP_STYLE.unselected
-                : FEED_FILTER_CHIP_STYLE.selected,
-              "px-4"
-            )}
+            className={cn(FEED_FILTER_CHIP_STYLE.base, allChipStyle, "px-4")}
           >
             {t("all")}
           </button>
-          <CategoryFilter selectedCategory={selectedCategory} onSelect={setCategory} />
+          <CategoryFilter
+            selectedCategory={selectedCategory}
+            onSelect={setCategory}
+            isOpen={isCategoryOpen}
+            onOpenChange={setIsCategoryOpen}
+          />
         </div>
       </div>
 

@@ -196,6 +196,7 @@
   "PostFeedItem": {
     "thumbnailAlt": "{title} 사진",
     "newBadge": "최신 글",
+    "hotBadge": "인기 글",
     "favoriteCount": "찜 수",
     "viewCount": "조회 수",
     "postType": {

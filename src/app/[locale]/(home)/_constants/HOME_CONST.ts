@@ -52,12 +52,20 @@ export const HOME_ITEM_CATEGORIES = [
   "ETC",
 ] as const satisfies readonly HomeItemCategory[];
 
-/** 게시글 목록 패널의 모두보기·카테고리 칩 모양과 색. 선택한 칩만 어두운 배경으로 그린다. 좌우 여백은 칩마다 달라 각 칩에서 정한다. */
+/**
+ * 게시글 목록 패널의 모두보기·카테고리 칩 모양과 색. 좌우 여백은 칩마다 달라 각 칩에서 정한다.
+ * - `selected`: 고른 칩. 어두운 배경
+ * - `outlined`: 아무 카테고리도 고르지 않았을 때 고르지 않은 칩. 흰 배경과 회색 테두리
+ * - `filled`: 카테고리를 고른 뒤의 모두보기 칩. 회색 배경
+ *
+ * 테두리는 Figma 안쪽 선과 같이 칩 크기를 바꾸지 않도록 outline을 안쪽으로 그린다.
+ */
 export const FEED_FILTER_CHIP_STYLE = {
-  // 선택 여부에 따라 칩 너비가 바뀌지 않도록 선택한 칩에도 투명 테두리를 둔다.
-  base: "h-9 rounded-full border text-body2-semibold flex-center",
-  selected: "border-transparent text-white bg-fill-neutralInversed-normal-enteredSelected",
-  unselected: "border-divider-default text-neutral-strong-default bg-fill-neutral-strong-default",
+  base: "h-9 rounded-full text-body2-semibold flex-center",
+  selected: "text-white bg-fill-neutralInversed-normal-enteredSelected",
+  outlined:
+    "bg-white text-neutral-strong-default outline outline-1 -outline-offset-1 outline-labelsVibrant-quaternary",
+  filled: "text-neutral-strong-default bg-fill-neutral-strong-default",
 } as const;
 
 /** 동네 장소 종류 필터 칩. 라벨은 `NeighborhoodPlaceSection` 번역 네임스페이스의 `filter.{value}` 키다. */

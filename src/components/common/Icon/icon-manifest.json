@@ -150,5 +150,7 @@
   "HeaderTranslate": "header-translate",
   "ArrowRightContained": "arrow-right-contained",
   "ArrowRightLong": "arrow-right-long",
-  "PlaceHeartOutline": "place-heart-outline"
+  "PlaceHeartOutline": "place-heart-outline",
+  "CaretDown": "caret-down",
+  "ItemStar": "item-star"
 }
