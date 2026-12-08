@@ -68,7 +68,7 @@ const PostFeedPanel = ({ posts }: { posts: readonly HomeFeedPost[] }) => {
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-scroll pc-scrollbar">
+      <div className="min-h-0 flex-1 overflow-y-scroll pc-scrollbar pc-scrollbar-borderless">
         {filteredPosts.length === 0 ? (
           <p className="w-[620px] py-10 text-center text-body2-medium text-layout-body-default">
             {t("empty")}
