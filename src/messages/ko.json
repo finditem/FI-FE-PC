@@ -204,5 +204,62 @@
   "HomeMapArea": {
     "ariaLabel": "지도",
     "placeholder": "지도가 표시될 영역이에요."
+  },
+  "ListLayout": {
+    "title": "게시글 목록",
+    "description": "경찰청 분실물 정보부터 우리 동네 이웃의 제보까지, 찾길에서 한곳에 모아 찾아보세요."
+  },
+  "ListPage": {
+    "preparing": "이 목록은 준비 중이에요."
+  },
+  "ListBanner": {
+    "logoAlt": "찾길",
+    "police24Alt": "경찰민원24",
+    "title": "주인이 찾고 있는 물건이에요",
+    "subtitle": "경찰청 분실물 정보부터 우리 동네 이웃의 제보까지, 한곳에서 찾아보세요.",
+    "tabAriaLabel": "분실·발견 게시글",
+    "tab": {
+      "lost": "분실",
+      "found": "발견"
+    },
+    "countLabel": "게시글 수"
+  },
+  "ListToolbar": {
+    "searchLabel": "게시글 검색",
+    "searchPlaceholder": "검색 키워드를 입력해 주세요.",
+    "filter": "필터",
+    "write": "글쓰기"
+  },
+  "ListScopeChips": {
+    "ariaLabel": "게시글 범위",
+    "all": "전체",
+    "neighborhood": "우리동네",
+    "police": "경찰청"
+  },
+  "PoliceListCard": {
+    "thumbnailAlt": "{title} 사진",
+    "policeBadge": "경찰청",
+    "imageCount": "사진 수",
+    "favoriteCount": "찜 수",
+    "viewCount": "조회 수",
+    "postType": {
+      "LOST": "분실",
+      "FOUND": "발견"
+    },
+    "category": {
+      "ELECTRONICS": "전자기기",
+      "WALLET": "지갑",
+      "ID_CARD": "신분증",
+      "JEWELRY": "귀금속",
+      "BAG": "가방",
+      "CARD": "카드",
+      "ETC": "기타"
+    }
+  },
+  "ListPagination": {
+    "ariaLabel": "페이지 이동",
+    "prev": "이전 페이지",
+    "next": "다음 페이지",
+    "page": "{page}페이지"
   }
 }

@@ -150,5 +150,14 @@
   "HeaderTranslate": "header-translate",
   "ArrowRightContained": "arrow-right-contained",
   "ArrowRightLong": "arrow-right-long",
-  "PlaceHeartOutline": "place-heart-outline"
+  "PlaceHeartOutline": "place-heart-outline",
+  "ItemStar": "item-star",
+  "ListGrid": "list-grid",
+  "ListMarker": "list-marker",
+  "ListPolice": "list-police",
+  "ListFilter": "list-filter",
+  "ListWrite": "list-write",
+  "PaginationChevron": "pagination-chevron",
+  "PaginationDots": "pagination-dots",
+  "ListPlus": "list-plus"
 }
