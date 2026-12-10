@@ -140,6 +140,7 @@
     "chat": "Chat",
     "searchLabel": "Search location",
     "searchPlaceholder": "Where in this area did you lose it?",
+    "searchButton": "Search",
     "alertAriaLabel": "Notifications",
     "mypageAriaLabel": "My page"
   },

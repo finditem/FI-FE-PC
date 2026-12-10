@@ -34,15 +34,21 @@ const Header = () => {
 
       <div className="flex items-center gap-[85px]">
         {/* TODO(수현): 홈 검색(최근 검색, 자동 완성)을 옮길 때 입력값으로 위치 검색을 연결한다. */}
-        <label className="flex h-[54px] w-[450px] items-center gap-2 rounded-[10px] border-[1.2px] border-labelsVibrant-quaternary bg-white px-5 shadow-[0_0_5px_rgba(0,0,0,0.1)]">
-          <Icon name="HomeSearch" size={20} />
-          <span className="sr-only">{t("searchLabel")}</span>
+        <div className="flex h-[54px] w-[450px] items-center gap-2 rounded-full border border-labelsVibrant-quaternary bg-white pl-6 pr-1.5">
           <input
             type="search"
+            aria-label={t("searchLabel")}
             placeholder={t("searchPlaceholder")}
-            className="bg-transparent min-w-0 flex-1 text-h3-medium text-labelsVibrant-primary outline-none placeholder:text-labelsVibrant-tertiary"
+            className="min-w-0 flex-1 bg-[transparent] text-h3-medium text-labelsVibrant-primary outline-none placeholder:text-labelsVibrant-tertiary"
           />
-        </label>
+          <button
+            type="button"
+            aria-label={t("searchButton")}
+            className="size-[42px] shrink-0 rounded-full bg-fill-brand-normal-default flex-center"
+          >
+            <Icon name="HomeSearch" size={20} className="text-white" />
+          </button>
+        </div>
 
         <div className="flex items-center gap-2">
           <LanguageMenu />

@@ -140,6 +140,7 @@
     "chat": "채팅",
     "searchLabel": "위치 검색",
     "searchPlaceholder": "이 동네 어디서 잃어버리셨나요?",
+    "searchButton": "검색",
     "alertAriaLabel": "알림",
     "mypageAriaLabel": "마이페이지"
   },
