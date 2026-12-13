@@ -62,6 +62,9 @@
   "DeleteButton": {
     "ariaLabel": "Clear input"
   },
+  "Filter": {
+    "ariaLabel": "{label} filter"
+  },
   "SignUpLayout": {
     "title": "Sign Up",
     "description": "Create a finditem account to search for lost items and share what you've found."
