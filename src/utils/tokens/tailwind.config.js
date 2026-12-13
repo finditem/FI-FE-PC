@@ -9,10 +9,10 @@ module.exports = {
         secondary: "#999999",
         primary: "#333333",
         quaternary: "#d9d9d9",
-        tertiary: "#bfbfbf",
+        tertiary: "#bfbfbf"
       },
       accents: {
-        red: "#ff383c",
+        red: "#ff383c"
       },
       color: {
         cyan: {
@@ -28,7 +28,7 @@ module.exports = {
           800: "#006f82",
           900: "#004854",
           950: "#00252b",
-          1000: "#000000",
+          1000: "#000000"
         },
         lime: {
           0: "#ffffff",
@@ -43,7 +43,7 @@ module.exports = {
           800: "#347d00",
           900: "#225200",
           950: "#112900",
-          1000: "#000000",
+          1000: "#000000"
         },
         flatGray: {
           0: "#ffffff",
@@ -59,7 +59,7 @@ module.exports = {
           800: "#363636",
           900: "#242424",
           950: "#131416",
-          1000: "#000000",
+          1000: "#000000"
         },
         orange: {
           0: "#ffffff",
@@ -74,7 +74,7 @@ module.exports = {
           800: "#9c5800",
           900: "#663a00",
           950: "#361e00",
-          1000: "#000000",
+          1000: "#000000"
         },
         red: {
           0: "#ffffff",
@@ -89,7 +89,7 @@ module.exports = {
           800: "#b00c0c",
           900: "#730303",
           950: "#3b0101",
-          1000: "#000000",
+          1000: "#000000"
         },
         blue: {
           0: "#ffffff",
@@ -107,7 +107,7 @@ module.exports = {
           800: "#003e9c",
           900: "#002966",
           950: "#001536",
-          1000: "#000000",
+          1000: "#000000"
         },
         pink: {
           0: "#ffffff",
@@ -122,7 +122,7 @@ module.exports = {
           800: "#a81690",
           900: "#730560",
           950: "#3d0133",
-          1000: "#000000",
+          1000: "#000000"
         },
         flatGreen: {
           0: "#f6fffc",
@@ -140,7 +140,7 @@ module.exports = {
           800: "#00753e",
           900: "#004c29",
           950: "#002817",
-          1000: "#00110a",
+          1000: "#00110a"
         },
         violet: {
           0: "#ffffff",
@@ -155,12 +155,12 @@ module.exports = {
           800: "#3a16c9",
           900: "#23098f",
           950: "#11024d",
-          1000: "#000000",
+          1000: "#000000"
         },
         navy: {
           400: "#42547e",
           500: "#293b62",
-          600: "#152343",
+          600: "#152343"
         },
         glassGreen: {
           0: "rgba(246, 255, 252, 0.9)",
@@ -178,7 +178,7 @@ module.exports = {
           800: "rgba(0, 117, 62, 0.7)",
           900: "rgba(0, 76, 41, 0.7)",
           950: "rgba(0, 40, 23, 0.7)",
-          1000: "rgba(0, 17, 10, 0.7)",
+          1000: "rgba(0, 17, 10, 0.7)"
         },
         glassGray: {
           0: "rgba(255, 255, 255, 0.7)",
@@ -194,15 +194,15 @@ module.exports = {
           800: "rgba(54, 54, 54, 0.7)",
           900: "rgba(36, 36, 36, 0.7)",
           950: "rgba(19, 20, 22, 0.7)",
-          1000: "rgba(0, 0, 0, 0.7)",
+          1000: "rgba(0, 0, 0, 0.7)"
         },
         yellow: {
-          500: "#fee500",
+          500: "#fee500"
         },
         transparent: {
-          white_4: "rgba(255, 255, 255, 0.04)",
-          white_8: "rgba(255, 255, 255, 0.08)",
-          white_12: "rgba(255, 255, 255, 0.12)",
+      "white_4": "rgba(255, 255, 255, 0.04)",
+      "white_8": "rgba(255, 255, 255, 0.08)",
+      "white_12": "rgba(255, 255, 255, 0.12)"
         },
         brick: {
           50: "#fbe8e9",
@@ -214,17 +214,17 @@ module.exports = {
           600: "#fc4928",
           700: "#ec4725",
           800: "#dd4020",
-          900: "#be391c",
+          900: "#be391c"
         },
         base: {
-          white: "#ffffff",
+          white: "#ffffff"
         },
         gray: {
-          0: "#ffffff",
+          0: "#ffffff"
         },
         green: {
-          500: "#0aa874",
-        },
+          500: "#0aa874"
+        }
       },
       value: {
         50: 2,
@@ -255,7 +255,7 @@ module.exports = {
         3000: 120,
         4000: 160,
         6000: 240,
-        8000: 320,
+        8000: 320
       },
       fill: {
         neutral: {
@@ -265,7 +265,7 @@ module.exports = {
             pressed: "#e4e4e4",
             default: "#f5f5f5",
             enteredSelected: "#f5f5f5",
-            disabled: "#e4e4e4",
+            disabled: "#e4e4e4"
           },
           normal: {
             default: "#ffffff",
@@ -273,7 +273,7 @@ module.exports = {
             pressed: "#f5f5f5",
             hover: "#ffffff",
             enteredSelected: "#ffffff",
-            disabled: "#e4e4e4",
+            disabled: "#e4e4e4"
           },
           subtle: {
             default: "rgba(245, 245, 245, 0.7)",
@@ -281,8 +281,8 @@ module.exports = {
             focused: "rgba(245, 245, 245, 0.7)",
             enteredSelected: "#f5f5f5",
             pressed: "#e4e4e4",
-            disabled: "rgba(228, 228, 228, 0.7)",
-          },
+            disabled: "rgba(228, 228, 228, 0.7)"
+          }
         },
         brand: {
           subtle: {
@@ -292,7 +292,7 @@ module.exports = {
             default: "#d6f8e1",
             disabled: "#e3fcee",
             pressed: "#c2f1d4",
-            default_2: "#eefff6",
+        "default_2": "#eefff6"
           },
           normal: {
             pressed: "rgba(0, 158, 83, 0.7)",
@@ -300,7 +300,7 @@ module.exports = {
             default: "rgba(30, 184, 123, 0.7)",
             enteredSelected: "rgba(70, 198, 145, 0.7)",
             focused: "rgba(0, 183, 110, 0.7)",
-            disabled: "rgba(152, 227, 189, 0.9)",
+            disabled: "rgba(152, 227, 189, 0.9)"
           },
           strong: {
             default: "#00b76e",
@@ -308,8 +308,8 @@ module.exports = {
             focused: "#009e53",
             enteredSelected: "#00b76e",
             pressed: "#009e53",
-            disabled: "#6ed5a7",
-          },
+            disabled: "#6ed5a7"
+          }
         },
         neutralInversed: {
           normal: {
@@ -318,7 +318,7 @@ module.exports = {
             disabled: "#e4e4e4",
             default: "#f5f5f5",
             focused: "#f5f5f5",
-            pressed: "#e4e4e4",
+            pressed: "#e4e4e4"
           },
           strong: {
             disabled: "rgba(255, 255, 255, 0.04)",
@@ -326,28 +326,28 @@ module.exports = {
             default: "rgba(255, 255, 255, 0.04)",
             focused: "rgba(255, 255, 255, 0.08)",
             hover: "rgba(255, 255, 255, 0.08)",
-            pressed: "rgba(255, 255, 255, 0.08)",
-          },
+            pressed: "rgba(255, 255, 255, 0.08)"
+          }
         },
         accent: {
           kakao: "#fee500",
           foundItem: "#eaf2fe",
           location: "#e6e6f9",
           lostBtn: "#fdf1ed",
-          foundBtn: "#ebfbf1",
+          foundBtn: "#ebfbf1"
         },
         base: {
-          white: "#ffffff",
-        },
+          white: "#ffffff"
+        }
       },
       fg: {
         layout: {
           body: {
-            default: "#787878",
+            default: "#787878"
           },
           header: {
-            default: "#363636",
-          },
+            default: "#363636"
+          }
         },
         neutralInversed: {
           normal: {
@@ -356,7 +356,7 @@ module.exports = {
             hover: "#000000",
             default: "#5d5d5d",
             focused: "#000000",
-            enteredSelected: "#ffffff",
+            enteredSelected: "#ffffff"
           },
           strong: {
             default: "#cfcfcf",
@@ -365,8 +365,8 @@ module.exports = {
             enteredSelected: "#ffffff",
             focused: "#d9d9d9",
             hover: "#d9d9d9",
-            default_2: "#f5f5f5",
-          },
+        "default_2": "#f5f5f5"
+          }
         },
         neutral: {
           normal: {
@@ -376,7 +376,7 @@ module.exports = {
             disabled: "#9d9d9d",
             default: "#5d5d5d",
             enteredSelected: "#000000",
-            pressed: "#9d9d9d",
+            pressed: "#9d9d9d"
           },
           strong: {
             enteredSelected: "#000000",
@@ -385,8 +385,8 @@ module.exports = {
             disabled: "#9d9d9d",
             focused: "#000000",
             hover: "#000000",
-            pressed: "#9d9d9d",
-          },
+            pressed: "#9d9d9d"
+          }
         },
         brand: {
           normal: {
@@ -395,7 +395,7 @@ module.exports = {
             default: "#0aa874",
             focused: "#00b76e",
             hover: "#00b76e",
-            disabled: "#98e3bd",
+            disabled: "#98e3bd"
           },
           subtle: {
             disabled: "#c2f1d4",
@@ -403,7 +403,7 @@ module.exports = {
             focused: "#f6fffc",
             hover: "#f6fffc",
             default: "#f6fffc",
-            pressed: "#98e3bd",
+            pressed: "#98e3bd"
           },
           strongUseThis: {
             default: "#009e53",
@@ -411,7 +411,7 @@ module.exports = {
             focused: "#00753e",
             enteredSelected: "#00b76e",
             pressed: "#009e53",
-            disabled: "#0aa874",
+            disabled: "#0aa874"
           },
           strong: {
             default: "#00b76e",
@@ -419,14 +419,14 @@ module.exports = {
             focused: "#009e53",
             enteredSelected: "#00b76e",
             pressed: "#009e53",
-            disabled: "#6ed5a7",
-          },
+            disabled: "#6ed5a7"
+          }
         },
         accent: {
           lostItem: "#ff9200",
           foundItem: "#4f95ff",
-          localInfo: "#dd4020",
-        },
+          localInfo: "#dd4020"
+        }
       },
       border: {
         neutral: {
@@ -436,7 +436,7 @@ module.exports = {
             hover: "#adadad",
             pressed: "#cfcfcf",
             disabled: "#cfcfcf",
-            default: "#cfcfcf",
+            default: "#cfcfcf"
           },
           strong: {
             enteredSelected: "#69a5ff",
@@ -444,11 +444,11 @@ module.exports = {
             hover: "#b8d4ff",
             default: "#cfcfcf",
             pressed: "#b8d4ff",
-            disabled: "#cfcfcf",
-          },
+            disabled: "#cfcfcf"
+          }
         },
         divider: {
-          default: "#d9d9d9",
+          default: "#d9d9d9"
         },
         brand: {
           subtle: {
@@ -457,7 +457,7 @@ module.exports = {
             focused: "#c2f1d4",
             enteredSelected: "#e3fcee",
             pressed: "#c2f1d4",
-            disabled: "#e3fcee",
+            disabled: "#e3fcee"
           },
           normal: {
             default: "rgba(30, 184, 123, 0.7)",
@@ -465,9 +465,9 @@ module.exports = {
             focused: "rgba(0, 183, 110, 0.7)",
             enteredSelected: "rgba(70, 198, 145, 0.7)",
             pressed: "rgba(0, 158, 83, 0.7)",
-            disabled: "rgba(152, 227, 189, 0.9)",
-          },
-        },
+            disabled: "rgba(152, 227, 189, 0.9)"
+          }
+        }
       },
       system: {
         success: "#00b76e",
@@ -478,92 +478,92 @@ module.exports = {
         favorite: "#ff6363",
         unselected: "#adadad",
         announcement: "#ff9200",
-        report: "#ff6363",
+        report: "#ff6363"
       },
       bg: {
-        layout_1depth: "#ffffff",
+    "layout_1depth": "#ffffff",
         toast: "rgba(93, 93, 93, 0.7)",
-        layout_2depth: "#f5f5f5",
+    "layout_2depth": "#f5f5f5",
         dimTransparent: "rgba(0, 0, 0, 0.5)",
         dimOpaque: "#363636",
-        dimTransparent_2: "rgba(120, 120, 120, 0.1)",
+    "dimTransparent_2": "rgba(120, 120, 120, 0.1)",
         layoutBrand: "#eefff6",
         notificationBlue: "#4f95ff",
         notificationGrey: "#5d5d5d",
         notificationYellow: "#ffc642",
         notificationBrand: "#0aa874",
-        layout_3depth: "#e4e4e4",
+    "layout_3depth": "#e4e4e4"
       },
       spacing: {
         padding: {
-          padding_400: 16,
-          padding_300: 12,
-          padding_200: 8,
-          padding_250: 10,
-          padding_350: 14,
-          padding_650: 26,
-          padding_150: 6,
-          padding_2000: 80,
-          padding_450: 18,
-          padding_100: 4,
-          padding_1000: 40,
-          padding_900: 36,
-          padding_800: 32,
-          padding_1600: 64,
-          padding_500: 20,
-          padding_1200: 48,
-          padding_750: 30,
-          padding_700: 28,
-          padding_600: 24,
-          padding_50: 2,
+      "padding_400": 16,
+      "padding_300": 12,
+      "padding_200": 8,
+      "padding_250": 10,
+      "padding_350": 14,
+      "padding_650": 26,
+      "padding_150": 6,
+      "padding_2000": 80,
+      "padding_450": 18,
+      "padding_100": 4,
+      "padding_1000": 40,
+      "padding_900": 36,
+      "padding_800": 32,
+      "padding_1600": 64,
+      "padding_500": 20,
+      "padding_1200": 48,
+      "padding_750": 30,
+      "padding_700": 28,
+      "padding_600": 24,
+      "padding_50": 2
         },
         gap: {
-          gap_6000: 240,
-          gap_4000: 160,
-          gap_2400: 96,
-          gap_1000: 40,
-          gap_2500: 100,
-          gap_800: 32,
-          gap_450: 18,
-          gap_350: 14,
-          gap_700: 28,
-          gap_400: 16,
-          gap_150: 6,
-          gap_900: 36,
-          gap_600: 24,
-          gap_1200: 48,
-          gap_8000: 320,
-          gap_1600: 64,
-          gap_500: 20,
-          gap_2000: 80,
-          gap_200: 8,
-          gap_50: 2,
-          gap_100: 4,
-          gap_3000: 120,
-          gap_300: 12,
-        },
+      "gap_6000": 240,
+      "gap_4000": 160,
+      "gap_2400": 96,
+      "gap_1000": 40,
+      "gap_2500": 100,
+      "gap_800": 32,
+      "gap_450": 18,
+      "gap_350": 14,
+      "gap_700": 28,
+      "gap_400": 16,
+      "gap_150": 6,
+      "gap_900": 36,
+      "gap_600": 24,
+      "gap_1200": 48,
+      "gap_8000": 320,
+      "gap_1600": 64,
+      "gap_500": 20,
+      "gap_2000": 80,
+      "gap_200": 8,
+      "gap_50": 2,
+      "gap_100": 4,
+      "gap_3000": 120,
+      "gap_300": 12
+        }
       },
       fontSize: {
-        fontsize_900: 36,
-        fontsize_500: 20,
-        fontsize_600: 24,
-        fontsize_450: 18,
-        fontsize_400: 16,
-        fontsize_1000: 40,
-        fontsize_300: 12,
-        fontsize_700: 28,
-        fontsize_350: 14,
-        fontsize_250: 10,
-        fontsize_1400: 56,
-        fontsize_800: 32,
+    "fontsize_900": 36,
+    "fontsize_500": 20,
+    "fontsize_600": 24,
+    "fontsize_450": 18,
+    "fontsize_400": 16,
+    "fontsize_1000": 40,
+    "fontsize_300": 12,
+    "fontsize_700": 28,
+    "fontsize_350": 14,
+    "fontsize_250": 10,
+    "fontsize_1400": 56,
+    "fontsize_800": 32
       },
       radius: {
-        radius_600: 24,
-        radius_400: 16,
-        radius_2500: 100,
-        radius_250: 10,
-        radius_100: 4,
-      },
+    "radius_600": 24,
+    "radius_400": 16,
+    "radius_2500": 100,
+    "radius_250": 10,
+    "radius_100": 4
+      }
     },
   },
-};
+}
