@@ -6,6 +6,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { Header } from "@/components";
 
 const pretendard = localFont({
   src: [
@@ -96,6 +97,7 @@ export default async function RootLayout({
     <html lang={locale} className={pretendard.variable}>
       <body>
         <NextIntlClientProvider>
+          <Header />
           <main className="w-full flex-1">{children}</main>
         </NextIntlClientProvider>
       </body>
