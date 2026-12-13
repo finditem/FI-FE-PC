@@ -67,8 +67,8 @@ const SearchBar = ({
       onSubmit={handleSubmit}
       className={cn(
         "group flex h-[54px] w-[450px] items-center gap-2 rounded-full border border-labelsVibrant-quaternary bg-white pl-6 pr-1.5",
-        "focus-within:border-fg-brand-strong-default focus-within:shadow-[0_0_5px_rgba(0,0,0,0.1)]",
-        hasValue && "shadow-[0_0_5px_rgba(0,0,0,0.1)]",
+        "focus-within:border-fg-brand-strong-default focus-within:shadow-[0_0_10px_rgba(0,0,0,0.1)]",
+        hasValue && "shadow-[0_0_10px_rgba(0,0,0,0.1)]",
         disabled && "bg-fill-neutralInversed-normal-default",
         className
       )}
