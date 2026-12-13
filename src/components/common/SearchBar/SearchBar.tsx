@@ -67,8 +67,9 @@ const SearchBar = ({
       onSubmit={handleSubmit}
       className={cn(
         "group flex h-[54px] w-[450px] items-center gap-2 rounded-full border border-labelsVibrant-quaternary bg-white pl-6 pr-1.5",
-        "focus-within:border-fg-brand-strong-default focus-within:shadow-[0_0_10px_rgba(0,0,0,0.1)]",
-        hasValue && "shadow-[0_0_10px_rgba(0,0,0,0.1)]",
+        // TODO(수현): Figma Effect 스타일 shadow2 값을 그대로 옮겼다. 그림자 토큰을 추가하면 토큰 클래스로 교체한다.
+        "focus-within:border-fg-brand-strong-default focus-within:shadow-[0_0_2px_rgba(0,0,0,0.05),0_4px_8px_rgba(0,0,0,0.08)]",
+        hasValue && "shadow-[0_0_2px_rgba(0,0,0,0.05),0_4px_8px_rgba(0,0,0,0.08)]",
         disabled && "bg-fill-neutralInversed-normal-default",
         className
       )}
