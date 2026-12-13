@@ -47,5 +47,5 @@ export const PLACE_STATUS_STYLE = {
   CLOSED: "bg-layout_2depth text-labelsVibrant-secondary",
 } as const satisfies Record<HomePlaceStatus, string>;
 
-/** 경찰청 유실물 화면 경로. FI-FE `POLICE_BANNER`와 같다. */
-export const POLICE_LOST_ITEMS_HREF = "/public-data?type=lost";
+/** 경찰청 유실물 화면 경로. PC는 FI-FE와 달리 게시글 목록의 경찰청 칩(분실 탭)으로 보낸다. */
+export const POLICE_LOST_ITEMS_HREF = "/list?scope=police";

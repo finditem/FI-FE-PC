@@ -140,6 +140,7 @@
     "chat": "Chat",
     "searchLabel": "Search location",
     "searchPlaceholder": "Where in this area did you lose it?",
+    "searchButton": "Search",
     "alertAriaLabel": "Notifications",
     "mypageAriaLabel": "My page"
   },
@@ -204,5 +205,62 @@
   "HomeMapArea": {
     "ariaLabel": "Map",
     "placeholder": "The map will appear here."
+  },
+  "ListLayout": {
+    "title": "Posts",
+    "description": "From police lost-and-found records to tips from your neighbors, find them all in one place on finditem!."
+  },
+  "ListPage": {
+    "preparing": "This list is coming soon."
+  },
+  "ListBanner": {
+    "logoAlt": "finditem!",
+    "police24Alt": "Police Civil Service 24",
+    "title": "Items their owners are looking for",
+    "subtitle": "From police lost-and-found records to tips from your neighbors, find them all in one place.",
+    "tabAriaLabel": "Lost and found posts",
+    "tab": {
+      "lost": "Lost",
+      "found": "Found"
+    },
+    "countLabel": "Number of posts"
+  },
+  "ListToolbar": {
+    "searchLabel": "Search posts",
+    "searchPlaceholder": "Enter a search keyword.",
+    "filter": "Filter",
+    "write": "Write"
+  },
+  "ListScopeChips": {
+    "ariaLabel": "Post scope",
+    "all": "All",
+    "neighborhood": "Nearby",
+    "police": "Police"
+  },
+  "PoliceListCard": {
+    "thumbnailAlt": "Photo of {title}",
+    "policeBadge": "Police",
+    "imageCount": "Number of photos",
+    "favoriteCount": "Favorites",
+    "viewCount": "Views",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
+  "ListPagination": {
+    "ariaLabel": "Pagination",
+    "prev": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}"
   }
 }
