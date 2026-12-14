@@ -163,6 +163,13 @@
     "title": "Lost & found nearby",
     "more": "See more"
   },
+  "MarkerPostSummary": {
+    "title": "Items waiting for their owners",
+    "description": "Could one of these be yours? Check the photos and places",
+    "all": "View all",
+    "category": "Category",
+    "loadingLabel": "Loading posts"
+  },
   "HomeItemCard": {
     "thumbnailAlt": "Photo of {title}",
     "postType": {

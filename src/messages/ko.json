@@ -163,6 +163,13 @@
     "title": "동네 분실물 보관함",
     "more": "더보기"
   },
+  "MarkerPostSummary": {
+    "title": "주인을 기다리는 물건이에요",
+    "description": "혹시 내 물건인가요? 사진과 장소를 확인해 보세요",
+    "all": "모두보기",
+    "category": "카테고리",
+    "loadingLabel": "게시글을 불러오는 중이에요"
+  },
   "HomeItemCard": {
     "thumbnailAlt": "{title} 사진",
     "postType": {

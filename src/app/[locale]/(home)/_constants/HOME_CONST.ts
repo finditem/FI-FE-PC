@@ -49,3 +49,6 @@ export const PLACE_STATUS_STYLE = {
 
 /** 경찰청 유실물 화면 경로. PC는 FI-FE와 달리 게시글 목록의 경찰청 칩(분실 탭)으로 보낸다. */
 export const POLICE_LOST_ITEMS_HREF = "/list?scope=police";
+
+/** 지도에서 누른 게시글 마커 id를 담는 쿼리 키. FI-FE와 같은 값이며, 있으면 왼쪽 패널이 마커 게시글 요약으로 바뀐다. */
+export const MARKER_ID = "marker-id";
