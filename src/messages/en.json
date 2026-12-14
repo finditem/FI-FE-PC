@@ -65,6 +65,10 @@
   "Filter": {
     "ariaLabel": "{label} filter"
   },
+  "SearchBar": {
+    "clearAriaLabel": "Clear search",
+    "submitAriaLabel": "Search"
+  },
   "SignUpLayout": {
     "title": "Sign Up",
     "description": "Create a finditem account to search for lost items and share what you've found."
@@ -143,7 +147,6 @@
     "chat": "Chat",
     "searchLabel": "Search location",
     "searchPlaceholder": "Where in this area did you lose it?",
-    "searchButton": "Search",
     "alertAriaLabel": "Notifications",
     "mypageAriaLabel": "My page"
   },
