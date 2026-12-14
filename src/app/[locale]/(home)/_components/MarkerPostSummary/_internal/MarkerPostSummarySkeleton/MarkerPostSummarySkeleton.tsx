@@ -24,9 +24,10 @@ const MarkerPostSummarySkeleton = ({ count = 4 }: MarkerPostSummarySkeletonProps
   return (
     <>
       {Array.from({ length: count }).map((_, index) => (
+        // Figma는 아래 테두리를 카드 안쪽에 그려 높이가 197px이므로, 아래 여백을 테두리 1px만큼 줄인다.
         <li
           key={index}
-          className="flex gap-3 border-b border-labelsVibrant-quaternary px-10 py-[30px]"
+          className="flex gap-3 border-b border-labelsVibrant-quaternary px-10 pb-[29px] pt-[30px]"
         >
           <div className={cn(BLOCK, "size-[137px] shrink-0 rounded-[15px]")} />
           <div className="flex min-w-0 flex-1 flex-col">
