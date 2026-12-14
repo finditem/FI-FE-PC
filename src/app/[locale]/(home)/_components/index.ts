@@ -5,3 +5,4 @@ export { default as PoliceBanner } from "./PoliceBanner/PoliceBanner";
 export { default as NeighborhoodPlaceSection } from "./NeighborhoodPlaceSection/NeighborhoodPlaceSection";
 export { default as HomePlaceCard } from "./HomePlaceCard/HomePlaceCard";
 export { default as HomeMapArea } from "./HomeMapArea/HomeMapArea";
+export { default as MarkerPostSummary } from "./MarkerPostSummary/MarkerPostSummary";
