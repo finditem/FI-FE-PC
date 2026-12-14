@@ -62,6 +62,10 @@
   "DeleteButton": {
     "ariaLabel": "입력값 전체 삭제"
   },
+  "SearchBar": {
+    "clearAriaLabel": "검색어 전체 삭제",
+    "submitAriaLabel": "검색"
+  },
   "SignUpLayout": {
     "title": "회원가입",
     "description": "찾길 계정을 만들어 분실물을 찾고 습득물을 공유해 보세요."
@@ -140,7 +144,6 @@
     "chat": "채팅",
     "searchLabel": "위치 검색",
     "searchPlaceholder": "이 동네 어디서 잃어버리셨나요?",
-    "searchButton": "검색",
     "alertAriaLabel": "알림",
     "mypageAriaLabel": "마이페이지"
   },
