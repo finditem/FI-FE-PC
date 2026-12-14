@@ -43,7 +43,11 @@ const LanguageDropdown = () => {
           className="h-12 gap-2 rounded-[10px] border border-neutral-normal-default bg-white px-[19px] text-body1-semibold text-neutral-normal-default flex-center"
         >
           {locale === routing.defaultLocale ? t("languageLabel") : tLanguage(locale)}
-          <Icon name="ChevronDown" size={20} className={cn(isOpen && "rotate-180")} />
+          <Icon
+            name="ChevronDown"
+            size={20}
+            className={cn("text-neutralInversed-normal-default", isOpen && "rotate-180")}
+          />
         </button>
       </div>
       {isOpen &&

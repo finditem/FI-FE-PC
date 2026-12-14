@@ -62,6 +62,9 @@
   "DeleteButton": {
     "ariaLabel": "Clear input"
   },
+  "Filter": {
+    "ariaLabel": "{label} filter"
+  },
   "SearchBar": {
     "clearAriaLabel": "Clear search",
     "submitAriaLabel": "Search"
