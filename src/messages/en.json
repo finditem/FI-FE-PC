@@ -59,6 +59,15 @@
     "checked": "Checked",
     "unchecked": "Unchecked"
   },
+  "CheckBoxButton": {
+    "detailAriaLabel": "View details of {label}"
+  },
+  "Bookmark": {
+    "ariaLabel": "Bookmark"
+  },
+  "Favorite": {
+    "ariaLabel": "Like"
+  },
   "DeleteButton": {
     "ariaLabel": "Clear input"
   },
