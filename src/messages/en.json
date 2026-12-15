@@ -62,6 +62,9 @@
   "DeleteButton": {
     "ariaLabel": "Clear input"
   },
+  "ViewMoreComment": {
+    "moreComments": "View {count, plural, one {# more comment} other {# more comments}}"
+  },
   "Filter": {
     "ariaLabel": "{label} filter"
   },
