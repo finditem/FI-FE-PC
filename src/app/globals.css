@@ -82,6 +82,28 @@
   }
 }
 
+/* Figma 브랜드 버튼의 흰 그라데이션 테두리(모서리 100%, 가운데 30%). 크기에 영향이 없도록 안쪽 1px에 겹쳐 그린다. */
+@layer components {
+  .gradient-stroke {
+    position: relative;
+  }
+
+  .gradient-stroke::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #fff, rgba(255, 255, 255, 0.3) 57%, #fff) border-box;
+    -webkit-mask:
+      linear-gradient(#000 0 0) padding-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
 /* Footer 채팅 버튼 애니메이션 */
 @keyframes float {
   0%,

@@ -28,6 +28,8 @@ export const iconImports = {
   Loading: () => import("@/assets/loading.svg"),
   // Filter 로딩 칩의 회색(#6B6B6B) 스피너. 색 토큰이 없어 절댓값으로 그린다.
   LoadingGray: () => import("@/assets/loading-gray.svg"),
+  // 브랜드 Normal 버튼 로딩 상태의 흰색 스피너.
+  LoadingWhite: () => import("@/assets/loading-white.svg"),
   NotFound: () => import("@/assets/not-found.svg"),
   ChatLost: () => import("@/assets/chat-lost.svg"),
   ChatFind: () => import("@/assets/chat-find.svg"),
