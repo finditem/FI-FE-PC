@@ -65,6 +65,9 @@
   "Filter": {
     "ariaLabel": "{label} 필터"
   },
+  "Location": {
+    "ariaLabel": "상세 위치 보기"
+  },
   "SearchBar": {
     "clearAriaLabel": "검색어 전체 삭제",
     "submitAriaLabel": "검색"
