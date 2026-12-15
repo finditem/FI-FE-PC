@@ -51,6 +51,9 @@
     "passwordLabel": "Password",
     "passwordPlaceholder": "Enter your password"
   },
+  "KebabMenuButton": {
+    "ariaLabel": "More options"
+  },
   "InputText": {
     "hidePassword": "Hide password",
     "showPassword": "Show password"
