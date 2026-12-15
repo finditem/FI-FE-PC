@@ -35,6 +35,8 @@ export const VARIANT_STYLES = {
   solid: {
     normal:
       "gradient-stroke text-brand-subtle-default bg-fill-brand-strong-default hover:bg-fill-brand-strong-hover active:bg-fill-brand-strong-pressed disabled:bg-fill-brand-strong-disabled disabled:text-brand-subtle-disabled",
+    // TODO(수현): 리포의 strongUseThis 토큰 값이 Figma와 반대여서(Figma default #00b76e, enteredSelected #009e53) 색 기준으로 매칭해 두었다.
+    // 디자인 시스템 개편으로 토큰이 Figma와 맞춰지면 기본 글자를 strongUseThis-default, hover·pressed 글자를 Figma 토큰 이름대로 바꾼다.
     subtle:
       "gradient-stroke text-brand-strongUseThis-enteredSelected bg-fill-brand-subtle-default hover:bg-fill-brand-subtle-hover hover:text-brand-strongUseThis-default active:bg-fill-brand-subtle-pressed active:text-brand-strongUseThis-pressed disabled:bg-fill-brand-subtle-disabled disabled:text-brand-normal-disabled",
   },
