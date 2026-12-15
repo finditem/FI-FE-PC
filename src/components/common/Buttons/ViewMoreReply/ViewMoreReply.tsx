@@ -65,7 +65,7 @@ const ViewMoreReply = ({
           type="button"
           onClick={onWriteReply}
           disabled={disabled}
-          className="text-neutral-normal-default hover:text-neutral-normal-hover active:text-neutral-normal-pressed disabled:text-neutral-normal-disabled"
+          className="text-neutral-strong-default hover:text-neutral-strong-hover active:text-neutral-strong-pressed disabled:text-neutral-strong-disabled"
         >
           {t("writeReply")}
         </button>
