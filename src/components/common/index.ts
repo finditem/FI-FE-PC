@@ -4,5 +4,6 @@ export { default as InputText } from "./Input/InputText/InputText";
 export type { InputTextProps } from "./Input/InputText/InputText";
 export { default as CheckBox } from "./CheckBox/CheckBox";
 export { default as RequiredText } from "./RequiredText/RequiredText";
+export { default as ToggleButton } from "./Buttons/ToggleButton/ToggleButton";
 export { default as Filter } from "./Buttons/Filter/Filter";
 export { default as SearchBar } from "./SearchBar/SearchBar";
