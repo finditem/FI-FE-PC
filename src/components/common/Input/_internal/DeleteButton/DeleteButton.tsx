@@ -20,7 +20,7 @@ const DeleteButton = ({ value = "", className, onDelete, ...props }: DeleteButto
       tabIndex={-1}
       aria-label={t("ariaLabel")}
       onClick={onDelete}
-      className={cn("absolute right-2 size-6 outline-none flex-center", className)}
+      className={cn("size-6 shrink-0 outline-none flex-center", className)}
       {...props}
     >
       <Icon name="XCircleFilled" size={20} />
