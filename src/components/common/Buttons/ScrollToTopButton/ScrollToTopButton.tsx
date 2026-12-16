@@ -70,10 +70,11 @@ const ScrollToTopButton = ({
       {...props}
       aria-label={t("ariaLabel")}
       className={cn(
-        // TODO(수현): Figma 그림자는 값을 읽을 수 없어 글쓰기 버튼과 같은 값으로 두었다. 시안 값을 받으면 바꾼다.
-        "shrink-0 rounded-full border border-divider-default shadow-[0_4px_8px_rgba(0,0,0,0.1)] transition-colors duration-150 flex-center",
-        "text-layout-header-default bg-fill-neutral-normal-default hover:bg-fill-neutral-strong-hover active:bg-fill-neutral-strong-pressed",
-        "disabled:text-neutral-normal-disabled disabled:bg-fill-neutral-strong-disabled",
+        "shrink-0 rounded-full border border-labelsVibrant-quaternary transition-colors duration-150 flex-center",
+        // Figma Effect 스타일 shadow2(X0 Y0 B2, X0 Y4 B8). FI-FE와 같은 값이다.
+        "shadow-[0_0_2px_rgba(0,0,0,0.05),0_4px_8px_rgba(0,0,0,0.08)]",
+        "text-labelsVibrant-primary bg-fill-neutral-normal-default hover:bg-fill-neutral-strong-hover active:bg-fill-neutral-strong-pressed",
+        "disabled:text-labelsVibrant-secondary disabled:bg-fill-neutral-strong-disabled",
         styles.button,
         className
       )}
