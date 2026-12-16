@@ -10,7 +10,7 @@ const Caption = ({ isSuccess, hasError, successMessage, errorMessage, rule }: Ca
   const caption = {
     Success: { text: successMessage, color: "text-system-success" },
     Error: { text: errorMessage, color: "text-system-warning" },
-    Rule: { text: rule, color: "text-fg-layout-body-default" },
+    Rule: { text: rule, color: "text-layout-body-default" },
   };
   const state = () => {
     if (isSuccess) {
