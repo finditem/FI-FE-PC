@@ -10,6 +10,7 @@ import Icon from "../Icon/Icon";
  *
  * @remarks
  * - `src`가 없으면 `category`에 맞는 회색 카테고리 타일(흰색 아이콘)을 그립니다.
+ *   스프라이트가 타일 배경(#d9d9d9)을 `currentColor`로 바꾸므로 글자색으로 배경색을 지정합니다.
  * - `imageCount`가 2 이상일 때만 오른쪽 아래에 사진 수를 표시합니다.
  * - 정사각형이며 모서리는 Figma대로 10px 둥글게 자릅니다.
  *
@@ -72,6 +73,7 @@ const ListItemImage = ({
           name={CATEGORY_TILE_ICON[category]}
           size={size}
           title={t("categoryFallbackAlt", { category: t(`category.${category}`) })}
+          className="text-labelsVibrant-quaternary"
         />
       )}
 
