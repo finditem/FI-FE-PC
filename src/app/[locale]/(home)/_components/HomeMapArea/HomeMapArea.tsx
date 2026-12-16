@@ -22,7 +22,7 @@ import { cn } from "@/utils";
 const HomeMapArea = ({ isLoading = false }: { isLoading?: boolean }) => {
   const t = useTranslations("HomeMapArea");
 
-  // TODO(수현): 네이버 지도를 옮길 때 FI-FE의 MainNaverMap으로 지도, 핀, 지도 위 필터 칩, 내 위치·확대 버튼을 붙이고, 로딩 상태는 BaseNaverMap의 MapLoadingState로 옮긴다.
+  // TODO(수현): 네이버 지도를 옮길 때 FI-FE의 MainNaverMap으로 지도, 핀, 지도 위 필터 칩, 내 위치·확대 버튼을 붙인다.
   return (
     <section
       aria-label={t("ariaLabel")}
