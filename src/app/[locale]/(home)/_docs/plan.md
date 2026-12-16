@@ -55,5 +55,5 @@ Figma `FNC-001-1_홈_지도화면_로딩중_PC`(19499:116564)를 기준으로 �
 - [x] 하드코딩 대신 `useTranslations`로 구현
 - [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
-- [ ] `npm run test`, `npm run build` 통과
-- [ ] 빌드 결과를 띄워 Figma 값과 비교 (위치, 크기, 색)
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 Figma 값과 비교 (위치, 크기, 색)
