@@ -1,12 +1,5 @@
 import { MOCK_HOME_NEIGHBORHOOD_ITEMS, MOCK_HOME_NEIGHBORHOOD_PLACES } from "@/mock/data";
-import {
-  HomeMapArea,
-  LostFindActions,
-  MarkerPostSummary,
-  NeighborhoodItemSection,
-  NeighborhoodPlaceSection,
-  PoliceBanner,
-} from "./_components";
+import { HomeMapArea, HomeSidePanel, MarkerPostSummary } from "./_components";
 import { MARKER_ID } from "./_constants/HOME_CONST";
 
 interface PageProps {
@@ -22,16 +15,10 @@ export default async function Home({ searchParams }: PageProps) {
       {isMarkerSelected ? (
         <MarkerPostSummary />
       ) : (
-        <div className="h-full w-[634px] shrink-0 overflow-y-scroll pc-scrollbar">
-          <div className="flex w-[620px] flex-col gap-16 px-10 py-10">
-            <LostFindActions />
-            <div className="flex flex-col gap-9">
-              <NeighborhoodItemSection items={MOCK_HOME_NEIGHBORHOOD_ITEMS} />
-              <PoliceBanner />
-            </div>
-            <NeighborhoodPlaceSection places={MOCK_HOME_NEIGHBORHOOD_PLACES} />
-          </div>
-        </div>
+        <HomeSidePanel
+          items={MOCK_HOME_NEIGHBORHOOD_ITEMS}
+          places={MOCK_HOME_NEIGHBORHOOD_PLACES}
+        />
       )}
       <HomeMapArea />
     </div>

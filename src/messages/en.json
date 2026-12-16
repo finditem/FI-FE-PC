@@ -188,7 +188,8 @@
   },
   "NeighborhoodItemSection": {
     "title": "Lost & found nearby",
-    "more": "See more"
+    "more": "See more",
+    "loadingLabel": "Loading neighborhood items"
   },
   "MarkerPostSummary": {
     "title": "Items waiting for their owners",
@@ -229,7 +230,8 @@
       "CAFE": "Cafe",
       "RESTAURANT": "Restaurant"
     },
-    "nextAriaLabel": "Show next place"
+    "nextAriaLabel": "Show next place",
+    "loadingLabel": "Loading neighborhood places"
   },
   "HomePlaceCard": {
     "statusOpen": "Open now",
@@ -241,7 +243,8 @@
   },
   "HomeMapArea": {
     "ariaLabel": "Map",
-    "placeholder": "The map will appear here."
+    "placeholder": "The map will appear here.",
+    "loading": "Loading page..."
   },
   "ListLayout": {
     "title": "Posts",

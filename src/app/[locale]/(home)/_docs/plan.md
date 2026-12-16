@@ -41,3 +41,19 @@ Figma(🎨 Desktop > 메인홈): https://www.figma.com/design/BnMhrCOz7goLFef2jr
 - [ ] 게시글·장소 API 연동으로 mock 데이터 교체, 빈 화면과 로딩 상태
 - [ ] 헤더 검색(최근 검색, 자동 완성), 알림·마이페이지 연결, 로그인 상태별 헤더
 - [ ] `test/home`: 헤더와 홈 섹션 테스트, 스토리
+
+## 메인홈 로딩 중 퍼블리싱 (PC)
+
+Figma `FNC-001-1_홈_지도화면_로딩중_PC`(19499:116564)를 기준으로 한다. 왼쪽 패널의 분실·발견 카드, 경찰청 배너, 섹션 제목과 장소 칩은 그대로 두고 동네 분실물 카드 6개와 동네 장소 카드 3개를 스켈레톤으로, 지도 영역을 로딩 아이콘과 "페이지 로딩 중..." 문구로 바꾼다. API가 아직 없으므로 라우트의 `loading.tsx`에서 이 화면을 보여 준다.
+
+- [x] `_components/HomeSidePanel`: `page.tsx`의 왼쪽 패널 마크업을 옮기고, 게시글·장소 목록이 없으면 스켈레톤을 보이도록 `loading.tsx`와 함께 쓴다
+- [x] `_components/NeighborhoodItemSection/_internal/HomeItemCardSkeleton`: 170x218 카드(썸네일 132px, 글줄 3개) 스켈레톤, `items`가 없으면 6개를 그린다
+- [x] `_components/NeighborhoodPlaceSection/_internal/HomePlaceCardSkeleton`: 216px 카드(썸네일 196px, 글줄 3개) 스켈레톤, `places`가 없으면 3개를 그린다
+- [x] `_components/HomeMapArea`: `isLoading`이면 흰 배경 가운데에 로딩 아이콘(30px)과 "페이지 로딩 중..."을 보인다
+- [x] `loading.tsx`: 스켈레톤 패널과 지도 로딩 상태
+- [x] 네임스페이스 정하기: 기존 `NeighborhoodItemSection`, `NeighborhoodPlaceSection`, `HomeMapArea`에 키를 추가한다
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [ ] `npm run test`, `npm run build` 통과
+- [ ] 빌드 결과를 띄워 Figma 값과 비교 (위치, 크기, 색)
