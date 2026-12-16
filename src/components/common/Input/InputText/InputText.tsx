@@ -164,7 +164,8 @@ const InputText = ({
   caption = {},
 }: InputTextProps) => {
   const t = useTranslations("InputText");
-  const { name, type = "text", validation, disabled } = inputOption;
+  // validation은 react-hook-form에만 넘기고 input 속성으로는 내려보내지 않는다.
+  const { name, type = "text", validation, disabled, ...restInputOption } = inputOption;
   const { btnType = "button", btnOnClick, btnLabel, ...restBtnOption } = btnOption;
   const { isSuccess, successMessage, rule, timer } = caption;
 
@@ -176,8 +177,9 @@ const InputText = ({
 
   const { onDelete } = useFormInput();
 
-  const isValue = watch(name)?.trim();
-  const isValueStr = (isValue ?? "").toString();
+  // valueAsNumber 등으로 값이 숫자일 수 있어 문자열로 바꾼 뒤 다룬다.
+  const rawValue = String(watch(name) ?? "");
+  const isValue = rawValue.trim();
 
   const isPasswordType = type === "password";
   const togglePassword = isPasswordType;
@@ -226,7 +228,7 @@ const InputText = ({
             {...register(name, validation)}
             className={BASE_INPUT_STYLE}
             disabled={disabled}
-            {...inputOption}
+            {...restInputOption}
             type={actualType}
           />
 
@@ -297,8 +299,8 @@ const InputText = ({
             rule={rule}
           />
 
-          {/* text counter */}
-          <Counter isLength={isValueStr.length} maxLength={maxLength} />
+          {/* text counter: 입력 제한(maxLength)과 같은 기준으로 공백까지 센다. */}
+          <Counter isLength={rawValue.length} maxLength={maxLength} />
 
           {/* timer */}
           {timer && timer > 0 && (
