@@ -15,6 +15,7 @@ export { default as ConfirmModal } from "./Modal/ConfirmModal";
 export { default as KebabMenu } from "./Buttons/KebabMenu/KebabMenu";
 export type { KebabMenuItem } from "./Buttons/KebabMenu/KebabMenu";
 export { default as SearchBar } from "./SearchBar/SearchBar";
+export { default as InputSearch } from "./Input/InputSearch/InputSearch";
 export { default as CheckBoxButton } from "./CheckBoxButton/CheckBoxButton";
 export { default as ScrollToTopButton } from "./Buttons/ScrollToTopButton/ScrollToTopButton";
 export { default as Radio } from "./Radio/Radio";
