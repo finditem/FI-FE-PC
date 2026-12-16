@@ -131,6 +131,9 @@
     "nicknameSuccessMessage": "사용할 수 있는 닉네임입니다.",
     "nicknameLabel": "닉네임"
   },
+  "ToggleButton": {
+    "ariaLabel": "토글 버튼"
+  },
   "RoutingGard": {
     "invalidAccess": "잘못된 접근이에요"
   },

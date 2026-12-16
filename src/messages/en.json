@@ -131,6 +131,9 @@
     "nicknameSuccessMessage": "This nickname is available.",
     "nicknameLabel": "Nickname"
   },
+  "ToggleButton": {
+    "ariaLabel": "Toggle"
+  },
   "RoutingGard": {
     "invalidAccess": "Invalid access"
   },
