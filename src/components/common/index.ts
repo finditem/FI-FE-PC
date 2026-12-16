@@ -21,3 +21,4 @@ export { default as Bookmark } from "./Buttons/Bookmark/Bookmark";
 export { default as FloatingButton } from "./Buttons/FloatingButton/FloatingButton";
 export { default as Favorite } from "./Buttons/Favorite/Favorite";
 export { default as ImageSelectButton } from "./Buttons/ImageSelectButton/ImageSelectButton";
+export { default as Toast } from "./Toast/Toast";

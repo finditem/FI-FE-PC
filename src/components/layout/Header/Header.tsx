@@ -2,11 +2,11 @@
 
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { Icon, SearchBar } from "@/components/common";
+import { useIsHeaderHidden } from "@/hooks";
 import NavTabs from "./_internal/NavTabs/NavTabs";
 import LanguageMenu from "./_internal/LanguageMenu/LanguageMenu";
-import { HEADER_HIDDEN_PATHS } from "./_constants/HEADER_HIDDEN_PATHS";
 
 /**
  * PC 화면 상단의 공통 헤더입니다. 로고, 화면 이동 탭, 위치 검색창, 언어 선택, 알림, 마이페이지를 보여 줍니다.
@@ -26,12 +26,9 @@ import { HEADER_HIDDEN_PATHS } from "./_constants/HEADER_HIDDEN_PATHS";
  */
 const Header = () => {
   const t = useTranslations("Header");
-  const pathname = usePathname();
+  const isHeaderHidden = useIsHeaderHidden();
 
-  const isHidden = HEADER_HIDDEN_PATHS.some(
-    (path) => pathname === path || pathname.startsWith(`${path}/`)
-  );
-  if (isHidden) return null;
+  if (isHeaderHidden) return null;
 
   return (
     <header className="relative z-40 flex h-20 w-full shrink-0 items-center justify-between border-b border-labelsVibrant-tertiary bg-white pl-[50px] pr-[50px] backdrop-blur-[10px]">
