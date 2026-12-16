@@ -80,6 +80,9 @@
   "Filter": {
     "ariaLabel": "{label} filter"
   },
+  "Location": {
+    "ariaLabel": "View location"
+  },
   "SearchBar": {
     "clearAriaLabel": "Clear search",
     "submitAriaLabel": "Search"

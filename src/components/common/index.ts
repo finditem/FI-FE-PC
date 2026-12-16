@@ -3,6 +3,7 @@ export { default as KebabMenuButton } from "./Buttons/KebabMenuButton/KebabMenuB
 export { default as Button } from "./Buttons/Button/Button";
 export { default as ViewMoreComment } from "./Buttons/ViewMoreComment/ViewMoreComment";
 export { default as InputText } from "./Input/InputText/InputText";
+export { default as Location } from "./Buttons/Location/Location";
 export type { InputTextProps } from "./Input/InputText/InputText";
 export { default as CheckBox } from "./CheckBox/CheckBox";
 export { default as RequiredText } from "./RequiredText/RequiredText";
