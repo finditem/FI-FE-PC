@@ -137,6 +137,10 @@
   "RoutingGard": {
     "invalidAccess": "잘못된 접근이에요"
   },
+  "ConfirmModal": {
+    "cancel": "취소",
+    "confirm": "확인"
+  },
   "TermsAgreement": {
     "defaultTitle": "회원가입",
     "descriptionLine1": "서비스 이용을 위해",

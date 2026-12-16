@@ -137,6 +137,10 @@
   "RoutingGard": {
     "invalidAccess": "Invalid access"
   },
+  "ConfirmModal": {
+    "cancel": "Cancel",
+    "confirm": "Confirm"
+  },
   "TermsAgreement": {
     "defaultTitle": "Sign up",
     "descriptionLine1": "Please review and agree to",
