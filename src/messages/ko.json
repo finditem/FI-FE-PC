@@ -74,6 +74,9 @@
   "DeleteButton": {
     "ariaLabel": "입력값 전체 삭제"
   },
+  "ViewMoreComment": {
+    "moreComments": "댓글 {count}개 더 보기"
+  },
   "Filter": {
     "ariaLabel": "{label} 필터"
   },
