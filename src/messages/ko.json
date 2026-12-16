@@ -246,6 +246,31 @@
     "placeholder": "지도가 표시될 영역이에요.",
     "loading": "페이지 로딩 중..."
   },
+  "HomeMapFilterChips": {
+    "ariaLabel": "지도 필터",
+    "lost": "분실물",
+    "found": "발견물",
+    "popup": "팝업",
+    "cafe": "카페",
+    "restaurant": "맛집"
+  },
+  "PlaceFilterPanel": {
+    "popupTitle": "팝업스토어",
+    "popupCount": "총 {count}개의 팝업스토어가 진행중입니다.",
+    "cafeTitle": "카페",
+    "cafeCount": "현재 {count}개 지점의 카페가 영업 중에 있습니다.",
+    "restaurantTitle": "맛집",
+    "restaurantCount": "현재 {count}개 지점의 맛집이 영업 중에 있습니다.",
+    "empty": "표시할 장소가 없어요."
+  },
+  "PlaceFilterListItem": {
+    "statusOpen": "운영중",
+    "statusUpcoming": "오픈 예정",
+    "statusBreakTime": "브레이크 타임",
+    "statusClosed": "영업 종료",
+    "favoriteAriaLabel": "{name} 찜하기",
+    "distanceMeters": "{distance}m"
+  },
   "ListLayout": {
     "title": "게시글 목록",
     "description": "경찰청 분실물 정보부터 우리 동네 이웃의 제보까지, 찾길에서 한곳에 모아 찾아보세요."

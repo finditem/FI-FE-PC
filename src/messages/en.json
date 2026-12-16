@@ -246,6 +246,31 @@
     "placeholder": "The map will appear here.",
     "loading": "Loading page..."
   },
+  "HomeMapFilterChips": {
+    "ariaLabel": "Map filters",
+    "lost": "Lost",
+    "found": "Found",
+    "popup": "Pop-up",
+    "cafe": "Cafe",
+    "restaurant": "Restaurant"
+  },
+  "PlaceFilterPanel": {
+    "popupTitle": "Pop-up stores",
+    "popupCount": "{count} pop-up stores are running now.",
+    "cafeTitle": "Cafes",
+    "cafeCount": "{count} cafes are open now.",
+    "restaurantTitle": "Restaurants",
+    "restaurantCount": "{count} restaurants are open now.",
+    "empty": "No places to show."
+  },
+  "PlaceFilterListItem": {
+    "statusOpen": "Open now",
+    "statusUpcoming": "Opening soon",
+    "statusBreakTime": "On break",
+    "statusClosed": "Closed",
+    "favoriteAriaLabel": "Add {name} to favorites",
+    "distanceMeters": "{distance}m"
+  },
   "ListLayout": {
     "title": "Posts",
     "description": "From police lost-and-found records to tips from your neighbors, find them all in one place on finditem!."
