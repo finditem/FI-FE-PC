@@ -65,6 +65,9 @@
   "CheckBoxButton": {
     "detailAriaLabel": "View details of {label}"
   },
+  "ScrollToTopButton": {
+    "ariaLabel": "Scroll to top"
+  },
   "Bookmark": {
     "ariaLabel": "Bookmark"
   },
