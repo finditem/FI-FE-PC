@@ -87,6 +87,9 @@
     "clearAriaLabel": "검색어 전체 삭제",
     "submitAriaLabel": "검색"
   },
+  "ViewMoreReply": {
+    "writeReply": "답글 쓰기"
+  },
   "SignUpLayout": {
     "title": "회원가입",
     "description": "찾길 계정을 만들어 분실물을 찾고 습득물을 공유해 보세요."

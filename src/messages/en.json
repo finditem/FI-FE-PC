@@ -87,6 +87,9 @@
     "clearAriaLabel": "Clear search",
     "submitAriaLabel": "Search"
   },
+  "ViewMoreReply": {
+    "writeReply": "Write a reply"
+  },
   "SignUpLayout": {
     "title": "Sign Up",
     "description": "Create a finditem account to search for lost items and share what you've found."
