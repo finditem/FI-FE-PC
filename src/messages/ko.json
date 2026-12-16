@@ -275,7 +275,7 @@
   },
   "ListToolbar": {
     "searchLabel": "게시글 검색",
-    "searchPlaceholder": "검색 키워드를 입력해 주세요.",
+    "searchPlaceholder": "제목, 내용, 주소를 입력해 주세요.",
     "filter": "필터",
     "write": "글쓰기"
   },

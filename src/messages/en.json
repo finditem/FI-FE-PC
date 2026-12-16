@@ -275,7 +275,7 @@
   },
   "ListToolbar": {
     "searchLabel": "Search posts",
-    "searchPlaceholder": "Enter a search keyword.",
+    "searchPlaceholder": "Search by title, content, or address.",
     "filter": "Filter",
     "write": "Write"
   },
