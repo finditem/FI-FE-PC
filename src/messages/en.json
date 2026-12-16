@@ -348,5 +348,18 @@
     "prev": "Previous page",
     "next": "Next page",
     "page": "Page {page}"
+  },
+  "ListItemImage": {
+    "categoryFallbackAlt": "Default image for {category}",
+    "imageCount": "Number of photos",
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
   }
 }
