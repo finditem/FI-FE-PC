@@ -11,18 +11,21 @@ import Caption from "../_internal/Caption/Caption";
 import Counter from "../_internal/Counter/Counter";
 import { useFormInput } from "../_internal/_hooks/useFormInput";
 import Button from "../../Buttons/Button/Button";
-import { BASE_STYLES, VARIANT_STYLES } from "../../Buttons/Button/constantButton";
 import Icon from "../../Icon/Icon";
 
 /**
- * 일반 텍스트, 비밀번호 입력 및 버튼 결합이 가능한 input 공통 컴포넌트입니다.
+ * 일반 텍스트, 비밀번호, 단위 표시 입력 및 버튼 결합이 가능한 input 공통 컴포넌트입니다.
  *
  * @remarks
  * - `react-hook-form`의 `FormProvider` 하위에서 사용해야 합니다.
  * - 실시간 검증을 위해 `mode: "onChange"` 설정 및 "use no memo"가 필요할 수 있습니다.
+ * - `size`는 입력칸과 결합 버튼의 높이를 함께 바꿉니다. 라벨과 안내 문구 크기는 두 크기가 같습니다.
+ * - 비활성화되면 삭제 버튼과 비밀번호 보기 버튼을 숨깁니다.
  *
  * @author suhyeon
  */
+
+type InputTextSize = "big" | "medium";
 
 interface InputType extends InputHTMLAttributes<HTMLInputElement> {
   /** 폼 상태 관리를 위한 고유 식별자 (필수) */
@@ -53,6 +56,10 @@ export interface InputTextProps {
   label?: string;
   /** 라벨 글꼴 클래스. 화면마다 라벨 크기가 달라 바꿀 수 있게 둡니다. (default: 'text-body2-medium') */
   labelStyle?: string;
+  /** 입력칸과 결합 버튼 크기. big은 48px, medium은 40px 높이입니다. (default: 'big') */
+  size?: InputTextSize;
+  /** 입력칸 오른쪽 끝에 붙는 단위 문구(%, 원 등). 화면마다 달라 번역된 문자열로 넘깁니다. */
+  unit?: string;
   /** 우측 결합 버튼 설정 객체 */
   btnOption?: InputButtonType;
   /** 하단 안내 문구 설정 객체 */
@@ -119,20 +126,40 @@ export interface InputTextProps {
  *     btnOnClick: (value) => handleCheckNickname(value),
  *   }}
  * />
+ *
+ * // 4. 단위 표시와 medium 크기
+ * <InputText
+ *   inputOption={{ name: "rate", inputMode: "numeric" }}
+ *   label={t("rateLabel")}
+ *   unit="%"
+ *   size="medium"
+ * />
  * ```
  */
 
+/** 입력칸 높이. 결합 버튼은 같은 이름의 `Button` size를 써서 높이를 맞춘다. */
+const FIELD_HEIGHT: Record<InputTextSize, string> = {
+  big: "h-12",
+  medium: "h-10",
+};
+
+// 배경과 경고 테두리는 입력칸을 감싼 칸에 그리고, input은 투명하게 두어 삭제·보기 버튼과 단위가 칸 안에 나란히 놓이게 한다.
+const BASE_FIELD_STYLE =
+  "flex min-w-0 flex-1 items-center gap-1 rounded-[10px] bg-fill-neutral-strong-default px-2";
+
 const BASE_INPUT_STYLE = cn(
-  "flex flex-1 w-full min-w-0 items-center relative h-12 py-3 px-2 bg-fill-neutral-strong-default rounded-[10px] text-body1-regular text-neutral-strong-enteredSelected",
-  "placeholder:text-neutral-strong-placeholder hover:text-neutral-strong-hover focus:outline-none focus:text-neutral-strong-focused",
-  "disabled:text-neutral-strong-disabled disabled:bg-fill-neutral-strong-disabled autofill:text-neutral-strong-default",
-  "autofill:shadow-[inset_0_0_0px_1000px_#f5f5f5] autofill:disabled:shadow-[inset_0_0_0px_1000px_#f5f5f5]"
+  "h-full w-full min-w-0 flex-1 bg-[transparent] text-body1-regular text-neutral-strong-enteredSelected outline-none",
+  "placeholder:text-neutral-strong-placeholder hover:text-neutral-strong-hover focus:text-neutral-strong-focused",
+  "disabled:cursor-not-allowed disabled:text-neutral-strong-disabled autofill:text-neutral-strong-default",
+  "autofill:shadow-[inset_0_0_0px_1000px_#f5f5f5] autofill:disabled:shadow-[inset_0_0_0px_1000px_#e4e4e4]"
 );
 
 const InputText = ({
   inputOption = { name: "" },
   label,
   labelStyle,
+  size = "big",
+  unit,
   btnOption = {},
   caption = {},
 }: InputTextProps) => {
@@ -185,38 +212,28 @@ const InputText = ({
       />
 
       <div className="flex w-full flex-row gap-2">
-        <div className="relative flex flex-1 flex-row">
+        <div
+          className={cn(
+            BASE_FIELD_STYLE,
+            FIELD_HEIGHT[size],
+            disabled && "bg-fill-neutral-strong-disabled",
+            // Figma 경고 테두리는 칸 안쪽에 그려지므로 inset ring으로 그려 글자 위치가 밀리지 않게 한다.
+            showError && "ring-1 ring-inset ring-system-warning"
+          )}
+        >
           <input
             id={name}
             {...register(name, validation)}
-            className={cn(
-              BASE_INPUT_STYLE,
-              isValue && "pr-9",
-              togglePassword && "pr-[60px]",
-              showError && "border border-system-warning"
-            )}
+            className={BASE_INPUT_STYLE}
             disabled={disabled}
             {...inputOption}
             type={actualType}
           />
 
-          {/* delete button */}
-          {disabled ||
-            (!!isValue && (
-              <DeleteButton
-                className="top-1/2 -translate-y-1/2"
-                value={isValue}
-                onDelete={() => onDelete(name)}
-              />
-            ))}
-
           {/* 비밀번호 눈 모양 버튼 */}
-          {togglePassword && (
+          {togglePassword && !disabled && (
             <button
-              className={cn(
-                "absolute top-1/2 h-6 -translate-y-1/2 outline-none flex-center",
-                isValue ? "right-9" : "right-2"
-              )}
+              className="h-6 shrink-0 outline-none flex-center"
               type="button"
               tabIndex={-1}
               aria-label={show ? t("hidePassword") : t("showPassword")}
@@ -230,22 +247,38 @@ const InputText = ({
               />
             </button>
           )}
+
+          {/* delete button */}
+          {!disabled && !!isValue && (
+            <DeleteButton value={isValue} onDelete={() => onDelete(name)} />
+          )}
+
+          {/* unit: Figma에서 단위 앞에는 간격이 없어 칸의 gap만큼 당긴다. */}
+          {unit && (
+            <span
+              className={cn(
+                "-ml-1 shrink-0 text-body1-regular",
+                disabled
+                  ? "text-neutral-strong-disabled"
+                  : isValue
+                    ? "text-neutral-strong-enteredSelected"
+                    : "text-neutral-strong-default"
+              )}
+            >
+              {unit}
+            </span>
+          )}
         </div>
 
         {/* with Button */}
         {btnLabel && (
-          // Button의 big 크기(44px)와 높이 클래스가 충돌하지 않도록 기본 스타일을 끄고 Figma 높이(48px)로 직접 맞춘다.
           <Button
             variant="outlined"
+            size={size}
             type={btnType}
             onClick={() => btnOnClick?.(isValue)}
             disabled={disabled}
-            ignoreBase
-            className={cn(
-              BASE_STYLES,
-              VARIANT_STYLES.outlined.base,
-              "h-12 w-fit flex-shrink-0 whitespace-nowrap px-5 text-body1-semibold"
-            )}
+            className="w-fit whitespace-nowrap"
             {...restBtnOption}
           >
             {btnLabel}
