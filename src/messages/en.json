@@ -348,5 +348,15 @@
     "prev": "Previous page",
     "next": "Next page",
     "page": "Page {page}"
+  },
+  "Badge": {
+    "label": {
+      "new": "New post",
+      "hot": "Popular post"
+    },
+    "text": {
+      "new": "NEW",
+      "hot": "HOT"
+    }
   }
 }
