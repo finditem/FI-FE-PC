@@ -5,4 +5,6 @@ export type { InputTextProps } from "./Input/InputText/InputText";
 export { default as CheckBox } from "./CheckBox/CheckBox";
 export { default as RequiredText } from "./RequiredText/RequiredText";
 export { default as Filter } from "./Buttons/Filter/Filter";
+export { default as KebabMenu } from "./Buttons/KebabMenu/KebabMenu";
+export type { KebabMenuItem } from "./Buttons/KebabMenu/KebabMenu";
 export { default as SearchBar } from "./SearchBar/SearchBar";
