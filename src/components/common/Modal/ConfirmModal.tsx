@@ -1,0 +1,112 @@
+"use client";
+
+import { ReactNode, useId } from "react";
+import { useTranslations } from "next-intl";
+import Button from "../Buttons/Button/Button";
+import Icon, { Props as IconProps } from "../Icon/Icon";
+import ModalLayout from "./_internal/ModalLayout/ModalLayout";
+
+/**
+ * 삭제·결제처럼 중요한 작업 전에 확인·취소를 묻는 모달입니다. Figma 데스크탑 버전 Confirm을 따릅니다.
+ *
+ * @remarks
+ * - 어두운 배경(Dim) 위 320px 카드에 제목, 내용, 취소·확인 버튼을 보여 줍니다. `icon`을 넘기면 제목 위에 48px 원형 아이콘이 붙습니다(Figma With icon).
+ * - ESC 키와 배경 클릭은 `onClose`를, 버튼은 각각 `onCancel`, `onConfirm`을 호출합니다. 닫기까지 해야 하면 핸들러 안에서 함께 처리합니다.
+ * - Figma의 Small 크기는 시안에서 쓰지 않는 것으로 흐리게 표시되어 있어 Medium만 옮겼습니다.
+ *
+ * @author suhyeon
+ */
+
+interface ConfirmModalProps {
+  /** 모달 제목 */
+  title: ReactNode;
+  /** 모달 내용 */
+  content: ReactNode;
+  /** 제목 위 원형 아이콘 (이름과 접근성 라벨만 사용) */
+  icon?: Pick<IconProps, "name" | "title">;
+  /** 모달 열림 여부 */
+  isOpen: boolean;
+  /** 닫기 핸들러 (ESC/백드롭 포함) */
+  onClose: () => void;
+  /** 확인 버튼 클릭 핸들러 */
+  onConfirm: () => void;
+  /** 취소 버튼 클릭 핸들러 */
+  onCancel: () => void;
+  /** 확인 버튼 문구 (default: 번역된 '확인') */
+  confirmLabel?: string;
+  /** 취소 버튼 문구 (default: 번역된 '취소') */
+  cancelLabel?: string;
+}
+
+/**
+ * @example
+ * ```tsx
+ * <ConfirmModal
+ *   title="게시글을 삭제할까요?"
+ *   content="삭제한 게시글은 복구할 수 없어요."
+ *   icon={{ name: "Trash" }}
+ *   isOpen={isOpen}
+ *   onClose={close}
+ *   onCancel={close}
+ *   onConfirm={handleDelete}
+ * />
+ * ```
+ */
+
+const ConfirmModal = ({
+  title,
+  content,
+  icon,
+  isOpen,
+  onClose,
+  onConfirm,
+  onCancel,
+  confirmLabel,
+  cancelLabel,
+}: ConfirmModalProps) => {
+  const t = useTranslations("ConfirmModal");
+  const titleId = useId();
+  const contentId = useId();
+
+  return (
+    <ModalLayout
+      isOpen={isOpen}
+      onClose={onClose}
+      labelledBy={titleId}
+      describedBy={contentId}
+      className="w-80 gap-6 p-6"
+    >
+      <div className="gap-4 flex-col-center">
+        {icon && (
+          <div className="size-12 rounded-full bg-fill-neutralInversed-normal-enteredSelected flex-center">
+            <Icon name={icon.name} size={20} title={icon.title} className="text-white" />
+          </div>
+        )}
+        <div className="gap-1 text-center flex-col-center">
+          <h2 id={titleId} className="text-h3-semibold text-layout-header-default">
+            {title}
+          </h2>
+          <p id={contentId} className="text-body2-regular text-layout-body-default">
+            {content}
+          </p>
+        </div>
+      </div>
+
+      <div className="flex gap-2">
+        {/* Figma Medium 취소 버튼은 테두리 없는 회색 바탕이라 공통 Button 변형에 없어 클래스로 그린다. */}
+        <Button
+          ignoreBase
+          onClick={onCancel}
+          className="h-12 flex-1 rounded-[10px] text-body1-semibold text-neutral-normal-default transition-colors duration-150 bg-fill-neutral-strong-default flex-center hover:text-neutral-normal-hover hover:bg-fill-neutral-strong-hover active:text-neutral-normal-pressed active:bg-fill-neutral-strong-pressed"
+        >
+          {cancelLabel ?? t("cancel")}
+        </Button>
+        <Button size="big" onClick={onConfirm} className="flex-1">
+          {confirmLabel ?? t("confirm")}
+        </Button>
+      </div>
+    </ModalLayout>
+  );
+};
+
+export default ConfirmModal;
