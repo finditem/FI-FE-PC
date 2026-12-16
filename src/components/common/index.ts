@@ -19,3 +19,4 @@ export { default as Radio } from "./Radio/Radio";
 export { default as Bookmark } from "./Buttons/Bookmark/Bookmark";
 export { default as Favorite } from "./Buttons/Favorite/Favorite";
 export { default as ImageSelectButton } from "./Buttons/ImageSelectButton/ImageSelectButton";
+export { default as Toast } from "./Toast/Toast";
