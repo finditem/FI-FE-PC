@@ -1,4 +1,5 @@
 export { default as Icon } from "./Icon/Icon";
+export { default as KebabMenuButton } from "./Buttons/KebabMenuButton/KebabMenuButton";
 export { default as Button } from "./Buttons/Button/Button";
 export { default as InputText } from "./Input/InputText/InputText";
 export type { InputTextProps } from "./Input/InputText/InputText";
