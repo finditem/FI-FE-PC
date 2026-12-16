@@ -257,8 +257,9 @@
     "title": "게시글 목록",
     "description": "경찰청 분실물 정보부터 우리 동네 이웃의 제보까지, 찾길에서 한곳에 모아 찾아보세요."
   },
-  "ListPage": {
-    "preparing": "이 목록은 준비 중이에요."
+  "ListEmpty": {
+    "title": "검색 결과가 없습니다.",
+    "description": "입력한 내용을 다시 한 번 확인해 주세요."
   },
   "ListBanner": {
     "logoAlt": "찾길",

@@ -26,6 +26,20 @@ Figma `FNC-020_게시글_목록조회_경찰청 칩 클릭_PC`(19607:189294)를 
 - [ ] 경찰청 유실물 API(`/public/lost`, `/public/found`) 연동과 페이지 이동
 - [ ] 검색, 필터 패널, 글쓰기 메뉴
 - [x] 헤더 위치 검색창을 게시글 목록 시안대로 변경(둥근 칸, 오른쪽 초록 검색 버튼)
-- [ ] 로딩·실패·게시글 0개 상태
+- [ ] 로딩·실패 상태 (게시글 0개 상태는 아래 섹션에서 완료)
 - [ ] 경찰청 게시글 상세 화면
 - [ ] `test/list` 브랜치에 테스트와 스토리 추가
+
+## 게시글이 없을 때의 검색 결과 없음 화면 퍼블리싱 (PC)
+
+Figma 게시글 목록 `CON`(21242:183238)의 빈 목록 영역을 기준으로 한다. 아이콘은 Figma에서 SVG로 내려받는다.
+
+- [x] `src/assets/empty-post-search.svg`: Figma `icon/file-edit-02`(21242:185115)를 SVG로 내려받아 기존 아이콘을 교체하고, 다른 아이콘과 겹치지 않게 id에 접두사를 붙인다
+- [x] `_components/ListEmpty`: 높이 600px 영역 가운데에 아이콘(70px 틀), "검색 결과가 없습니다.", 안내 문구
+- [x] `page.tsx`: 경찰청 게시글이 0개이거나 전체·우리동네 칩일 때 `ListEmpty`를 보여 주고, 쓰지 않게 된 `ListPage` 준비 중 문구를 지운다
+- [x] 네임스페이스 정하기: `ListEmpty`
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 Figma 값과 비교 (위치, 크기, 색)

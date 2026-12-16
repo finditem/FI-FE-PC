@@ -257,8 +257,9 @@
     "title": "Posts",
     "description": "From police lost-and-found records to tips from your neighbors, find them all in one place on finditem!."
   },
-  "ListPage": {
-    "preparing": "This list is coming soon."
+  "ListEmpty": {
+    "title": "No results found.",
+    "description": "Please check what you entered and try again."
   },
   "ListBanner": {
     "logoAlt": "finditem!",
