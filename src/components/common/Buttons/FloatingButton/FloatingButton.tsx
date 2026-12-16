@@ -54,8 +54,9 @@ const FloatingButton = ({
       {...props}
       aria-label={ariaLabel ?? t("ariaLabel")}
       className={cn(
-        // TODO(수현): Figma 그림자는 값을 읽을 수 없어 글쓰기 버튼과 같은 값으로 두었다. 시안 값을 받으면 바꾼다.
-        "gradient-stroke group shrink-0 rounded-full shadow-[0_4px_8px_rgba(0,0,0,0.1)] transition-colors duration-150 flex-center",
+        "gradient-stroke group shrink-0 rounded-full transition-colors duration-150 flex-center",
+        // Figma Effect 스타일 shadow2(X0 Y0 B2, X0 Y4 B8). FI-FE 맨 위로 버튼과 같은 값이다.
+        "shadow-[0_0_2px_rgba(0,0,0,0.05),0_4px_8px_rgba(0,0,0,0.08)]",
         styles.button,
         isOpen
           ? "bg-fill-brand-strong-pressed"
