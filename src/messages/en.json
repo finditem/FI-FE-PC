@@ -68,6 +68,9 @@
   "Bookmark": {
     "ariaLabel": "Bookmark"
   },
+  "FloatingButton": {
+    "ariaLabel": "Quick actions"
+  },
   "Favorite": {
     "ariaLabel": "Like"
   },

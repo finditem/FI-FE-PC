@@ -68,6 +68,9 @@
   "Bookmark": {
     "ariaLabel": "즐겨찾기 버튼"
   },
+  "FloatingButton": {
+    "ariaLabel": "플로팅 메뉴 버튼"
+  },
   "Favorite": {
     "ariaLabel": "좋아요 버튼"
   },
