@@ -57,3 +57,27 @@ Figma `FNC-001-1_홈_지도화면_로딩중_PC`(19499:116564)를 기준으로 �
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [x] 빌드 결과를 띄워 Figma 값과 비교 (위치, 크기, 색)
+
+## 지도 위 칩과 장소 목록 퍼블리싱 (PC)
+
+Figma `FNC-005_홈_마커게시글요약_팝업_PC`(20105:35963)를 기준으로 한다. 지도 영역 왼쪽 위에 분실물, 발견물, 팝업, 카페, 맛집 칩을 띄우고, 팝업·카페·맛집 칩을 누르면 왼쪽 패널을 장소 목록으로 바꾼다. 쿼리는 FI-FE `MainSearchChipList`와 같은 `?place=`, `?feed=post&post-type=`를 쓴다.
+
+- [x] `public/main/MainSearchChip`: FI-FE의 칩 아이콘 SVG 5개를 가져온다
+- [x] `_constants/HOME_CONST.ts`: `MAP_FILTER_CHIPS`, `PLACE_FILTER_PARAM`, `PLACE_FILTER_TO_TYPE`, `FEED_PARAM`, `POST_TYPE`, `PLACE_STATUS_LABEL_KEY`
+- [x] `_components/HomeMapFilterChips`: 칩 UI와 선택 상태, 같은 칩을 다시 누르면 해제
+- [x] `_components/PlaceFilterPanel`: 고정 상단(제목, 개수 문구)과 스크롤되는 장소 목록, 빈 목록 안내
+- [x] `_components/PlaceFilterPanel/_internal/PlaceFilterListItem`: 썸네일 106px, 이름, 주소, 역 거리, 운영 상태, 운영 기간·시간, 찜 버튼
+- [x] `src/mock/data/home.data.ts`: `MOCK_HOME_FILTER_PLACES`(팝업 5개, 카페 1개, 맛집 1개)
+- [x] `page.tsx`: `?place=`가 있으면 왼쪽 패널을 장소 목록으로 바꾼다
+- [x] 네임스페이스 정하기: `HomeMapFilterChips`, `PlaceFilterPanel`, `PlaceFilterListItem`
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 Figma 값과 비교 (위치, 크기, 색)
+
+### 후속 작업
+
+- [ ] 분실물·발견물 칩을 눌렀을 때의 왼쪽 패널 (시안 확인 필요)
+- [ ] 장소 목록 상단의 모두보기·카테고리·기간·상태 필터 (시안에서 가려져 있어 확인 필요)
+- [ ] 장소 API 연동, 찜 연결, 로딩·오류 상태
