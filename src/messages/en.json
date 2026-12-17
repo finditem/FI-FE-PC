@@ -80,6 +80,16 @@
   "DeleteButton": {
     "ariaLabel": "Clear input"
   },
+  "InputComment": {
+    "attachAriaLabel": "Attach photo",
+    "placeholder": "Write a message",
+    "submitAriaLabel": "Send"
+  },
+  "InputCommentImageSection": {
+    "listAriaLabel": "Comment photos",
+    "imageAlt": "Comment photo {number}",
+    "deleteAriaLabel": "Remove photo"
+  },
   "ViewMoreComment": {
     "moreComments": "View {count, plural, one {# more comment} other {# more comments}}"
   },
@@ -198,7 +208,8 @@
   },
   "NeighborhoodItemSection": {
     "title": "Lost & found nearby",
-    "more": "See more"
+    "more": "See more",
+    "loadingLabel": "Loading neighborhood items"
   },
   "MarkerPostSummary": {
     "title": "Items waiting for their owners",
@@ -239,7 +250,8 @@
       "CAFE": "Cafe",
       "RESTAURANT": "Restaurant"
     },
-    "nextAriaLabel": "Show next place"
+    "nextAriaLabel": "Show next place",
+    "loadingLabel": "Loading neighborhood places"
   },
   "HomePlaceCard": {
     "statusOpen": "Open now",
@@ -251,7 +263,33 @@
   },
   "HomeMapArea": {
     "ariaLabel": "Map",
-    "placeholder": "The map will appear here."
+    "placeholder": "The map will appear here.",
+    "loading": "Loading page..."
+  },
+  "HomeMapFilterChips": {
+    "ariaLabel": "Map filters",
+    "lost": "Lost",
+    "found": "Found",
+    "popup": "Pop-up",
+    "cafe": "Cafe",
+    "restaurant": "Restaurant"
+  },
+  "PlaceFilterPanel": {
+    "popupTitle": "Pop-up stores",
+    "popupCount": "{count} pop-up stores are running now.",
+    "cafeTitle": "Cafes",
+    "cafeCount": "{count} cafes are open now.",
+    "restaurantTitle": "Restaurants",
+    "restaurantCount": "{count} restaurants are open now.",
+    "empty": "No places to show."
+  },
+  "PlaceFilterListItem": {
+    "statusOpen": "Open now",
+    "statusUpcoming": "Opening soon",
+    "statusBreakTime": "On break",
+    "statusClosed": "Closed",
+    "favoriteAriaLabel": "Add {name} to favorites",
+    "distanceMeters": "{distance}m"
   },
   "ListLayout": {
     "title": "Posts",

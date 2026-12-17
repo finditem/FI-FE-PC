@@ -52,3 +52,60 @@ export const POLICE_LOST_ITEMS_HREF = "/list?scope=police";
 
 /** 지도에서 누른 게시글 마커 id를 담는 쿼리 키. FI-FE와 같은 값이며, 있으면 왼쪽 패널이 마커 게시글 요약으로 바뀐다. */
 export const MARKER_ID = "marker-id";
+
+/** 장소 운영 상태 문구 키. `HomePlaceCard`, `PlaceFilterListItem` 번역 네임스페이스에 같은 키가 있다. */
+export const PLACE_STATUS_LABEL_KEY = {
+  OPEN: "statusOpen",
+  UPCOMING: "statusUpcoming",
+  BREAK_TIME: "statusBreakTime",
+  CLOSED: "statusClosed",
+} as const satisfies Record<HomePlaceStatus, string>;
+
+/** 지도 위 칩으로 여는 게시글 목록의 열림 표시 쿼리 키와 값. FI-FE와 같은 값이다. */
+export const FEED_PARAM = "feed";
+export const FEED_PARAM_VALUE = "post";
+
+/** 게시글 종류(`lost`, `find`) 쿼리 키. FI-FE와 같은 값이다. */
+export const POST_TYPE = "post-type";
+
+/** 지도 위 장소 칩으로 여는 장소 목록의 쿼리 키. FI-FE와 같은 값이며, 있으면 왼쪽 패널이 장소 목록으로 바뀐다. */
+export const PLACE_FILTER_PARAM = "place";
+
+/** 장소 목록 쿼리 값과 장소 종류의 대응. 쿼리 값은 FI-FE와 같다. */
+export const PLACE_FILTER_TO_TYPE = {
+  popup: "POPUP",
+  cafe: "CAFE",
+  restaurant: "RESTAURANT",
+} as const satisfies Record<string, HomePlaceType>;
+
+export type PlaceFilterValue = keyof typeof PLACE_FILTER_TO_TYPE;
+
+/**
+ * 지도 위 칩 목록. 라벨은 `HomeMapFilterChips` 번역 네임스페이스의 `{type}` 키다.
+ * `width`/`height`는 각 SVG의 실제 크기로, 분실물·발견물 아이콘만 16x18이다.
+ * 분실물·발견물은 게시글 목록(`?feed=post&post-type=`)을, 팝업·카페·맛집은 장소 목록(`?place=`)을 연다.
+ */
+export const MAP_FILTER_CHIPS = [
+  { type: "lost", icon: "/main/MainSearchChip/lost.svg", width: 16, height: 18, postType: "lost" },
+  {
+    type: "found",
+    icon: "/main/MainSearchChip/found.svg",
+    width: 16,
+    height: 18,
+    postType: "find",
+  },
+  { type: "popup", icon: "/main/MainSearchChip/popup.svg", width: 16, height: 16, place: "popup" },
+  { type: "cafe", icon: "/main/MainSearchChip/cafe.svg", width: 16, height: 16, place: "cafe" },
+  {
+    type: "restaurant",
+    icon: "/main/MainSearchChip/food.svg",
+    width: 16,
+    height: 16,
+    place: "restaurant",
+  },
+] as const satisfies readonly ({
+  type: string;
+  icon: string;
+  width: number;
+  height: number;
+} & ({ postType: string } | { place: PlaceFilterValue }))[];
