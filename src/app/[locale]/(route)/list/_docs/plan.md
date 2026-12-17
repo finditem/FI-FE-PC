@@ -66,3 +66,22 @@ Figma `FNC-020_게시글_목록조회_게시글0개_PC`(19725:131639)를 기준�
 - [x] `ListToolbar`: `hasFilter` prop으로 placeholder 문구를 고른다
 - [x] `ListToolbar.searchPlaceholderFiltered` 키를 ko/en에 함께 추가
 - [ ] 필터 패널을 옮길 때 필터 쿼리(`region`, `category` 등)가 있으면 `page.tsx`에서 `hasFilter`를 켠다
+
+## 필터 버튼과 필터 패널 퍼블리싱 (PC)
+
+Figma `Filter` 컴포넌트 세트(21123:66044)의 기본·지역 검색·지역 선택 세 상태를 기준으로 한다. 툴바 필터 버튼은 Figma에서 `Button`이 아니라 `Filter` 인스턴스(48px, 모서리 10px)다.
+
+- [x] 공통 `Filter`에 `size="large"`(툴바 버튼)와 `variant="filled"`(패널 선택지) 추가. 별도 브랜치 `design/filter-large`에서 만들어 이 브랜치에 가져온다
+- [x] 초기화 아이콘(`icon/arrow-rotate-right-01`)을 SVG로 받아 스프라이트에 등록
+- [x] `_components/ListFilterButton`: 툴바 필터 버튼을 `Filter size="large"`로 바꾸고, 누르면 버튼 아래에 패널을 연다. 바깥 클릭과 Esc로 닫는다
+- [x] `_components/ListFilterPanel`: 헤더(제목, 닫기), 지역·카테고리·찾음 여부·정렬 섹션, 초기화와 적용하기 버튼
+- [x] `ListFilterPanel/_internal/FilterRegionSearch`: 지역 검색창, 추천 지역 목록, 고른 지역 칩과 지우기 버튼
+- [x] `ListFilterPanel/_internal/FilterOptionGroup`: 섹션 제목과 `Filter variant="filled"` 선택지 묶음
+- [x] 추천 지역 mock(`MOCK_LIST_REGION_SUGGESTIONS`)을 `src/mock/data/list.data.ts`에 추가
+- [x] 네임스페이스 정하기: `ListFilterPanel`
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] 빌드를 띄워 Figma와 위치·크기 비교
+- [ ] 지역 검색 API(VWorld)를 옮길 때 추천 지역 mock을 검색 결과로 바꾼다
+- [ ] 적용하기를 누르면 필터 쿼리(`region`, `category`, `findStatus`, `sort`)로 목록을 다시 불러오고 `hasFilter`를 켠다
