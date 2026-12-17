@@ -9,7 +9,7 @@ export const BADGE_ICON = {
   hot: "HotBadge",
 } as const satisfies Record<BadgeVariant, string>;
 
-// 확인 필요: Figma `Accents/Red`(#ff383c)는 토큰 파일에 `accents.red`로 있지만 Tailwind 설정에 연결되지 않아
+// TODO(수현): 확인 필요 - Figma `Accents/Red`(#ff383c)는 토큰 파일에 `accents.red`로 있지만 Tailwind 설정에 연결되지 않아
 // `bg-accents-red` 클래스가 생성되지 않는다. 대응하는 배경(fill, bg)·글자색(fg) 토큰도 없어 값을 그대로 쓴다.
 export const BADGE_TEXT_BG: Record<BadgeVariant, string> = {
   new: "bg-notificationBrand",
