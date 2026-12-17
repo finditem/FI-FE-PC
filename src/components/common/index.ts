@@ -28,3 +28,4 @@ export { default as ImageSelectButton } from "./Buttons/ImageSelectButton/ImageS
 export { default as Toast } from "./Toast/Toast";
 export { default as Chip } from "./Chip/Chip";
 export type { ChipType, ChipSize } from "./Chip/ChipTypes";
+export { default as Badge } from "./Badge/Badge";
