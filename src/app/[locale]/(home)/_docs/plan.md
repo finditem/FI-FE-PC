@@ -1,0 +1,83 @@
+# (home) 작업 계획
+
+## 메인홈 레이아웃과 정적 UI 퍼블리싱 (PC)
+
+Figma(🎨 Desktop > 메인홈): https://www.figma.com/design/BnMhrCOz7goLFef2jr8Zpf/찾길-v2.0?node-id=19234-13352
+
+공통 헤더, 왼쪽 패널(분실/발견 등록 카드, 동네 분실물 보관함, 경찰청 배너, 동네 장소)과 오른쪽 지도 영역의 자리를 만든다. 게시글·장소 API, 네이버 지도, 검색, 찜, 경찰청 유실물 화면은 데이터 레이어와 지도 설정이 필요해 이번 범위에서 제외하고, 카드 목록은 `src/mock/data`의 mock 데이터로 그린다.
+
+### 공통 코드
+
+- [x] 아이콘(헤더 로고, 알림, 마이페이지, 번역, 원형 화살표, 긴 화살표, 장소 찜)과 이미지(분실·발견 일러스트, 경찰청 로고, 국기)를 추가한다.
+- [x] 래스터 이미지(분실·발견 일러스트, 경찰청 로고, 국기, 장소 정보 마커, 시계)는 Talk to Figma로 노드를 PNG 2배 내보내기한 뒤 무손실 WebP로 바꿔 `public/main`, `public/header`에 둔다.
+- [x] `pc-scrollbar` 유틸리티: 회원가입 약관 모달과 홈 패널이 함께 쓰는 Figma 스크롤바
+- [x] `src/components/layout/Header`: 로고, 탭(홈/게시글 목록/채팅), 검색창, 언어 선택 메뉴, 알림, 마이페이지
+- [x] `src/mock/data/home.data.ts`: 동네 분실물 6개, 동네 장소 3개
+
+### 라우트
+
+- [x] `layout.tsx`, `page.tsx`: 헤더 아래 왼쪽 패널(634px, 스크롤)과 지도 영역으로 나눈다. 기존 `[locale]/page.tsx` 자리 표시 화면을 대체한다.
+- [x] `_components/LostFindActions`: 분실했어요, 발견했어요 카드
+- [x] `_components/NeighborhoodItemSection`, `_components/HomeItemCard`: 동네 분실물 보관함 제목, 더보기, 카드 3열
+- [x] `_components/PoliceBanner`: 경찰청 분실물 배너와 버튼
+- [x] `_components/NeighborhoodPlaceSection`, `_components/HomePlaceCard`: 제목, 종류 필터 칩, 장소 카드 가로 스크롤, 다음 버튼
+- [x] `_components/HomeMapArea`: 지도 자리
+
+### 번역
+
+- [x] 네임스페이스 정하기: `Header`, `HeaderLanguageMenu`, `LostFindActions`, `NeighborhoodItemSection`, `HomeItemCard`, `PoliceBanner`, `NeighborhoodPlaceSection`, `HomePlaceCard`, `HomeMapArea`
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+
+### 검증
+
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 헤더와 왼쪽 패널을 Figma 값과 비교 (위치, 크기, 색, 글꼴)
+
+### 후속 작업 (별도 PR)
+
+- [ ] 네이버 지도, 핀, 지도 위 필터 칩, 내 위치·확대 버튼
+- [ ] 게시글·장소 API 연동으로 mock 데이터 교체, 빈 화면과 로딩 상태
+- [ ] 헤더 검색(최근 검색, 자동 완성), 알림·마이페이지 연결, 로그인 상태별 헤더
+- [ ] `test/home`: 헤더와 홈 섹션 테스트, 스토리
+
+## 메인홈 로딩 중 퍼블리싱 (PC)
+
+Figma `FNC-001-1_홈_지도화면_로딩중_PC`(19499:116564)를 기준으로 한다. 왼쪽 패널의 분실·발견 카드, 경찰청 배너, 섹션 제목과 장소 칩은 그대로 두고 동네 분실물 카드 6개와 동네 장소 카드 3개를 스켈레톤으로, 지도 영역을 로딩 아이콘과 "페이지 로딩 중..." 문구로 바꾼다. API가 아직 없으므로 라우트의 `loading.tsx`에서 이 화면을 보여 준다.
+
+- [x] `_components/HomeSidePanel`: `page.tsx`의 왼쪽 패널 마크업을 옮기고, 게시글·장소 목록이 없으면 스켈레톤을 보이도록 `loading.tsx`와 함께 쓴다
+- [x] `_components/NeighborhoodItemSection/_internal/HomeItemCardSkeleton`: 170x218 카드(썸네일 132px, 글줄 3개) 스켈레톤, `items`가 없으면 6개를 그린다
+- [x] `_components/NeighborhoodPlaceSection/_internal/HomePlaceCardSkeleton`: 216px 카드(썸네일 196px, 글줄 3개) 스켈레톤, `places`가 없으면 3개를 그린다
+- [x] `_components/HomeMapArea`: `isLoading`이면 흰 배경 가운데에 로딩 아이콘(30px)과 "페이지 로딩 중..."을 보인다
+- [x] `loading.tsx`: 스켈레톤 패널과 지도 로딩 상태
+- [x] 네임스페이스 정하기: 기존 `NeighborhoodItemSection`, `NeighborhoodPlaceSection`, `HomeMapArea`에 키를 추가한다
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 Figma 값과 비교 (위치, 크기, 색)
+
+## 지도 위 칩과 장소 목록 퍼블리싱 (PC)
+
+Figma `FNC-005_홈_마커게시글요약_팝업_PC`(20105:35963)를 기준으로 한다. 지도 영역 왼쪽 위에 분실물, 발견물, 팝업, 카페, 맛집 칩을 띄우고, 팝업·카페·맛집 칩을 누르면 왼쪽 패널을 장소 목록으로 바꾼다. 쿼리는 FI-FE `MainSearchChipList`와 같은 `?place=`, `?feed=post&post-type=`를 쓴다.
+
+- [x] `public/main/MainSearchChip`: FI-FE의 칩 아이콘 SVG 5개를 가져온다
+- [x] `_constants/HOME_CONST.ts`: `MAP_FILTER_CHIPS`, `PLACE_FILTER_PARAM`, `PLACE_FILTER_TO_TYPE`, `FEED_PARAM`, `POST_TYPE`, `PLACE_STATUS_LABEL_KEY`
+- [x] `_components/HomeMapFilterChips`: 칩 UI와 선택 상태, 같은 칩을 다시 누르면 해제
+- [x] `_components/PlaceFilterPanel`: 고정 상단(제목, 개수 문구)과 스크롤되는 장소 목록, 빈 목록 안내
+- [x] `_components/PlaceFilterPanel/_internal/PlaceFilterListItem`: 썸네일 106px, 이름, 주소, 역 거리, 운영 상태, 운영 기간·시간, 찜 버튼
+- [x] `src/mock/data/home.data.ts`: `MOCK_HOME_FILTER_PLACES`(팝업 5개, 카페 1개, 맛집 1개)
+- [x] `page.tsx`: `?place=`가 있으면 왼쪽 패널을 장소 목록으로 바꾼다
+- [x] 네임스페이스 정하기: `HomeMapFilterChips`, `PlaceFilterPanel`, `PlaceFilterListItem`
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 Figma 값과 비교 (위치, 크기, 색)
+
+### 후속 작업
+
+- [ ] 분실물·발견물 칩을 눌렀을 때의 왼쪽 패널 (시안 확인 필요)
+- [ ] 장소 목록 상단의 모두보기·카테고리·기간·상태 필터 (시안에서 가려져 있어 확인 필요)
+- [ ] 장소 API 연동, 찜 연결, 로딩·오류 상태

@@ -1,0 +1,7 @@
+export const TERMS_CONFIG = [
+  { name: "over14Age", validation: { required: true } },
+  { name: "privacyPolicyAgreed", validation: { required: true } },
+  { name: "termsOfServiceAgreed", validation: { required: true } },
+  { name: "marketingConsent", validation: { required: false } },
+  { name: "contentPolicyAgreed", validation: { required: false } },
+] as const;
