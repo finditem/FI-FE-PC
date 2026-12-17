@@ -80,6 +80,16 @@
   "DeleteButton": {
     "ariaLabel": "Clear input"
   },
+  "InputComment": {
+    "attachAriaLabel": "Attach photo",
+    "placeholder": "Write a message",
+    "submitAriaLabel": "Send"
+  },
+  "InputCommentImageSection": {
+    "listAriaLabel": "Comment photos",
+    "imageAlt": "Comment photo {number}",
+    "deleteAriaLabel": "Remove photo"
+  },
   "ViewMoreComment": {
     "moreComments": "View {count, plural, one {# more comment} other {# more comments}}"
   },
