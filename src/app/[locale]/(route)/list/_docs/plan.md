@@ -58,3 +58,11 @@ Figma `FNC-020_게시글_목록조회_게시글0개_PC`(19725:131639)를 기준�
 - [x] `npm run test`, `npm run build` 통과
 - [x] 빌드 결과를 띄워 Figma 값과 비교 (위치, 크기, 색)
 - [ ] 게시글 검색을 옮길 때 검색어가 있으면 `noResult`를 보여 준다
+
+## 필터 여부에 따른 검색 placeholder (PC)
+
+필터가 없으면 "제목, 내용, 주소를 입력해 주세요.", 필터가 걸려 있으면 "제목, 내용을 입력해 주세요."를 보여 준다.
+
+- [x] `ListToolbar`: `hasFilter` prop으로 placeholder 문구를 고른다
+- [x] `ListToolbar.searchPlaceholderFiltered` 키를 ko/en에 함께 추가
+- [ ] 필터 패널을 옮길 때 필터 쿼리(`region`, `category` 등)가 있으면 `page.tsx`에서 `hasFilter`를 켠다
