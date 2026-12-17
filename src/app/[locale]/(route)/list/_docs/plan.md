@@ -43,3 +43,18 @@ Figma 게시글 목록 `CON`(21242:183238)의 빈 목록 영역을 기준으로 
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [x] 빌드 결과를 띄워 Figma 값과 비교 (위치, 크기, 색)
+
+## 게시글 0개 화면 퍼블리싱 (PC)
+
+Figma `FNC-020_게시글_목록조회_게시글0개_PC`(19725:131639)를 기준으로 한다. 이미지는 Talk to Figma로 PNG 2배를 내보낸 뒤 무손실 WebP로 바꾼다.
+
+- [x] `public/list/empty-no-posts.webp`: 캐릭터 이미지 틀(21044:147968, 142px)을 PNG 2배로 내보내 무손실 WebP로 바꾼다
+- [x] `_components/ListEmpty`: `variant`로 게시글 0개(`noPosts`, 높이 400px, 이미지와 두 줄 문구)와 검색 결과 없음(`noResult`)을 나눈다
+- [x] `page.tsx`: 게시글이 없으면 `noPosts`를 보여 준다. 검색어 쿼리가 아직 없어 `noResult`는 게시글 검색을 옮길 때 연결한다
+- [x] 네임스페이스 정하기: 기존 `ListEmpty`의 키를 `noPostsTitle`, `noResultTitle`, `noResultDescription`으로 나눈다
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 Figma 값과 비교 (위치, 크기, 색)
+- [ ] 게시글 검색을 옮길 때 검색어가 있으면 `noResult`를 보여 준다
