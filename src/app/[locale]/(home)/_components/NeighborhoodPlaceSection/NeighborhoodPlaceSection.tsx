@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
 import { cn } from "@/utils";
 import HomePlaceCard from "../HomePlaceCard/HomePlaceCard";
+import HomePlaceCardSkeleton from "./_internal/HomePlaceCardSkeleton/HomePlaceCardSkeleton";
 import { PLACE_FILTER_OPTIONS } from "../../_constants/HOME_CONST";
 import type { HomePlace } from "../../_types/HomePlace";
 
@@ -16,23 +17,24 @@ const CARD_SCROLL_PX = 236;
 /**
  * "찾는 동안 동네 구경하실래요?" 섹션입니다. 종류 필터 칩과 장소 카드 가로 목록, 다음 카드로 넘기는 버튼을 보여 줍니다.
  *
- * @param places - 보여 줄 장소 목록. 선택한 칩의 종류로 걸러 보여 줍니다.
+ * @param places - 보여 줄 장소 목록. 선택한 칩의 종류로 걸러 보여 줍니다. 넘기지 않으면 불러오는 중으로 보고 스켈레톤 카드 3개를 그리며, 다음 버튼은 숨깁니다.
  *
  * @author suhyeon
  *
  * @example
  * ```tsx
  * <NeighborhoodPlaceSection places={places} />
+ * <NeighborhoodPlaceSection />
  * ```
  */
-const NeighborhoodPlaceSection = ({ places }: { places: readonly HomePlace[] }) => {
+const NeighborhoodPlaceSection = ({ places }: { places?: readonly HomePlace[] }) => {
   const t = useTranslations("NeighborhoodPlaceSection");
   const [filter, setFilter] = useState<PlaceFilter>("ALL");
   const listRef = useRef<HTMLUListElement>(null);
 
   // TODO(수현): 장소 API를 옮길 때 FI-FE의 NeighborhoodPlaceList처럼 종류별로 요청하고 로딩·오류·빈 상태를 붙인다.
   const filteredPlaces =
-    filter === "ALL" ? places : places.filter((place) => place.type === filter);
+    filter === "ALL" ? places : places?.filter((place) => place.type === filter);
 
   return (
     <section className="flex w-full flex-col gap-7">
@@ -64,14 +66,23 @@ const NeighborhoodPlaceSection = ({ places }: { places: readonly HomePlace[] }) 
 
       {/* 카드 목록은 패널 오른쪽 여백까지 이어지도록 오른쪽 안쪽 여백만큼 넓힌다. */}
       <div className="relative -mr-10">
-        <ul ref={listRef} className="flex gap-5 scroll-smooth pr-10 no-scrollbar">
-          {filteredPlaces.map((place) => (
-            <li key={place.placeId}>
-              <HomePlaceCard place={place} />
-            </li>
-          ))}
+        <ul
+          ref={listRef}
+          aria-busy={!filteredPlaces}
+          aria-label={filteredPlaces ? undefined : t("loadingLabel")}
+          className="flex gap-5 scroll-smooth pr-10 no-scrollbar"
+        >
+          {filteredPlaces ? (
+            filteredPlaces.map((place) => (
+              <li key={place.placeId}>
+                <HomePlaceCard place={place} />
+              </li>
+            ))
+          ) : (
+            <HomePlaceCardSkeleton />
+          )}
         </ul>
-        {filteredPlaces.length > 2 && (
+        {filteredPlaces && filteredPlaces.length > 2 && (
           <button
             type="button"
             aria-label={t("nextAriaLabel")}

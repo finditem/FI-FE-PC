@@ -208,7 +208,8 @@
   },
   "NeighborhoodItemSection": {
     "title": "동네 분실물 보관함",
-    "more": "더보기"
+    "more": "더보기",
+    "loadingLabel": "동네 분실물을 불러오는 중이에요"
   },
   "MarkerPostSummary": {
     "title": "주인을 기다리는 물건이에요",
@@ -249,7 +250,8 @@
       "CAFE": "카페",
       "RESTAURANT": "맛집"
     },
-    "nextAriaLabel": "다음 장소 보기"
+    "nextAriaLabel": "다음 장소 보기",
+    "loadingLabel": "동네 장소를 불러오는 중이에요"
   },
   "HomePlaceCard": {
     "statusOpen": "운영중",
@@ -261,7 +263,8 @@
   },
   "HomeMapArea": {
     "ariaLabel": "지도",
-    "placeholder": "지도가 표시될 영역이에요."
+    "placeholder": "지도가 표시될 영역이에요.",
+    "loading": "페이지 로딩 중..."
   },
   "ListLayout": {
     "title": "게시글 목록",
