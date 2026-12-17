@@ -77,8 +77,7 @@ const ListFilterPanel = ({ ref, value, onApply, onClose, className }: ListFilter
             region={filters.region}
             onChange={(region) => update("region", region)}
           />
-          {/* Figma 구분선 `[fill]/neutral-inversed/moderate/default`(#efefef)는 대응하는 토큰이 없어 값을 그대로 쓴다. */}
-          <hr className="h-px shrink-0 border-0 bg-[#efefef]" />
+          <hr className="h-px shrink-0 border-0 bg-fill-neutralInversed-moderate-default" />
           <FilterOptionGroup
             title={t("field.category")}
             options={LIST_FILTER_CATEGORIES.map((item) => ({
@@ -89,7 +88,7 @@ const ListFilterPanel = ({ ref, value, onApply, onClose, className }: ListFilter
             onChange={(category) => update("category", category)}
             optionsClassName="w-[350px]"
           />
-          <hr className="h-px shrink-0 border-0 bg-[#efefef]" />
+          <hr className="h-px shrink-0 border-0 bg-fill-neutralInversed-moderate-default" />
           <FilterOptionGroup
             title={t("field.findStatus")}
             options={LIST_FILTER_FIND_STATUSES.map((item) => ({
@@ -99,7 +98,7 @@ const ListFilterPanel = ({ ref, value, onApply, onClose, className }: ListFilter
             value={filters.findStatus}
             onChange={(findStatus) => update("findStatus", findStatus)}
           />
-          <hr className="h-px shrink-0 border-0 bg-[#efefef]" />
+          <hr className="h-px shrink-0 border-0 bg-fill-neutralInversed-moderate-default" />
           <FilterOptionGroup
             title={t("field.sort")}
             options={LIST_FILTER_SORTS.map((item) => ({ value: item, label: t(`sort.${item}`) }))}
