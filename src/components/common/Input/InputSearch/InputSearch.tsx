@@ -2,7 +2,7 @@
 "use no memo";
 
 import { InputHTMLAttributes, KeyboardEvent, ReactNode, useState } from "react";
-import { RegisterOptions, useFormContext } from "react-hook-form";
+import { RegisterOptions, useFormContext, useWatch } from "react-hook-form";
 import { cn } from "@/utils";
 import Icon from "../../Icon/Icon";
 import DeleteButton from "../_internal/DeleteButton/DeleteButton";
@@ -110,9 +110,11 @@ const InputSearchRHF = ({
   shape = "rounded",
   ...props
 }: Omit<InputSearchProps, "mode">) => {
-  const { register, watch } = useFormContext();
+  const { register, control } = useFormContext();
   const { onDelete } = useFormInput();
-  const rhfValue = String(watch(name) ?? "");
+  // watch는 useForm을 부른 부모를 다시 그리는데, React Compiler가 부모의 JSX를 메모해 두면 이 컴포넌트까지 내려오지 않는다.
+  // useWatch로 이 컴포넌트가 직접 값을 구독해야 입력할 때 삭제 버튼이 나타난다.
+  const rhfValue = String(useWatch({ control, name }) ?? "");
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
