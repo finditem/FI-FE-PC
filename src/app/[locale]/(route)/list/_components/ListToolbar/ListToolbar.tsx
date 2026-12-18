@@ -1,11 +1,12 @@
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
+import ListFilterButton from "../ListFilterButton/ListFilterButton";
 
 /**
  * 게시글 목록의 검색창, 필터 버튼, 글쓰기 버튼 줄입니다.
  *
  * @remarks
- * - 검색, 필터 패널, 글쓰기 메뉴가 아직 없어 모양만 있습니다.
+ * - 검색과 글쓰기 메뉴가 아직 없어 모양만 있습니다. 필터 버튼은 `ListFilterButton`이 필터 모달까지 엽니다.
  * - 글쓰기 버튼 테두리는 Figma의 흰 그라데이션 선(모서리 100%, 가운데 30%)을 `border-box` 배경으로 그립니다.
  * - 필터가 걸려 있으면 검색 placeholder에서 주소를 빼고 제목과 내용만 안내합니다.
  *
@@ -35,14 +36,7 @@ const ListToolbar = ({ hasFilter = false }: { hasFilter?: boolean }) => {
           />
         </label>
 
-        {/* TODO(수현): 필터 패널을 옮길 때 지역·카테고리·기간 필터를 연다. */}
-        <button
-          type="button"
-          className="flex h-12 min-w-20 items-center gap-1.5 rounded-[10px] bg-white px-3.5 text-body1-semibold text-neutral-normal-default outline outline-1 -outline-offset-1 outline-labelsVibrant-quaternary"
-        >
-          <Icon name="ListFilter" size={18} />
-          {t("filter")}
-        </button>
+        <ListFilterButton />
       </div>
 
       {/* TODO(수현): 글쓰기 메뉴(분실했어요·발견했어요 글쓰기)를 옮길 때 버튼 아래에 연다. */}

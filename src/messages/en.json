@@ -319,6 +319,43 @@
     "filter": "Filter",
     "write": "Write"
   },
+  "ListFilterModal": {
+    "title": "Filter",
+    "close": "Close filter",
+    "regionLabel": "Search region",
+    "regionPlaceholder": "Enter a region name.",
+    "removeRegion": "Remove the {region} region filter",
+    "reset": "Reset filters",
+    "apply": "Apply",
+    "field": {
+      "region": "Region",
+      "category": "Category",
+      "findStatus": "Found status",
+      "sort": "Sort"
+    },
+    "category": {
+      "ALL": "All",
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CLOTHING": "Clothing",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "findStatus": {
+      "ALL": "All",
+      "SEARCHING": "Searching",
+      "FOUND": "Found"
+    },
+    "sort": {
+      "LATEST": "Newest",
+      "OLDEST": "Oldest",
+      "MOST_FAVORITED": "Most favorited",
+      "MOST_VIEWED": "Most viewed"
+    }
+  },
   "ListScopeChips": {
     "ariaLabel": "Post scope",
     "all": "All",

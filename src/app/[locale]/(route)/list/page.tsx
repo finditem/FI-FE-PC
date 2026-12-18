@@ -29,7 +29,7 @@ export default async function Page({ searchParams }: PageProps) {
       />
 
       <div className="mx-auto w-[1140px]">
-        {/* TODO(수현): 필터 패널을 옮길 때 `region`·`category` 등 필터 쿼리가 있으면 `hasFilter`를 켠다. */}
+        {/* TODO(수현): 필터 쿼리를 연결할 때 `region`·`category` 등 필터 쿼리가 있으면 `hasFilter`를 켠다. */}
         <ListToolbar hasFilter={false} />
         <ListScopeChips query={query} />
 

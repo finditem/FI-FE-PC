@@ -319,6 +319,43 @@
     "filter": "필터",
     "write": "글쓰기"
   },
+  "ListFilterModal": {
+    "title": "필터",
+    "close": "필터 닫기",
+    "regionLabel": "지역 검색",
+    "regionPlaceholder": "지역명을 입력해 주세요.",
+    "removeRegion": "{region} 지역 필터 지우기",
+    "reset": "필터 초기화",
+    "apply": "적용하기",
+    "field": {
+      "region": "지역",
+      "category": "카테고리",
+      "findStatus": "찾음 여부",
+      "sort": "정렬"
+    },
+    "category": {
+      "ALL": "전체",
+      "ELECTRONICS": "전자기기",
+      "WALLET": "지갑",
+      "ID_CARD": "신분증",
+      "JEWELRY": "귀금속",
+      "BAG": "가방",
+      "CLOTHING": "의류",
+      "CARD": "카드",
+      "ETC": "기타"
+    },
+    "findStatus": {
+      "ALL": "전체",
+      "SEARCHING": "찾아요",
+      "FOUND": "찾았어요"
+    },
+    "sort": {
+      "LATEST": "최신순",
+      "OLDEST": "오래된 순",
+      "MOST_FAVORITED": "즐겨찾기 많은 순",
+      "MOST_VIEWED": "조회 많은 순"
+    }
+  },
   "ListScopeChips": {
     "ariaLabel": "게시글 범위",
     "all": "전체",
