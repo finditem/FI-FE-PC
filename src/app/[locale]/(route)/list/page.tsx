@@ -33,7 +33,7 @@ export default async function Page({ searchParams }: PageProps) {
         <ListToolbar hasFilter={false} />
         <ListScopeChips query={query} />
 
-        {/* TODO(수현): 전체·우리동네 칩 목록(요약 줄이 있는 게시글 카드)을 퍼블리싱할 때 이 자리를 채운다. 그 전까지는 게시글이 없는 화면을 보여 준다. 게시글 검색을 옮기면 검색어가 있을 때 `noResult`를 보여 준다. */}
+        {/* TODO(수현): 전체·우리동네 칩 목록(요약 줄이 있는 게시글 카드)을 퍼블리싱할 때 이 자리를 채운다. 그 전까지는 게시글이 없는 화면을 보여 준다. */}
         {isPolice && policePage.posts.length > 0 ? (
           <>
             <ul className="mt-8 grid grid-cols-4 gap-x-5 gap-y-8">
@@ -46,7 +46,7 @@ export default async function Page({ searchParams }: PageProps) {
             </div>
           </>
         ) : (
-          <ListEmpty variant="noPosts" />
+          <ListEmpty variant={query.keyword ? "noResult" : "noPosts"} />
         )}
       </div>
     </div>
