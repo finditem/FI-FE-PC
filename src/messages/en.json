@@ -320,7 +320,7 @@
     "filterAriaLabel": "Post",
     "write": "Write"
   },
-  "ListFilterPanel": {
+  "ListFilterModal": {
     "title": "Filter",
     "close": "Close filter",
     "regionLabel": "Search region",

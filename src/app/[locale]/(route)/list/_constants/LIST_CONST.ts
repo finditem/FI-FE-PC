@@ -29,8 +29,8 @@ export const CATEGORY_ICON = {
 } as const satisfies Record<ListPostCategory, string>;
 
 /**
- * 필터 패널의 카테고리 선택지. 첫 값(`ALL`)이 기본값이고, 라벨은 `ListFilterPanel` 번역 네임스페이스의 `category.{value}` 키다.
- * 순서와 항목은 Figma 필터 패널 시안을 따른다.
+ * 필터 모달의 카테고리 선택지. 첫 값(`ALL`)이 기본값이고, 라벨은 `ListFilterModal` 번역 네임스페이스의 `category.{value}` 키다.
+ * 순서와 항목은 Figma 필터 모달 시안을 따른다.
  */
 // TODO(수현): 서버 카테고리 enum에 의류가 없어 `CLOTHING`은 임시 값이다. 필터 쿼리를 연결할 때 백엔드와 값을 맞춘다.
 export const LIST_FILTER_CATEGORIES = [
@@ -45,13 +45,13 @@ export const LIST_FILTER_CATEGORIES = [
   "ETC",
 ] as const;
 
-/** 필터 패널의 찾음 여부 선택지. 첫 값이 기본값이고, 라벨은 `ListFilterPanel`의 `findStatus.{value}` 키다. */
+/** 필터 모달의 찾음 여부 선택지. 첫 값이 기본값이고, 라벨은 `ListFilterModal`의 `findStatus.{value}` 키다. */
 export const LIST_FILTER_FIND_STATUSES = ["ALL", "SEARCHING", "FOUND"] as const;
 
-/** 필터 패널의 정렬 선택지. 첫 값이 기본값이고, 라벨은 `ListFilterPanel`의 `sort.{value}` 키다. */
+/** 필터 모달의 정렬 선택지. 첫 값이 기본값이고, 라벨은 `ListFilterModal`의 `sort.{value}` 키다. */
 export const LIST_FILTER_SORTS = ["LATEST", "OLDEST", "MOST_FAVORITED", "MOST_VIEWED"] as const;
 
-/** 필터 패널을 처음 열거나 초기화했을 때의 값입니다. */
+/** 필터 모달을 처음 열거나 초기화했을 때의 값입니다. */
 export const LIST_FILTER_DEFAULTS: ListFilters = {
   region: "",
   category: LIST_FILTER_CATEGORIES[0],

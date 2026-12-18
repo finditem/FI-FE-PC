@@ -4,7 +4,7 @@ import type {
   LIST_FILTER_SORTS,
 } from "../_constants/LIST_CONST";
 
-/** 필터 패널에서 고른 값입니다. 적용하기를 누르기 전까지는 패널 안에서만 바뀝니다. */
+/** 필터 모달에서 고른 값입니다. 적용하기를 누르기 전까지는 모달 안에서만 바뀝니다. */
 export interface ListFilters {
   /** 고른 지역. 비어 있으면 지역 필터가 없습니다. */
   region: string;

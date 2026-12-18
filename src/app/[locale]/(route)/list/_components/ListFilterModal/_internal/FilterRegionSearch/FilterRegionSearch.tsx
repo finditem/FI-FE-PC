@@ -4,7 +4,7 @@ import { Icon } from "@/components";
 import { MOCK_LIST_REGION_SUGGESTIONS } from "@/mock/data";
 
 /**
- * 필터 패널의 지역 섹션입니다. 지역명을 입력하면 검색창 아래에 추천 지역이 뜨고, 고른 지역은 검색창 아래 칩으로 보여 줍니다.
+ * 필터 모달의 지역 섹션입니다. 지역명을 입력하면 검색창 아래에 추천 지역이 뜨고, 고른 지역은 검색창 아래 칩으로 보여 줍니다.
  *
  * @remarks
  * - 추천 지역 목록은 다음 섹션 위에 겹쳐 뜨고, 지역을 고르면 검색어를 비우고 목록을 닫습니다.
@@ -28,7 +28,7 @@ const FilterRegionSearch = ({
   region: string;
   onChange: (region: string) => void;
 }) => {
-  const t = useTranslations("ListFilterPanel");
+  const t = useTranslations("ListFilterModal");
   const [keyword, setKeyword] = useState("");
 
   // TODO(수현): 지역 검색 API(VWorld)를 옮길 때 mock 대신 검색 결과를 보여 준다.

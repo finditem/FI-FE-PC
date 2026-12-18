@@ -320,7 +320,7 @@
     "filterAriaLabel": "게시글",
     "write": "글쓰기"
   },
-  "ListFilterPanel": {
+  "ListFilterModal": {
     "title": "필터",
     "close": "필터 닫기",
     "regionLabel": "지역 검색",
