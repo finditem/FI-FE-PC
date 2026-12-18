@@ -111,6 +111,6 @@ Figma `글쓰기 Button`(21192:59003)의 열린 상태를 기준으로 한다. �
 - [x] 하드코딩 대신 `useTranslations`로 구현
 - [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
-- [ ] `npm run test`, `npm run build` 통과
+- [x] `npm run test`, `npm run build` 통과
 - [ ] 글쓰기 화면을 옮기면 메뉴 링크(`/write/post?type=lost|found`)가 실제 화면으로 가는지 확인한다
 - [ ] 발견했어요 글쓰기 전에 띄우는 경찰청 신고 안내 모달(FI-FE `FindWarningModal`)을 옮긴다
