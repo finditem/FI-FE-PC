@@ -75,5 +75,5 @@ develop에는 게시글이 없을 때 검색 결과 없음 화면이 보이고 �
 - [x] `parseListQuery`: `?keyword`를 앞뒤 공백을 지운 값으로 읽는다
 - [x] `buildListHref`: 탭·칩·페이지를 옮겨도 검색어를 유지한다
 - [x] `page.tsx`: 검색어가 있으면 `noResult`, 없으면 `noPosts`를 보여 준다
-- [ ] `npm run test`, `npm run build` 통과
+- [x] `npm run test`, `npm run build` 통과
 - [ ] 검색창 입력값으로 `?keyword` 이동을 연결한다 (게시글 검색을 옮길 때)
