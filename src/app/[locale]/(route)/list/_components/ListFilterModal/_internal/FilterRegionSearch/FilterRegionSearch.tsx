@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { useTranslations } from "next-intl";
-import { Icon } from "@/components";
+import { Icon, InputSearch } from "@/components";
 import { MOCK_LIST_REGION_SUGGESTIONS } from "@/mock/data";
 
 /**
@@ -8,7 +8,7 @@ import { MOCK_LIST_REGION_SUGGESTIONS } from "@/mock/data";
  *
  * @remarks
  * - 추천 지역 목록은 다음 섹션 위에 겹쳐 뜨고, 지역을 고르면 검색어를 비우고 목록을 닫습니다.
- * - 검색어가 있을 때만 검색창 오른쪽에 지우기 버튼을 보여 줍니다.
+ * - 검색창은 공통 `InputSearch`를 RHF 모드로 쓰고, 입력값은 `useWatch`로 읽어 추천 지역을 거릅니다. 지우기 버튼도 `InputSearch`가 보여 줍니다.
  * - 칩의 X 버튼을 누르면 지역 필터를 지웁니다.
  *
  * @param region - 지금 고른 지역. 비어 있으면 칩을 숨깁니다.
@@ -29,7 +29,8 @@ const FilterRegionSearch = ({
   onChange: (region: string) => void;
 }) => {
   const t = useTranslations("ListFilterModal");
-  const [keyword, setKeyword] = useState("");
+  const methods = useForm({ defaultValues: { regionKeyword: "" }, mode: "onChange" });
+  const keyword = useWatch({ control: methods.control, name: "regionKeyword" });
 
   // TODO(수현): 지역 검색 API(VWorld)를 옮길 때 mock 대신 검색 결과를 보여 준다.
   const trimmedKeyword = keyword.trim();
@@ -39,7 +40,7 @@ const FilterRegionSearch = ({
 
   const selectRegion = (item: string) => {
     onChange(item);
-    setKeyword("");
+    methods.setValue("regionKeyword", "");
   };
 
   return (
@@ -47,27 +48,16 @@ const FilterRegionSearch = ({
       <section className="flex flex-col gap-3">
         <h3 className="text-body1-semibold text-layout-body-default">{t("field.region")}</h3>
         <div className="relative">
-          <label className="flex h-12 items-center gap-2 rounded-[10px] px-5 bg-fill-neutral-subtle-default">
-            <Icon name="Search" size={16} className="shrink-0 text-layout-body-default" />
-            <span className="sr-only">{t("regionLabel")}</span>
-            <input
-              type="text"
-              value={keyword}
-              onChange={(event) => setKeyword(event.target.value)}
+          <FormProvider {...methods}>
+            <InputSearch
+              name="regionKeyword"
+              mode="RHF"
+              shape="pill"
+              autoComplete="off"
+              aria-label={t("regionLabel")}
               placeholder={t("regionPlaceholder")}
-              className="min-w-0 flex-1 bg-[transparent] text-body1-regular text-labelsVibrant-primary outline-none placeholder:text-neutral-normal-placeholder"
             />
-            {keyword && (
-              <button
-                type="button"
-                aria-label={t("clearRegionKeyword")}
-                onClick={() => setKeyword("")}
-                className="size-6 shrink-0 flex-center"
-              >
-                <Icon name="XCircleFilled" size={20} />
-              </button>
-            )}
-          </label>
+          </FormProvider>
 
           {suggestions.length > 0 && (
             <ul className="absolute inset-x-0 top-[calc(100%+4px)] z-10 rounded-[10px] bg-white p-3 shadow-[0_4px_8px_rgba(0,0,0,0.08),0_0_2px_rgba(0,0,0,0.05)]">

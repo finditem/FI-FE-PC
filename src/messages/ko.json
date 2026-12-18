@@ -325,7 +325,6 @@
     "close": "필터 닫기",
     "regionLabel": "지역 검색",
     "regionPlaceholder": "지역명을 입력해 주세요.",
-    "clearRegionKeyword": "지역 검색어 지우기",
     "removeRegion": "{region} 지역 필터 지우기",
     "reset": "필터 초기화",
     "apply": "적용하기",

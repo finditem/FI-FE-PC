@@ -76,6 +76,7 @@ Figma `Filter` 컴포넌트 세트(21123:66044)의 기본·지역 검색·지역
 - [x] `_components/ListFilterButton`: 툴바 필터 버튼을 `Filter size="large"`로 바꾸고, 누르면 필터 모달을 연다
 - [x] `_components/ListFilterModal`: `document.body` 포털, `bg-dimTransparent` 딤, 스크롤 잠금과 Esc·배경 클릭 닫기(`useModalLockAndEsc`, `useModalBackdrop`), 헤더(제목, 닫기), 지역·카테고리·찾음 여부·정렬 섹션, 초기화와 적용하기 버튼
 - [x] `ListFilterModal/_internal/FilterRegionSearch`: 지역 검색창, 추천 지역 목록, 고른 지역 칩과 지우기 버튼
+- [x] 지역 검색창을 공통 `InputSearch`(RHF 모드, `shape="pill"`)로 교체하고 입력값은 `useWatch`로 읽기
 - [x] `ListFilterModal/_internal/FilterOptionGroup`: 섹션 제목과 `Filter variant="filled"` 선택지 묶음
 - [x] 추천 지역 mock(`MOCK_LIST_REGION_SUGGESTIONS`)을 `src/mock/data/list.data.ts`에 추가
 - [x] 네임스페이스 정하기: `ListFilterModal`

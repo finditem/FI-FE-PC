@@ -325,7 +325,6 @@
     "close": "Close filter",
     "regionLabel": "Search region",
     "regionPlaceholder": "Enter a region name.",
-    "clearRegionKeyword": "Clear region search",
     "removeRegion": "Remove the {region} region filter",
     "reset": "Reset filters",
     "apply": "Apply",
