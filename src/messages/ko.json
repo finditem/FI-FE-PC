@@ -389,5 +389,8 @@
       "CARD": "카드",
       "ETC": "기타"
     }
+  },
+  "InputEmail": {
+    "suggestionAriaLabel": "{email}로 입력"
   }
 }
