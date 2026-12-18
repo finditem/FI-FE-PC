@@ -349,6 +349,16 @@
     "next": "다음 페이지",
     "page": "{page}페이지"
   },
+  "Badge": {
+    "label": {
+      "new": "새 글",
+      "hot": "인기 글"
+    },
+    "text": {
+      "new": "NEW",
+      "hot": "HOT"
+    }
+  },
   "ListItemImage": {
     "categoryFallbackAlt": "{category} 기본 이미지",
     "imageCount": "사진 수",
