@@ -296,8 +296,9 @@
     "description": "From police lost-and-found records to tips from your neighbors, find them all in one place on finditem!."
   },
   "ListEmpty": {
-    "title": "No results found.",
-    "description": "Please check what you entered and try again."
+    "noPostsTitle": "No posts yet.\nBe the first to write one!",
+    "noResultTitle": "No results found.",
+    "noResultDescription": "Please check what you entered and try again."
   },
   "ListBanner": {
     "logoAlt": "finditem!",
@@ -314,6 +315,7 @@
   "ListToolbar": {
     "searchLabel": "Search posts",
     "searchPlaceholder": "Search by title, content, or address.",
+    "searchPlaceholderFiltered": "Search by title or content.",
     "filter": "Filter",
     "write": "Write"
   },
@@ -348,5 +350,86 @@
     "prev": "Previous page",
     "next": "Next page",
     "page": "Page {page}"
+  },
+  "Badge": {
+    "label": {
+      "new": "New post",
+      "hot": "Popular post"
+    },
+    "text": {
+      "new": "NEW",
+      "hot": "HOT"
+    }
+  },
+  "ListItemImage": {
+    "categoryFallbackAlt": "Default image for {category}",
+    "imageCount": "Number of photos",
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
+  "PostListItem": {
+    "thumbnailAlt": "Photo of {title}",
+    "favoriteCount": "Favorites",
+    "viewCount": "Views",
+    "postStatus": {
+      "SEARCHING": "Searching",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
+  "InputEmail": {
+    "suggestionAriaLabel": "Enter {email}"
+  },
+  "RecentSearchItem": {
+    "removeAriaLabel": "Remove recent search {keyword}"
+  },
+  "PlaceSearchDropdown": {
+    "recentTitle": "Recent searches",
+    "clearAll": "Clear all",
+    "emptyTitle": "No recent searches yet",
+    "outOfAreaTitle": "‘{keyword}’ is outside the Seongsu area",
+    "outOfAreaDescription": "Finditem only searches around Seongsu-dong.\nTry a place or street name near Seongsu.",
+    "tabs": {
+      "address": "Address",
+      "place": "Place"
+    },
+    "recommendTitle": "Popular searches",
+    "recommended": {
+      "seongsuStation": "Seongsu Station",
+      "ttukseomStation": "Ttukseom Station",
+      "seoulForest": "Seoul Forest",
+      "yeonmujangGil": "Yeonmujang-gil",
+      "seongsuiRo": "Seongsui-ro"
+    },
+    "keyboard": {
+      "move": {
+        "key": "↑ ↓",
+        "action": "Move"
+      },
+      "select": {
+        "key": "Enter",
+        "action": "Select"
+      },
+      "close": {
+        "key": "Esc",
+        "action": "Close"
+      }
+    },
+    "searchScope": "Search area · Seongsu-dong"
   }
 }

@@ -29,7 +29,8 @@ export default async function Page({ searchParams }: PageProps) {
       />
 
       <div className="mx-auto w-[1140px]">
-        <ListToolbar />
+        {/* TODO(수현): 필터 패널을 옮길 때 `region`·`category` 등 필터 쿼리가 있으면 `hasFilter`를 켠다. */}
+        <ListToolbar hasFilter={false} />
         <ListScopeChips query={query} />
 
         {/* TODO(수현): 전체·우리동네 칩 목록(요약 줄이 있는 게시글 카드)을 퍼블리싱할 때 이 자리를 채운다. 그 전까지는 게시글이 없는 화면을 보여 준다. */}
@@ -45,7 +46,7 @@ export default async function Page({ searchParams }: PageProps) {
             </div>
           </>
         ) : (
-          <ListEmpty />
+          <ListEmpty variant={query.keyword ? "noResult" : "noPosts"} />
         )}
       </div>
     </div>

@@ -3,6 +3,7 @@ import type { ListPostCategory } from "../_types/ListPost";
 export const LIST_TYPE_PARAM = "type";
 export const LIST_SCOPE_PARAM = "scope";
 export const LIST_PAGE_PARAM = "page";
+export const LIST_KEYWORD_PARAM = "keyword";
 
 /** 분실/발견 탭. 첫 값이 기본 탭입니다. 라벨은 `ListBanner` 번역 네임스페이스의 `tab.{value}` 키다. */
 export const LIST_TYPES = ["lost", "found"] as const;
