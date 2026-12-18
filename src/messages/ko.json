@@ -358,5 +358,18 @@
       "new": "NEW",
       "hot": "HOT"
     }
+  },
+  "ListItemImage": {
+    "categoryFallbackAlt": "{category} 기본 이미지",
+    "imageCount": "사진 수",
+    "category": {
+      "ELECTRONICS": "전자기기",
+      "WALLET": "지갑",
+      "ID_CARD": "신분증",
+      "JEWELRY": "귀금속",
+      "BAG": "가방",
+      "CARD": "카드",
+      "ETC": "기타"
+    }
   }
 }
