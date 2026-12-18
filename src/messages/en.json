@@ -392,5 +392,8 @@
   },
   "InputEmail": {
     "suggestionAriaLabel": "Enter {email}"
+  },
+  "RecentSearchItem": {
+    "removeAriaLabel": "Remove recent search {keyword}"
   }
 }

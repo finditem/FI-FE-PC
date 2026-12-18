@@ -33,3 +33,4 @@ export { default as Chip } from "./Chip/Chip";
 export type { ChipType, ChipSize } from "./Chip/ChipTypes";
 export { default as Badge } from "./Badge/Badge";
 export { default as ListItemImage } from "./ListItemImage/ListItemImage";
+export { default as RecentSearchItem } from "./RecentSearchItem/RecentSearchItem";

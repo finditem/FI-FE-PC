@@ -392,5 +392,8 @@
   },
   "InputEmail": {
     "suggestionAriaLabel": "{email}로 입력"
+  },
+  "RecentSearchItem": {
+    "removeAriaLabel": "최근 검색어 {keyword} 삭제"
   }
 }
