@@ -159,5 +159,6 @@
   "ListWrite": "list-write",
   "PaginationChevron": "pagination-chevron",
   "PaginationDots": "pagination-dots",
-  "ListPlus": "list-plus"
+  "ListPlus": "list-plus",
+  "PlaceStore": "place-store"
 }
