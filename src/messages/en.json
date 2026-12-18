@@ -317,7 +317,6 @@
     "searchPlaceholder": "Search by title, content, or address.",
     "searchPlaceholderFiltered": "Search by title or content.",
     "filter": "Filter",
-    "filterAriaLabel": "Post",
     "write": "Write"
   },
   "ListFilterModal": {

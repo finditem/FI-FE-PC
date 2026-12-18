@@ -74,6 +74,7 @@ Figma `Filter` 컴포넌트 세트(21123:66044)의 기본·지역 검색·지역
 - [x] 공통 `Filter`에 `size="large"`(툴바 버튼)와 `variant="filled"`(모달 선택지) 추가. 별도 브랜치 `design/filter-large`에서 만들어 이 브랜치에 가져온다
 - [x] 초기화 아이콘(`icon/arrow-rotate-right-01`)을 SVG로 받아 스프라이트에 등록
 - [x] `_components/ListFilterButton`: 툴바 필터 버튼을 `Filter size="large"`로 바꾸고, 누르면 필터 모달을 연다
+- [x] 툴바 필터 버튼을 공통 `Button`(outlined, big, `gap={6}`, 아이콘 18px)으로 교체하고 `Filter`의 large 크기는 되돌린다. 간격 prop은 `design/button-gap`에서 가져온다
 - [x] `_components/ListFilterModal`: `document.body` 포털, `bg-dimTransparent` 딤, 스크롤 잠금과 Esc·배경 클릭 닫기(`useModalLockAndEsc`, `useModalBackdrop`), 헤더(제목, 닫기), 지역·카테고리·찾음 여부·정렬 섹션, 초기화와 적용하기 버튼
 - [x] `ListFilterModal/_internal/FilterRegionSearch`: 지역 검색창, 추천 지역 목록, 고른 지역 칩과 지우기 버튼
 - [x] 지역 검색창을 공통 `InputSearch`(RHF 모드, `shape="pill"`)로 교체하고 입력값은 `useWatch`로 읽기

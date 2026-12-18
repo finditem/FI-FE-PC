@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Filter } from "@/components";
+import { Button } from "@/components";
 import { LIST_FILTER_DEFAULTS } from "../../_constants/LIST_CONST";
 import type { ListFilters } from "../../_types/ListFilter";
 import ListFilterModal from "../ListFilterModal/ListFilterModal";
@@ -11,7 +11,7 @@ import ListFilterModal from "../ListFilterModal/ListFilterModal";
  * 게시글 목록 툴바의 필터 버튼입니다. 누르면 화면 가운데에 필터 모달을 엽니다.
  *
  * @remarks
- * - 버튼은 공통 `Filter`의 `size="large"`입니다.
+ * - 버튼은 공통 `Button`의 outlined, big 크기이고, 시안대로 아이콘은 18px, 아이콘과 글자 사이는 6px입니다.
  * - 적용한 필터는 아직 이 컴포넌트 안에만 남고 목록에는 반영되지 않습니다.
  *
  * @author suhyeon
@@ -36,16 +36,16 @@ const ListFilterButton = () => {
 
   return (
     <>
-      <Filter
-        size="large"
-        ariaLabel={t("filterAriaLabel")}
-        onSelected={false}
-        icon={{ name: "ListFilter" }}
+      <Button
+        variant="outlined"
+        size="big"
+        gap={6}
+        icon={{ name: "ListFilter", size: 18 }}
         aria-haspopup="dialog"
         onClick={() => setIsOpen(true)}
       >
         {t("filter")}
-      </Filter>
+      </Button>
 
       {isOpen && <ListFilterModal value={filters} onApply={handleApply} onClose={close} />}
     </>
