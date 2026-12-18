@@ -26,3 +26,4 @@ export { default as FloatingButton } from "./Buttons/FloatingButton/FloatingButt
 export { default as Favorite } from "./Buttons/Favorite/Favorite";
 export { default as ImageSelectButton } from "./Buttons/ImageSelectButton/ImageSelectButton";
 export { default as Toast } from "./Toast/Toast";
+export { default as RecentSearchItem } from "./RecentSearchItem/RecentSearchItem";

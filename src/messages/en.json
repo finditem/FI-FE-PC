@@ -348,5 +348,8 @@
     "prev": "Previous page",
     "next": "Next page",
     "page": "Page {page}"
+  },
+  "RecentSearchItem": {
+    "removeAriaLabel": "Remove recent search {keyword}"
   }
 }

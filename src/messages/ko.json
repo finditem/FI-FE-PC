@@ -348,5 +348,8 @@
     "prev": "이전 페이지",
     "next": "다음 페이지",
     "page": "{page}페이지"
+  },
+  "RecentSearchItem": {
+    "removeAriaLabel": "최근 검색어 {keyword} 삭제"
   }
 }
