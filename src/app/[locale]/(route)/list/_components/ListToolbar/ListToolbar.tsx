@@ -1,21 +1,25 @@
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
+import ListFilterButton from "../ListFilterButton/ListFilterButton";
 
 /**
  * 게시글 목록의 검색창, 필터 버튼, 글쓰기 버튼 줄입니다.
  *
  * @remarks
- * - 검색, 필터 패널, 글쓰기 메뉴가 아직 없어 모양만 있습니다.
+ * - 검색과 글쓰기 메뉴가 아직 없어 모양만 있습니다. 필터 버튼은 `ListFilterButton`이 필터 모달까지 엽니다.
  * - 글쓰기 버튼 테두리는 Figma의 흰 그라데이션 선(모서리 100%, 가운데 30%)을 `border-box` 배경으로 그립니다.
+ * - 필터가 걸려 있으면 검색 placeholder에서 주소를 빼고 제목과 내용만 안내합니다.
+ *
+ * @param hasFilter - 지역·카테고리 등 필터가 하나라도 걸려 있는지 여부. 기본값은 `false`입니다.
  *
  * @author suhyeon
  *
  * @example
  * ```tsx
- * <ListToolbar />
+ * <ListToolbar hasFilter={false} />
  * ```
  */
-const ListToolbar = () => {
+const ListToolbar = ({ hasFilter = false }: { hasFilter?: boolean }) => {
   const t = useTranslations("ListToolbar");
 
   return (
@@ -27,19 +31,12 @@ const ListToolbar = () => {
           <span className="sr-only">{t("searchLabel")}</span>
           <input
             type="search"
-            placeholder={t("searchPlaceholder")}
+            placeholder={t(hasFilter ? "searchPlaceholderFiltered" : "searchPlaceholder")}
             className="min-w-0 flex-1 bg-[transparent] text-body1-regular text-labelsVibrant-primary outline-none placeholder:text-neutral-normal-placeholder"
           />
         </label>
 
-        {/* TODO(수현): 필터 패널을 옮길 때 지역·카테고리·기간 필터를 연다. */}
-        <button
-          type="button"
-          className="flex h-12 min-w-20 items-center gap-1.5 rounded-[10px] bg-white px-3.5 text-body1-semibold text-neutral-normal-default outline outline-1 -outline-offset-1 outline-labelsVibrant-quaternary"
-        >
-          <Icon name="ListFilter" size={18} />
-          {t("filter")}
-        </button>
+        <ListFilterButton />
       </div>
 
       {/* TODO(수현): 글쓰기 메뉴(분실했어요·발견했어요 글쓰기)를 옮길 때 버튼 아래에 연다. */}

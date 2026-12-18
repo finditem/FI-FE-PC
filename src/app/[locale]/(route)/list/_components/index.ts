@@ -4,3 +4,4 @@ export { default as ListScopeChips } from "./ListScopeChips/ListScopeChips";
 export { default as PoliceListCard } from "./PoliceListCard/PoliceListCard";
 export { default as ListPagination } from "./ListPagination/ListPagination";
 export { default as ListEmpty } from "./ListEmpty/ListEmpty";
+export { default as ListFilterButton } from "./ListFilterButton/ListFilterButton";
