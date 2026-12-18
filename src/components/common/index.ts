@@ -28,3 +28,8 @@ export { default as ImageSelectButton } from "./Buttons/ImageSelectButton/ImageS
 export { default as Toast } from "./Toast/Toast";
 export { default as RecentSearchItem } from "./RecentSearchItem/RecentSearchItem";
 export { default as SearchResultItem } from "./SearchResultItem/SearchResultItem";
+export { default as PlaceSearchDropdown } from "./PlaceSearchDropdown/PlaceSearchDropdown";
+export type {
+  RecentSearch,
+  PlaceSearchResult,
+} from "./PlaceSearchDropdown/PlaceSearchDropdownTypes";
