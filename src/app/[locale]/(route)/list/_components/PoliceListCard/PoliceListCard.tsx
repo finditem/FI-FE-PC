@@ -52,8 +52,7 @@ const PoliceListCard = ({ post }: { post: PoliceListPost }) => {
         href={`/public-data/${postType.toLowerCase()}/${atcId}`}
         className="relative flex h-[448px] w-[270px] flex-col overflow-hidden rounded-3xl bg-white shadow-[0_0_10px_rgba(0,0,0,0.1)]"
       >
-        {/* Figma 썸네일 배경(#efefef)은 대응하는 토큰이 없어 값을 그대로 쓴다. */}
-        <span className="relative h-[272px] shrink-0 bg-[#efefef] flex-center">
+        <span className="relative h-[272px] shrink-0 bg-fill-neutralInversed-moderate-default flex-center">
           {thumbnailUrl ? (
             <Image
               src={thumbnailUrl}

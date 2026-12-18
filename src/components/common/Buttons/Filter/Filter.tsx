@@ -9,6 +9,7 @@ import Icon, { Props } from "../../Icon/Icon";
  * @remarks
  * - `ButtonHTMLAttributes`를 확장하므로 `onClick`, `disabled` 등 표준 `button` 속성과 함께 사용할 수 있습니다.
  * - 선택 전에는 흰 바탕에 회색 테두리이고, 마우스를 올리면 회색 바탕, 누르는 동안 더 진한 회색, 선택되면 짙은 회색 바탕에 흰 글씨로 바뀝니다. 포커스 전용 모양은 없습니다.
+ * - `variant="filled"`이면 선택 전에도 테두리 없이 회색 바탕입니다. 필터 모달 안의 선택지처럼 흰 바탕 위에 칩을 여러 개 늘어놓을 때 씁니다.
  * - 크기는 Figma의 Medium(높이 40px), Small(높이 36px)을 `size`로 고르며, 글자 크기·좌우 여백·아이콘 크기·간격이 함께 바뀝니다.
  * - 아이콘은 아래 화살표(`ChevronDown`)를 기준으로 하며, 선택되면 위를 향하도록 뒤집힙니다. 펼침 메뉴를 여는 필터에 쓰는 것을 전제로 합니다.
  * - `loading`이면 아이콘과 글자 대신 회색 스피너가 보이고 버튼이 비활성화됩니다. 로딩 칩은 Figma대로 `size`와 관계없이 56×36px입니다.
@@ -22,6 +23,8 @@ interface FilterProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
   /** 버튼 크기. medium은 높이 40px·글자 16px·아이콘 18px, small은 높이 36px·글자 14px·아이콘 16px입니다. (default: 'medium') */
   size?: "medium" | "small";
+  /** 선택 전 모양. outlined는 흰 바탕에 회색 테두리, filled는 테두리 없는 회색 바탕입니다. (default: 'outlined') */
+  variant?: "outlined" | "filled";
   /** 로딩 시 스피너 표시 및 비활성 (default: false) */
   loading?: boolean;
   /** 표시할 아이콘에 넘길 `Icon` 설정 (`name` 등). 크기는 `size`에 맞춰 정해지며, `loading`이면 스피너가 우선합니다. */
@@ -71,6 +74,7 @@ const LOADING_STYLE = "h-9 px-[17px]";
 const Filter = ({
   children,
   size = "medium",
+  variant = "outlined",
   loading = false,
   icon,
   iconPosition,
@@ -108,7 +112,9 @@ const Filter = ({
         "inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border transition-colors duration-150",
         loading ? LOADING_STYLE : cn(sizeStyle.base, icon ? sizeStyle.withIcon : sizeStyle.text),
         !onSelected &&
-          "border-labelsVibrant-quaternary bg-white text-neutralInversed-normal-default",
+          (variant === "filled"
+            ? "border-[transparent] text-neutralInversed-normal-default bg-fill-neutralInversed-normal-default"
+            : "border-labelsVibrant-quaternary bg-white text-neutralInversed-normal-default"),
         !onSelected &&
           "enabled:hover:border-[transparent] enabled:hover:text-neutralInversed-normal-hover enabled:hover:bg-fill-neutralInversed-normal-hover",
         !onSelected &&
