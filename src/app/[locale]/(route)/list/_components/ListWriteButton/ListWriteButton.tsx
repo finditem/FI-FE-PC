@@ -14,7 +14,7 @@ import { LIST_WRITE_MENU } from "../../_constants/LIST_CONST";
  * @remarks
  * - 메뉴는 버튼 오른쪽 끝에 맞춰 4px 아래에 열리고, 다시 누르거나 바깥을 누르거나 Esc를 누르면 닫힙니다.
  * - 메뉴가 열려 있는 동안 버튼은 눌린 초록(`#009e53`)으로 보입니다.
- * - 버튼 테두리는 Figma의 흰 그라데이션 선(모서리 100%, 가운데 30%)을 `border-box` 배경으로 그립니다.
+ * - Figma의 흰 그라데이션 테두리는 그리지 않습니다.
  * - 메뉴 아이콘은 Figma 아이콘과 모양이 같은 기존 `LostWriteBtn`, `FindWriteBtn`을 24px로 씁니다. 두 SVG는 색을 지정하지 않아 `fill-*` 클래스로 칠합니다.
  *
  * @author suhyeon
@@ -54,10 +54,8 @@ const ListWriteButton = () => {
           aria-haspopup="menu"
           onClick={() => setIsOpen((prev) => !prev)}
           className={cn(
-            "flex h-12 items-center gap-2 rounded-full border border-[transparent] pl-[17px] pr-[19px] text-body1-semibold text-brand-subtle-default shadow-[0_4px_8px_rgba(0,0,0,0.1)]",
-            isOpen
-              ? "[background:linear-gradient(#009e53,#009e53)_padding-box,linear-gradient(135deg,#fff,rgba(255,255,255,0.3)_57%,#fff)_border-box]"
-              : "[background:linear-gradient(#00b76e,#00b76e)_padding-box,linear-gradient(135deg,#fff,rgba(255,255,255,0.3)_57%,#fff)_border-box]"
+            "flex h-12 items-center gap-2 rounded-full pl-[18px] pr-5 text-body1-semibold text-brand-subtle-default shadow-[0_4px_8px_rgba(0,0,0,0.1)]",
+            isOpen ? "bg-fill-brand-strong-pressed" : "bg-fill-brand-strong-default"
           )}
         >
           <Icon name="ListWrite" size={20} />
