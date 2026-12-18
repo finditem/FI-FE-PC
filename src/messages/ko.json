@@ -296,8 +296,9 @@
     "description": "경찰청 분실물 정보부터 우리 동네 이웃의 제보까지, 찾길에서 한곳에 모아 찾아보세요."
   },
   "ListEmpty": {
-    "title": "검색 결과가 없습니다.",
-    "description": "입력한 내용을 다시 한 번 확인해 주세요."
+    "noPostsTitle": "아직 게시글이 없어요.\n가장 먼저 작성해보세요!",
+    "noResultTitle": "검색 결과가 없습니다.",
+    "noResultDescription": "입력한 내용을 다시 한 번 확인해 주세요."
   },
   "ListBanner": {
     "logoAlt": "찾길",
@@ -314,6 +315,7 @@
   "ListToolbar": {
     "searchLabel": "게시글 검색",
     "searchPlaceholder": "제목, 내용, 주소를 입력해 주세요.",
+    "searchPlaceholderFiltered": "제목, 내용을 입력해 주세요.",
     "filter": "필터",
     "write": "글쓰기"
   },

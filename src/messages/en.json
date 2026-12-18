@@ -296,8 +296,9 @@
     "description": "From police lost-and-found records to tips from your neighbors, find them all in one place on finditem!."
   },
   "ListEmpty": {
-    "title": "No results found.",
-    "description": "Please check what you entered and try again."
+    "noPostsTitle": "No posts yet.\nBe the first to write one!",
+    "noResultTitle": "No results found.",
+    "noResultDescription": "Please check what you entered and try again."
   },
   "ListBanner": {
     "logoAlt": "finditem!",
@@ -314,6 +315,7 @@
   "ListToolbar": {
     "searchLabel": "Search posts",
     "searchPlaceholder": "Search by title, content, or address.",
+    "searchPlaceholderFiltered": "Search by title or content.",
     "filter": "Filter",
     "write": "Write"
   },
