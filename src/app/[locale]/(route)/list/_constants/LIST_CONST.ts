@@ -19,6 +19,15 @@ export const LIST_SCOPES = [
   { value: "police", icon: "ListPolice", iconHeight: 16 },
 ] as const;
 
+/**
+ * 글쓰기 메뉴 항목. 제목과 설명은 `ListWriteButton` 번역 네임스페이스의 `{type}Title`, `{type}Description` 키다.
+ * 주소는 FI-FE 글쓰기 화면(`/write/post?type=lost|found`)을 따른다.
+ */
+export const LIST_WRITE_MENU = [
+  { type: "lost", icon: "LostWriteBtn" },
+  { type: "found", icon: "FindWriteBtn" },
+] as const;
+
 export const CATEGORY_ICON = {
   ELECTRONICS: "CategoryElectronics",
   WALLET: "CategoryWallet",

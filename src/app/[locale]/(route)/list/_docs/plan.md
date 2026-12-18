@@ -98,3 +98,19 @@ develop에는 게시글이 없을 때 검색 결과 없음 화면이 보이고 �
 - [x] `page.tsx`: 검색어가 있으면 `noResult`, 없으면 `noPosts`를 보여 준다
 - [x] `npm run test`, `npm run build` 통과
 - [ ] 검색창 입력값으로 `?keyword` 이동을 연결한다 (게시글 검색을 옮길 때)
+
+## 글쓰기 메뉴 퍼블리싱 (PC)
+
+Figma `글쓰기 Button`(21192:59003)의 열린 상태를 기준으로 한다. 글쓰기 버튼을 누르면 버튼 오른쪽 끝에 맞춰 4px 아래에 흰 메뉴(300px, 모서리 16px, 그림자 X0 Y0 B12 #000 4%)를 열고, 열린 동안 버튼은 눌린 초록(`#009e53`)으로 보인다. 아이콘은 Figma 공식 MCP 한도로 SVG를 받지 못해 모양이 같은 기존 `LostWriteBtn`, `FindWriteBtn`을 쓴다.
+
+- [x] `lost-write-btn.svg`, `find-write-btn.svg`: 고정 회색(`#5D5D5D`)을 `currentColor`로 바꿔 초록으로 칠할 수 있게 하고 스프라이트를 다시 만든다
+- [x] `LIST_CONST`: 글쓰기 메뉴 항목(`LIST_WRITE_MENU`, 분실·발견과 아이콘)
+- [x] `_components/ListWriteButton`: 글쓰기 버튼과 메뉴(54px 아이콘 틀, 제목, 설명), 다시 누르기·바깥 클릭·Esc로 닫기
+- [x] `ListToolbar`: 글쓰기 버튼 자리를 `ListWriteButton`으로 바꾼다
+- [x] 네임스페이스 정하기: `ListWriteButton`
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [ ] `npm run test`, `npm run build` 통과
+- [ ] 글쓰기 화면을 옮기면 메뉴 링크(`/write/post?type=lost|found`)가 실제 화면으로 가는지 확인한다
+- [ ] 발견했어요 글쓰기 전에 띄우는 경찰청 신고 안내 모달(FI-FE `FindWarningModal`)을 옮긴다
