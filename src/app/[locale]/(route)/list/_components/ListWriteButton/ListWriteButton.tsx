@@ -15,7 +15,7 @@ import { LIST_WRITE_MENU } from "../../_constants/LIST_CONST";
  * - 메뉴는 버튼 오른쪽 끝에 맞춰 4px 아래에 열리고, 다시 누르거나 바깥을 누르거나 Esc를 누르면 닫힙니다.
  * - 메뉴가 열려 있는 동안 버튼은 눌린 초록(`#009e53`)으로 보입니다.
  * - 버튼 테두리는 Figma의 흰 그라데이션 선(모서리 100%, 가운데 30%)을 `border-box` 배경으로 그립니다.
- * - 메뉴 아이콘은 Figma 아이콘과 모양이 같은 기존 `LostWriteBtn`, `FindWriteBtn`을 24px로 씁니다.
+ * - 메뉴 아이콘은 Figma 아이콘과 모양이 같은 기존 `LostWriteBtn`, `FindWriteBtn`을 24px로 씁니다. 두 SVG는 색을 지정하지 않아 `fill-*` 클래스로 칠합니다.
  *
  * @author suhyeon
  *
@@ -81,14 +81,13 @@ const ListWriteButton = () => {
               className="flex items-center gap-[14px] rounded-2xl p-[10px]"
             >
               <span className="size-[54px] shrink-0 rounded-[10px] border border-divider-default bg-fill-neutral-subtle-default flex-center">
-                {/* TODO(수현): 확인 필요 - 아이콘 색 rgba(30,184,123,0.7)은 `fill.brand.normal.default`에만 있어 글자색 클래스가 없다. `fg.brand`에는 같은 값이 없어 임의 값으로 둔다. */}
-                <Icon name={icon} size={24} className="text-[rgba(30,184,123,0.7)]" />
+                <Icon name={icon} size={24} className="fill-brand-normal-default" />
               </span>
               <span className="flex flex-col gap-0.5">
                 <span className="text-body1-semibold text-neutral-normal-default">
                   {t(`${type}Title`)}
                 </span>
-                <span className="text-caption1-medium text-neutral-normal-disabled">
+                <span className="text-caption1-medium text-neutral-normal-pressed">
                   {t(`${type}Description`)}
                 </span>
               </span>
