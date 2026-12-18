@@ -395,5 +395,39 @@
   },
   "RecentSearchItem": {
     "removeAriaLabel": "Remove recent search {keyword}"
+  },
+  "PlaceSearchDropdown": {
+    "recentTitle": "Recent searches",
+    "clearAll": "Clear all",
+    "emptyTitle": "No recent searches yet",
+    "outOfAreaTitle": "‘{keyword}’ is outside the Seongsu area",
+    "outOfAreaDescription": "Finditem only searches around Seongsu-dong.\nTry a place or street name near Seongsu.",
+    "tabs": {
+      "address": "Address",
+      "place": "Place"
+    },
+    "recommendTitle": "Popular searches",
+    "recommended": {
+      "seongsuStation": "Seongsu Station",
+      "ttukseomStation": "Ttukseom Station",
+      "seoulForest": "Seoul Forest",
+      "yeonmujangGil": "Yeonmujang-gil",
+      "seongsuiRo": "Seongsui-ro"
+    },
+    "keyboard": {
+      "move": {
+        "key": "↑ ↓",
+        "action": "Move"
+      },
+      "select": {
+        "key": "Enter",
+        "action": "Select"
+      },
+      "close": {
+        "key": "Esc",
+        "action": "Close"
+      }
+    },
+    "searchScope": "Search area · Seongsu-dong"
   }
 }
