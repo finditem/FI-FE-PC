@@ -1,37 +1,46 @@
-import { MOCK_HOME_NEIGHBORHOOD_ITEMS, MOCK_HOME_NEIGHBORHOOD_PLACES } from "@/mock/data";
 import {
-  HomeMapArea,
-  LostFindActions,
-  MarkerPostSummary,
-  NeighborhoodItemSection,
-  NeighborhoodPlaceSection,
-  PoliceBanner,
-} from "./_components";
-import { MARKER_ID } from "./_constants/HOME_CONST";
+  MOCK_HOME_FILTER_PLACES,
+  MOCK_HOME_NEIGHBORHOOD_ITEMS,
+  MOCK_HOME_NEIGHBORHOOD_PLACES,
+} from "@/mock/data";
+import { HomeMapArea, HomeSidePanel, MarkerPostSummary, PlaceFilterPanel } from "./_components";
+import {
+  MARKER_ID,
+  PLACE_FILTER_PARAM,
+  PLACE_FILTER_TO_TYPE,
+  type PlaceFilterValue,
+} from "./_constants/HOME_CONST";
 
 interface PageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
 export default async function Home({ searchParams }: PageProps) {
-  const isMarkerSelected = !!(await searchParams)[MARKER_ID];
+  const params = await searchParams;
+  const isMarkerSelected = !!params[MARKER_ID];
+  const placeParam = params[PLACE_FILTER_PARAM];
+  const placeValue =
+    typeof placeParam === "string" && placeParam in PLACE_FILTER_TO_TYPE
+      ? (placeParam as PlaceFilterValue)
+      : null;
 
   // TODO(수현): 게시글·장소 API를 옮길 때 mock 데이터를 동네 분실물, 동네 장소 응답으로 바꾼다.
   return (
     <div className="flex min-h-0 flex-1">
       {isMarkerSelected ? (
         <MarkerPostSummary />
+      ) : placeValue ? (
+        <PlaceFilterPanel
+          placeValue={placeValue}
+          places={MOCK_HOME_FILTER_PLACES.filter(
+            (place) => place.type === PLACE_FILTER_TO_TYPE[placeValue]
+          )}
+        />
       ) : (
-        <div className="h-full w-[634px] shrink-0 overflow-y-scroll pc-scrollbar">
-          <div className="flex w-[620px] flex-col gap-16 px-10 py-10">
-            <LostFindActions />
-            <div className="flex flex-col gap-9">
-              <NeighborhoodItemSection items={MOCK_HOME_NEIGHBORHOOD_ITEMS} />
-              <PoliceBanner />
-            </div>
-            <NeighborhoodPlaceSection places={MOCK_HOME_NEIGHBORHOOD_PLACES} />
-          </div>
-        </div>
+        <HomeSidePanel
+          items={MOCK_HOME_NEIGHBORHOOD_ITEMS}
+          places={MOCK_HOME_NEIGHBORHOOD_PLACES}
+        />
       )}
       <HomeMapArea />
     </div>
