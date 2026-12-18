@@ -2,6 +2,8 @@ import { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 import { cn } from "@/utils";
 import {
   SIZE_STYLES,
+  GAP_STYLES,
+  DEFAULT_GAP,
   PADDING_STYLES,
   SOLID_MIN_WIDTH,
   ICON_SIZE,
@@ -9,6 +11,7 @@ import {
   LOADING_ICON,
   BASE_STYLES,
 } from "./constantButton";
+import type { ButtonGap } from "./constantButton";
 import Icon, { Props } from "../../Icon/Icon";
 
 type Size = "big" | "medium" | "small";
@@ -23,6 +26,7 @@ type Size = "big" | "medium" | "small";
  * - `ignoreBase`가 `true`이면 기본·크기·variant 클래스를 붙이지 않고 넘긴 `className`만 사용합니다.
  * - 크기는 Figma PC 버튼을 따릅니다. big 48px, medium 40px, small 36px이고, solid는 최소 너비(80/80/64px)가 있습니다.
  * - 아이콘 크기는 `size`에 맞춰 20/18/16px로 정해지며, `icon.size`로 덮어쓸 수 있습니다.
+ * - 아이콘과 글자 사이 간격은 `size`에 맞춰 8/6/4px로 정해지며, `gap`으로 덮어쓸 수 있습니다. `cn`이 겹치는 Tailwind 클래스를 합치지 않으므로 간격은 `className` 대신 `gap`으로 바꿉니다.
  * - 로딩 스피너 색은 Figma대로 solid normal은 흰색, solid subtle은 초록, outlined와 inversed는 회색입니다.
  *
  * @author hyungjun
@@ -37,6 +41,8 @@ type ButtonProps<E extends ElementType = "button"> = {
   hierarchy?: "normal" | "subtle";
   /** 버튼 크기 (default: 'medium') */
   size?: Size;
+  /** 아이콘과 글자 사이 간격(px). 시안이 크기별 기본값과 다를 때만 넘깁니다. (default: big 8, medium 6, small 4) */
+  gap?: ButtonGap;
   /** 아이콘을 자식 콘텐츠 기준 앞·뒤 배치 (`icon`이 있을 때만 적용, default: 'leading') */
   iconPosition?: "leading" | "trailing";
   /** 버튼에 표시할 아이콘에 넘길 `Icon` 설정 (`name` 등) */
@@ -61,6 +67,7 @@ type ButtonProps<E extends ElementType = "button"> = {
  *   variant="solid"
  *   hierarchy="normal"
  *   size="medium"
+ *   gap={4}
  *   icon={{ name: "Plus" }}
  *   iconPosition="leading"
  *   onClick={handleClick}
@@ -85,6 +92,7 @@ const Button = <E extends ElementType = "button">({
   variant = "solid",
   hierarchy = "normal",
   size = "medium",
+  gap,
   iconPosition,
   icon,
   loading = false,
@@ -118,6 +126,7 @@ const Button = <E extends ElementType = "button">({
     : cn(
         BASE_STYLES,
         SIZE_STYLES[size],
+        GAP_STYLES[gap ?? DEFAULT_GAP[size]],
         paddingClass,
         isSolid && SOLID_MIN_WIDTH[size],
         variantClass,

@@ -2,11 +2,31 @@ import type { IconName } from "../../Icon/Icon";
 
 type Size = "big" | "medium" | "small";
 
-/** 크기별 높이, 글자, 아이콘 간격. 가로 여백은 테두리 유무에 따라 달라서 `PADDING_STYLES`로 나눈다. */
+/** 크기별 높이와 글자. 아이콘 간격은 `gap`으로 바꿀 수 있어 `GAP_STYLES`로, 가로 여백은 테두리 유무에 따라 달라서 `PADDING_STYLES`로 나눈다. */
 export const SIZE_STYLES: Record<Size, string> = {
-  big: "h-12 gap-2 text-body1-semibold",
-  medium: "h-10 gap-1.5 text-body2-semibold",
-  small: "h-9 gap-1 text-caption1-semibold",
+  big: "h-12 text-body1-semibold",
+  medium: "h-10 text-body2-semibold",
+  small: "h-9 text-caption1-semibold",
+};
+
+/** 아이콘과 글자 사이 간격(px)으로 고를 수 있는 값 */
+export type ButtonGap = 2 | 4 | 6 | 8 | 10 | 12;
+
+/** 간격 값별 Tailwind 클래스. 클래스 이름을 동적으로 만들면 Tailwind가 찾지 못해 미리 적어 둔다. */
+export const GAP_STYLES: Record<ButtonGap, string> = {
+  2: "gap-0.5",
+  4: "gap-1",
+  6: "gap-1.5",
+  8: "gap-2",
+  10: "gap-2.5",
+  12: "gap-3",
+};
+
+/** `gap`을 넘기지 않았을 때 쓰는 크기별 Figma 기본 간격 */
+export const DEFAULT_GAP: Record<Size, ButtonGap> = {
+  big: 8,
+  medium: 6,
+  small: 4,
 };
 
 /**
