@@ -32,6 +32,8 @@ interface ListItemImageProps {
   priority?: boolean;
   /** 추가 클래스 */
   className?: string;
+  /** 카테고리 타일 배경색 클래스. 타일 배경이 `currentColor`라 글자색 클래스로 지정합니다. (default: "text-labelsVibrant-quaternary") */
+  tileClassName?: string;
 }
 
 /**
@@ -50,6 +52,7 @@ const ListItemImage = ({
   imageCount,
   priority = false,
   className,
+  tileClassName = "text-labelsVibrant-quaternary",
 }: ListItemImageProps) => {
   const t = useTranslations("ListItemImage");
 
@@ -73,7 +76,7 @@ const ListItemImage = ({
           name={CATEGORY_TILE_ICON[category]}
           size={size}
           title={t("categoryFallbackAlt", { category: t(`category.${category}`) })}
-          className="text-labelsVibrant-quaternary"
+          className={tileClassName}
         />
       )}
 

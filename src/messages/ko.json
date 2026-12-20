@@ -222,6 +222,24 @@
     "category": "카테고리",
     "loadingLabel": "게시글을 불러오는 중이에요"
   },
+  "PostListCard": {
+    "thumbnailAlt": "{title} 사진",
+    "favoriteCount": "찜 수",
+    "viewCount": "조회 수",
+    "postType": {
+      "LOST": "분실",
+      "FOUND": "발견"
+    },
+    "category": {
+      "ELECTRONICS": "전자기기",
+      "WALLET": "지갑",
+      "ID_CARD": "신분증",
+      "JEWELRY": "귀금속",
+      "BAG": "가방",
+      "CARD": "카드",
+      "ETC": "기타"
+    }
+  },
   "HomeItemCard": {
     "thumbnailAlt": "{title} 사진",
     "postType": {
