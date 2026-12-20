@@ -51,6 +51,9 @@
     "passwordLabel": "Password",
     "passwordPlaceholder": "Enter your password"
   },
+  "KebabMenuButton": {
+    "ariaLabel": "More options"
+  },
   "InputText": {
     "hidePassword": "Hide password",
     "showPassword": "Show password"
@@ -59,8 +62,49 @@
     "checked": "Checked",
     "unchecked": "Unchecked"
   },
+  "CheckBoxButton": {
+    "detailAriaLabel": "View details of {label}"
+  },
+  "ScrollToTopButton": {
+    "ariaLabel": "Scroll to top"
+  },
+  "Bookmark": {
+    "ariaLabel": "Bookmark"
+  },
+  "FloatingButton": {
+    "ariaLabel": "Quick actions"
+  },
+  "Favorite": {
+    "ariaLabel": "Like"
+  },
   "DeleteButton": {
     "ariaLabel": "Clear input"
+  },
+  "InputComment": {
+    "attachAriaLabel": "Attach photo",
+    "placeholder": "Write a message",
+    "submitAriaLabel": "Send"
+  },
+  "InputCommentImageSection": {
+    "listAriaLabel": "Comment photos",
+    "imageAlt": "Comment photo {number}",
+    "deleteAriaLabel": "Remove photo"
+  },
+  "ViewMoreComment": {
+    "moreComments": "View {count, plural, one {# more comment} other {# more comments}}"
+  },
+  "Filter": {
+    "ariaLabel": "{label} filter"
+  },
+  "Location": {
+    "ariaLabel": "View location"
+  },
+  "SearchBar": {
+    "clearAriaLabel": "Clear search",
+    "submitAriaLabel": "Search"
+  },
+  "ViewMoreReply": {
+    "writeReply": "Write a reply"
   },
   "SignUpLayout": {
     "title": "Sign Up",
@@ -103,8 +147,15 @@
     "nicknameSuccessMessage": "This nickname is available.",
     "nicknameLabel": "Nickname"
   },
+  "ToggleButton": {
+    "ariaLabel": "Toggle"
+  },
   "RoutingGard": {
     "invalidAccess": "Invalid access"
+  },
+  "ConfirmModal": {
+    "cancel": "Cancel",
+    "confirm": "Confirm"
   },
   "TermsAgreement": {
     "defaultTitle": "Sign up",
@@ -157,7 +208,15 @@
   },
   "NeighborhoodItemSection": {
     "title": "Lost & found nearby",
-    "more": "See more"
+    "more": "See more",
+    "loadingLabel": "Loading neighborhood items"
+  },
+  "MarkerPostSummary": {
+    "title": "Items waiting for their owners",
+    "description": "Could one of these be yours? Check the photos and places",
+    "all": "View all",
+    "category": "Category",
+    "loadingLabel": "Loading posts"
   },
   "HomeItemCard": {
     "thumbnailAlt": "Photo of {title}",
@@ -229,7 +288,8 @@
       "CAFE": "Cafe",
       "RESTAURANT": "Restaurant"
     },
-    "nextAriaLabel": "Show next place"
+    "nextAriaLabel": "Show next place",
+    "loadingLabel": "Loading neighborhood places"
   },
   "HomePlaceCard": {
     "statusOpen": "Open now",
@@ -241,6 +301,216 @@
   },
   "HomeMapArea": {
     "ariaLabel": "Map",
-    "placeholder": "The map will appear here."
+    "placeholder": "The map will appear here.",
+    "loading": "Loading page..."
+  },
+  "HomeMapFilterChips": {
+    "ariaLabel": "Map filters",
+    "lost": "Lost",
+    "found": "Found",
+    "popup": "Pop-up",
+    "cafe": "Cafe",
+    "restaurant": "Restaurant"
+  },
+  "PlaceFilterPanel": {
+    "popupTitle": "Pop-up stores",
+    "popupCount": "{count} pop-up stores are running now.",
+    "cafeTitle": "Cafes",
+    "cafeCount": "{count} cafes are open now.",
+    "restaurantTitle": "Restaurants",
+    "restaurantCount": "{count} restaurants are open now.",
+    "empty": "No places to show."
+  },
+  "PlaceFilterListItem": {
+    "statusOpen": "Open now",
+    "statusUpcoming": "Opening soon",
+    "statusBreakTime": "On break",
+    "statusClosed": "Closed",
+    "favoriteAriaLabel": "Add {name} to favorites",
+    "distanceMeters": "{distance}m"
+  },
+  "ListLayout": {
+    "title": "Posts",
+    "description": "From police lost-and-found records to tips from your neighbors, find them all in one place on finditem!."
+  },
+  "ListEmpty": {
+    "noPostsTitle": "No posts yet.\nBe the first to write one!",
+    "noResultTitle": "No results found.",
+    "noResultDescription": "Please check what you entered and try again."
+  },
+  "ListBanner": {
+    "logoAlt": "finditem!",
+    "police24Alt": "Police Civil Service 24",
+    "title": "Items their owners are looking for",
+    "subtitle": "From police lost-and-found records to tips from your neighbors, find them all in one place.",
+    "tabAriaLabel": "Lost and found posts",
+    "tab": {
+      "lost": "Lost",
+      "found": "Found"
+    },
+    "countLabel": "Number of posts"
+  },
+  "ListToolbar": {
+    "searchLabel": "Search posts",
+    "searchPlaceholder": "Search by title, content, or address.",
+    "searchPlaceholderFiltered": "Search by title or content.",
+    "filter": "Filter"
+  },
+  "ListWriteButton": {
+    "label": "Write",
+    "lostTitle": "Report a lost item",
+    "lostDescription": "Register an item you lost",
+    "foundTitle": "Report a found item",
+    "foundDescription": "Register an item you found"
+  },
+  "ListFilterModal": {
+    "title": "Filter",
+    "close": "Close filter",
+    "regionLabel": "Search region",
+    "regionPlaceholder": "Enter a region name.",
+    "removeRegion": "Remove the {region} region filter",
+    "reset": "Reset filters",
+    "apply": "Apply",
+    "field": {
+      "region": "Region",
+      "category": "Category",
+      "findStatus": "Found status",
+      "sort": "Sort"
+    },
+    "category": {
+      "ALL": "All",
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CLOTHING": "Clothing",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "findStatus": {
+      "ALL": "All",
+      "SEARCHING": "Searching",
+      "FOUND": "Found"
+    },
+    "sort": {
+      "LATEST": "Newest",
+      "OLDEST": "Oldest",
+      "MOST_FAVORITED": "Most favorited",
+      "MOST_VIEWED": "Most viewed"
+    }
+  },
+  "ListScopeChips": {
+    "ariaLabel": "Post scope",
+    "all": "All",
+    "neighborhood": "Nearby",
+    "police": "Police"
+  },
+  "PoliceListCard": {
+    "thumbnailAlt": "Photo of {title}",
+    "policeBadge": "Police",
+    "imageCount": "Number of photos",
+    "favoriteCount": "Favorites",
+    "viewCount": "Views",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
+  "ListPagination": {
+    "ariaLabel": "Pagination",
+    "prev": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}"
+  },
+  "Badge": {
+    "label": {
+      "new": "New post",
+      "hot": "Popular post"
+    },
+    "text": {
+      "new": "NEW",
+      "hot": "HOT"
+    }
+  },
+  "ListItemImage": {
+    "categoryFallbackAlt": "Default image for {category}",
+    "imageCount": "Number of photos",
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
+  "PostListItem": {
+    "thumbnailAlt": "Photo of {title}",
+    "favoriteCount": "Favorites",
+    "viewCount": "Views",
+    "postStatus": {
+      "SEARCHING": "Searching",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
+  "InputEmail": {
+    "suggestionAriaLabel": "Enter {email}"
+  },
+  "RecentSearchItem": {
+    "removeAriaLabel": "Remove recent search {keyword}"
+  },
+  "PlaceSearchDropdown": {
+    "recentTitle": "Recent searches",
+    "clearAll": "Clear all",
+    "emptyTitle": "No recent searches yet",
+    "outOfAreaTitle": "‘{keyword}’ is outside the Seongsu area",
+    "outOfAreaDescription": "Finditem only searches around Seongsu-dong.\nTry a place or street name near Seongsu.",
+    "tabs": {
+      "address": "Address",
+      "place": "Place"
+    },
+    "recommendTitle": "Popular searches",
+    "recommended": {
+      "seongsuStation": "Seongsu Station",
+      "ttukseomStation": "Ttukseom Station",
+      "seoulForest": "Seoul Forest",
+      "yeonmujangGil": "Yeonmujang-gil",
+      "seongsuiRo": "Seongsui-ro"
+    },
+    "keyboard": {
+      "move": {
+        "key": "↑ ↓",
+        "action": "Move"
+      },
+      "select": {
+        "key": "Enter",
+        "action": "Select"
+      },
+      "close": {
+        "key": "Esc",
+        "action": "Close"
+      }
+    },
+    "searchScope": "Search area · Seongsu-dong"
   }
 }

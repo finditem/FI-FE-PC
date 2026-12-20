@@ -31,8 +31,7 @@ const HomeItemCard = ({ item }: { item: HomeItem }) => {
       href={`/list/${postId}`}
       className="flex h-[218px] w-full flex-col drop-shadow-[0_0_6px_rgba(0,0,0,0.04)]"
     >
-      {/* Figma `[fill]/neutral-inversed/moderate/default`(#efefef)는 대응하는 토큰이 없어 값을 그대로 쓴다. */}
-      <span className="relative h-[132px] w-full overflow-hidden rounded-t-[16.38px] border-x-[0.5px] border-t-[0.5px] border-divider-default bg-[#efefef] flex-center">
+      <span className="relative h-[132px] w-full overflow-hidden rounded-t-[16.38px] border-x-[0.5px] border-t-[0.5px] border-divider-default bg-fill-neutralInversed-moderate-default flex-center">
         {thumbnailUrl ? (
           <Image
             src={thumbnailUrl}

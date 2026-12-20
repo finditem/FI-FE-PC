@@ -2,15 +2,8 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
 import { cn } from "@/utils";
-import { PLACE_STATUS_STYLE } from "../../_constants/HOME_CONST";
+import { PLACE_STATUS_LABEL_KEY, PLACE_STATUS_STYLE } from "../../_constants/HOME_CONST";
 import type { HomePlace } from "../../_types/HomePlace";
-
-const STATUS_LABEL_KEY = {
-  OPEN: "statusOpen",
-  UPCOMING: "statusUpcoming",
-  BREAK_TIME: "statusBreakTime",
-  CLOSED: "statusClosed",
-} as const;
 
 /**
  * 동네 장소(팝업, 카페, 맛집) 카드입니다. 썸네일 위에 운영 상태와 찜 버튼을, 아래에 이름, 주소, 역 거리, 운영 기간·시간을 보여 줍니다.
@@ -52,7 +45,7 @@ const HomePlaceCard = ({ place }: { place: HomePlace }) => {
             PLACE_STATUS_STYLE[operationStatus]
           )}
         >
-          {t(STATUS_LABEL_KEY[operationStatus])}
+          {t(PLACE_STATUS_LABEL_KEY[operationStatus])}
         </span>
         {/* TODO(수현): 장소 API를 옮길 때 FI-FE의 usePlaceFavorite로 찜 추가·해제를 연결한다. */}
         <button

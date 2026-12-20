@@ -93,6 +93,97 @@ export const MOCK_HOME_NEIGHBORHOOD_PLACES = [
 ] as const;
 
 /**
+ * 지도 위 팝업, 카페, 맛집 칩을 눌렀을 때 왼쪽 장소 목록에 보여 줄 mock 데이터입니다.
+ * 팝업 값은 Figma `FNC-005_홈_마커게시글요약_팝업_PC`의 예시를 따르고, 카페·맛집은 동네 장소 mock과 같은 값을 둡니다.
+ */
+export const MOCK_HOME_FILTER_PLACES = [
+  {
+    placeId: 11,
+    type: "POPUP",
+    name: "젠틀 몬스터 성수 팝업",
+    address: "서울 성동구 연무장13길 11",
+    station: "성수역",
+    stationDistanceMeters: 234,
+    operationStatus: "OPEN",
+    schedule: "26.07.11 ~ 07.13",
+    thumbnailUrl: "",
+    isFavorite: false,
+  },
+  {
+    placeId: 12,
+    type: "POPUP",
+    name: "스타벅스 팝업",
+    address: "서울 성동구 연무장13길 11",
+    station: "성수역",
+    stationDistanceMeters: 234,
+    operationStatus: "UPCOMING",
+    schedule: "26.07.11 ~ 07.13",
+    thumbnailUrl: "",
+    isFavorite: false,
+  },
+  {
+    placeId: 13,
+    type: "POPUP",
+    name: "신라면 분식 팝업",
+    address: "서울 성동구 연무장13길 11",
+    station: "성수역",
+    stationDistanceMeters: 234,
+    operationStatus: "OPEN",
+    schedule: "26.07.11 ~ 07.13",
+    thumbnailUrl: "",
+    isFavorite: false,
+  },
+  {
+    placeId: 14,
+    type: "POPUP",
+    name: "신라면 분식 팝업",
+    address: "서울 성동구 연무장13길 11",
+    station: "성수역",
+    stationDistanceMeters: 234,
+    operationStatus: "OPEN",
+    schedule: "26.07.11 ~ 07.13",
+    thumbnailUrl: "",
+    isFavorite: false,
+  },
+  {
+    placeId: 15,
+    type: "POPUP",
+    name: "신라면 분식 팝업",
+    address: "서울 성동구 연무장13길 11",
+    station: "성수역",
+    stationDistanceMeters: 234,
+    operationStatus: "OPEN",
+    schedule: "26.07.11 ~ 07.13",
+    thumbnailUrl: "",
+    isFavorite: false,
+  },
+  {
+    placeId: 16,
+    type: "CAFE",
+    name: "대림창고",
+    address: "서울 성동구 성수이로 78",
+    station: "성수역",
+    stationDistanceMeters: 234,
+    operationStatus: "UPCOMING",
+    schedule: "07:30~18:00",
+    thumbnailUrl: "",
+    isFavorite: false,
+  },
+  {
+    placeId: 17,
+    type: "RESTAURANT",
+    name: "성수노루",
+    address: "서울 성동구 연무장길 41",
+    station: "성수역",
+    stationDistanceMeters: 234,
+    operationStatus: "OPEN",
+    schedule: "11:00~21:00",
+    thumbnailUrl: "",
+    isFavorite: false,
+  },
+] as const;
+
+/**
  * 동네 분실물 보관함 더보기로 여는 게시글 목록의 mock 데이터입니다.
  * 앞의 4개는 Figma 마커게시글요약 시안(FNC-005 모두보기)의 예시 값과 같고, 뒤의 6개는 카테고리 필터를 확인할 수 있도록 종류를 섞었습니다.
  * 시안의 휴대폰 사진은 Figma에서 PNG 2배로 내보낸 뒤 무손실 WebP로 바꿔 `public/mock`에 두었습니다.

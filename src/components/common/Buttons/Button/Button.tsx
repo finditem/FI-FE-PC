@@ -1,5 +1,17 @@
 import { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
-import { SIZE_STYLES, LOADING_SPINNER_SIZE, VARIANT_STYLES, BASE_STYLES } from "./constantButton";
+import { cn } from "@/utils";
+import {
+  SIZE_STYLES,
+  GAP_STYLES,
+  DEFAULT_GAP,
+  PADDING_STYLES,
+  SOLID_MIN_WIDTH,
+  ICON_SIZE,
+  VARIANT_STYLES,
+  LOADING_ICON,
+  BASE_STYLES,
+} from "./constantButton";
+import type { ButtonGap } from "./constantButton";
 import Icon, { Props } from "../../Icon/Icon";
 
 type Size = "big" | "medium" | "small";
@@ -12,6 +24,10 @@ type Size = "big" | "medium" | "small";
  * - `as`로 렌더링 루트를 바꾸면(예: `Link`) 해당 컴포넌트가 받는 props는 나머지 spread로 그대로 전달됩니다.
  * - 실제 DOM이 `button`일 때만 `type: "button"`과 `disabled` 병합이 적용되며, `loading`이면 눌림을 막습니다.
  * - `ignoreBase`가 `true`이면 기본·크기·variant 클래스를 붙이지 않고 넘긴 `className`만 사용합니다.
+ * - 크기는 Figma PC 버튼을 따릅니다. big 48px, medium 40px, small 36px이고, solid는 최소 너비(80/80/64px)가 있습니다.
+ * - 아이콘 크기는 `size`에 맞춰 20/18/16px로 정해지며, `icon.size`로 덮어쓸 수 있습니다.
+ * - 아이콘과 글자 사이 간격은 `size`에 맞춰 8/6/4px로 정해지며, `gap`으로 덮어쓸 수 있습니다. `cn`이 겹치는 Tailwind 클래스를 합치지 않으므로 간격은 `className` 대신 `gap`으로 바꿉니다.
+ * - 로딩 스피너 색은 Figma대로 solid normal은 흰색, solid subtle은 초록, outlined와 inversed는 회색입니다.
  *
  * @author hyungjun
  */
@@ -25,12 +41,16 @@ type ButtonProps<E extends ElementType = "button"> = {
   hierarchy?: "normal" | "subtle";
   /** 버튼 크기 (default: 'medium') */
   size?: Size;
+  /** 아이콘과 글자 사이 간격(px). 시안이 크기별 기본값과 다를 때만 넘깁니다. (default: big 8, medium 6, small 4) */
+  gap?: ButtonGap;
   /** 아이콘을 자식 콘텐츠 기준 앞·뒤 배치 (`icon`이 있을 때만 적용, default: 'leading') */
   iconPosition?: "leading" | "trailing";
   /** 버튼에 표시할 아이콘에 넘길 `Icon` 설정 (`name` 등) */
   icon?: Props;
   /** 로딩 시 스피너 표시 및 상호작용 차단 (default: false) */
   loading?: boolean;
+  /** outlined 버튼의 선택 상태. 초록 테두리와 글자로 바뀌고 `aria-pressed`가 붙습니다. 비활성화·로딩이면 적용되지 않습니다. (default: undefined) */
+  selected?: boolean;
   /** 접근성용 `aria-label`. 없으면 속성을 생략하며 스크린 리더는 `children` 텍스트를 사용합니다. */
   ariaLabel?: string;
   /** 버튼 내부 콘텐츠 */
@@ -47,6 +67,7 @@ type ButtonProps<E extends ElementType = "button"> = {
  *   variant="solid"
  *   hierarchy="normal"
  *   size="medium"
+ *   gap={4}
  *   icon={{ name: "Plus" }}
  *   iconPosition="leading"
  *   onClick={handleClick}
@@ -71,9 +92,11 @@ const Button = <E extends ElementType = "button">({
   variant = "solid",
   hierarchy = "normal",
   size = "medium",
+  gap,
   iconPosition,
   icon,
   loading = false,
+  selected,
   children,
   disabled,
   className = "",
@@ -83,32 +106,54 @@ const Button = <E extends ElementType = "button">({
 }: ButtonProps<E>) => {
   const Component = (as ?? "button") as ElementType;
 
-  const variantClass =
-    variant === "solid" ? VARIANT_STYLES.solid[hierarchy] : VARIANT_STYLES[variant].base;
+  const isSolid = variant === "solid";
+  // 비활성화·로딩이면 선택 상태보다 비활성화 스타일을 우선한다.
+  const isSelected = variant === "outlined" && selected && !disabled && !loading;
 
-  const glassCard = variant === "solid" && "glass-card";
+  const variantClass = isSolid
+    ? VARIANT_STYLES.solid[hierarchy]
+    : isSelected
+      ? VARIANT_STYLES.outlined.selected
+      : VARIANT_STYLES[variant].base;
+
+  const paddingClass = PADDING_STYLES[variant === "outlined" ? "bordered" : "default"][size];
 
   const finalIconPosition = icon && (iconPosition ?? "leading");
+  const iconElement = icon && <Icon size={ICON_SIZE[size]} {...icon} />;
 
   const combinedStyles = ignoreBase
     ? className
-    : `${BASE_STYLES} ${SIZE_STYLES[size]} ${variantClass} ${glassCard} ${className}`;
+    : cn(
+        BASE_STYLES,
+        SIZE_STYLES[size],
+        GAP_STYLES[gap ?? DEFAULT_GAP[size]],
+        paddingClass,
+        isSolid && SOLID_MIN_WIDTH[size],
+        variantClass,
+        className
+      );
 
   const isButton = Component === "button";
 
   const content = loading ? (
-    <Icon name="Loading" className="animate-spin" size={LOADING_SPINNER_SIZE[size]} />
+    <Icon
+      name={LOADING_ICON[isSolid ? hierarchy : "neutral"]}
+      className="animate-spin"
+      size={ICON_SIZE[size]}
+    />
   ) : (
     <>
-      {finalIconPosition === "leading" && icon && <Icon {...icon} />}
+      {finalIconPosition === "leading" && iconElement}
       {children}
-      {finalIconPosition === "trailing" && icon && <Icon {...icon} />}
+      {finalIconPosition === "trailing" && iconElement}
     </>
   );
 
   const commonProps = {
     className: combinedStyles,
     ...(ariaLabel && { "aria-label": ariaLabel }),
+    ...(loading && { "aria-busy": true }),
+    ...(variant === "outlined" && selected !== undefined && { "aria-pressed": selected }),
     ...(isButton && {
       disabled: disabled || loading,
       type: "button" as const,
