@@ -114,3 +114,11 @@ Figma `글쓰기 Button`(21192:59003)의 열린 상태를 기준으로 한다. �
 - [x] `npm run test`, `npm run build` 통과
 - [ ] 글쓰기 화면을 옮기면 메뉴 링크(`/write/post?type=lost|found`)가 실제 화면으로 가는지 확인한다
 - [ ] 발견했어요 글쓰기 전에 띄우는 경찰청 신고 안내 모달(FI-FE `FindWarningModal`)을 옮긴다
+
+## 글쓰기 메뉴 항목 Hover 상태 (PC)
+
+Figma `분실했어요 글쓰기`(20665:44795)의 `속성 1=Hover`를 기준으로 한다. 메뉴 항목에 마우스를 올리면 항목 전체 배경이 `#f5f5f5`(모서리 16px)로 바뀐다. 새 문구는 없다.
+
+- [x] `ListWriteButton`: 메뉴 항목(`Link`)에 hover 배경 `bg-fill-neutral-strong-hover` 추가, 키보드 포커스(`focus-visible`)에도 같은 배경을 보여 준다
+- [x] 로컬 화면에서 메뉴를 열고 항목 hover 모양을 Figma와 비교한다
+- [x] `npm run test`, `npm run build` 통과
