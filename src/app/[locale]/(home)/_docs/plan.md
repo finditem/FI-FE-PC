@@ -142,6 +142,23 @@ develop의 `page.tsx`가 서버에서 `searchParams`를 읽어 마커 요약, �
 - [x] 아이콘 manifest에 develop 아이콘과 `CaretDown`을 함께 두고 스프라이트를 다시 만든다.
 - [x] `npm run test`, `npm run build` 통과, 목록 패널이 이전과 같게 보이는지 확인
 
+## 위치 검색 후 화면 퍼블리싱 (PC)
+
+Figma 메인홈 `FNC-003-4_홈_위치검색_검색 후_PC`(20891:79985), `FNC-003-4_홈_위치검색_분실물 0개_PC`(20546:233567)를 기준으로 한다. 헤더 위치 검색에서 주소를 고르면 `/?search=주소`로 이동하고, 왼쪽 패널은 게시글 목록(`PostFeedPanel`)으로 바뀐다. 검색한 위치에 게시글이 없으면 목록 자리에 안내와 분실·발견 등록 버튼을 보여 준다. 게시글 API가 없어 결과는 mock 게시글을 주소로 걸러 만든다. 헤더 검색 드롭다운(`HeaderSearch`)과 게시글 목록 패널 브랜치 위에 쌓는다.
+
+- [x] `_constants/HOME_CONST.ts`: `SEARCH_PARAM`(헤더 `HeaderSearch`와 같은 `search`)
+- [x] `_utils/filterPostsBySearch`: 검색어에 든 구 이름(없으면 검색어 전체)이 주소에 들어간 mock 게시글만 남긴다
+- [x] `page.tsx`: `?search=`가 있으면 검색 결과로 `PostFeedPanel`을 연다(마커 요약, 장소 목록 다음, 더보기 목록보다 먼저)
+- [x] `_components/PostFeedPanel`: `isSearchResult`이고 게시글이 없으면 빈 검색 안내를 보여 주고, 제목·부제와 모두보기 칩을 Figma 분실물 0개 시안대로 바꾼다
+- [x] `_components/PostFeedPanel/_internal/SearchEmpty`: 느낌표 아이콘(54px), 안내 제목·설명, 분실한·발견한 물건 등록하기 버튼(350x78)
+- [x] `src/mock/data/search.data.ts`: 검색 결과가 보이도록 노원구 주소 자동 완성 mock 추가
+- [x] 네임스페이스 정하기: 기존 `PostFeedPanel`에 `searchEmpty` 키를 추가한다
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 임시 서버에서 검색 후, 분실물 0개 화면을 Figma와 비교
+
 ## 마커 게시글 요약 카드 퍼블리싱 (PC)
 
 Figma `메인홈 컴포넌트(DESKTOP)`의 Post 영역 `List Container`(20093:153838)를 따른다. 마커 게시글 요약의 스켈레톤 자리에 게시글 카드를 그리고, 마우스를 올리면 배경을 `#f5f5f5` 70%(`fill-neutral-subtle-hover`)로 바꾼다. 구성은 공통 `PostListItem`과 같지만 썸네일이 왼쪽(137px)이고 진행 상태 대신 분실/발견 칩을 쓴다. Figma에 마이페이지 변형도 있어 여러 화면에서 쓰므로 공통 `src/components/domain/PostListCard`로 만든다(사용자 결정).

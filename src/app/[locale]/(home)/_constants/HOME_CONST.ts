@@ -38,6 +38,12 @@ export const CATEGORY_ICON = {
 export const FEED_PARAM = "feed";
 export const FEED_PARAM_VALUE = "post";
 
+/**
+ * 헤더 위치 검색으로 고른 주소 파라미터. 헤더 `HeaderSearch`가 `/?search=주소`로 이동할 때 쓰는 값과 같다.
+ * 있으면 왼쪽 패널이 검색한 위치의 게시글 목록으로 바뀐다.
+ */
+export const SEARCH_PARAM = "search";
+
 /** 게시글 목록의 카테고리 필터 파라미터. FI-FE와 같이 값은 소문자(`?category=wallet`)로 둔다. */
 export const CATEGORY_PARAM = "category";
 

@@ -272,7 +272,15 @@
       "CARD": "카드",
       "ETC": "기타"
     },
-    "empty": "표시할 게시글이 없어요."
+    "empty": "표시할 게시글이 없어요.",
+    "searchEmpty": {
+      "title": "주인이 찾고 있는 물건이에요",
+      "subtitle": "작은 제보가 주인에게 큰 도움이 돼요.",
+      "guideTitle": "검색한 위치에 등록된 분실물이 없어요",
+      "guideDescription": "직접 글을 올려 찾길에 등록할 수 있어요",
+      "lost": "분실한 물건 등록하기",
+      "found": "발견한 물건 등록하기"
+    }
   },
   "PostFeedItem": {
     "thumbnailAlt": "{title} 사진",
