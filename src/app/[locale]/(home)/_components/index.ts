@@ -9,3 +9,4 @@ export { default as HomeMapArea } from "./HomeMapArea/HomeMapArea";
 export { default as MarkerPostSummary } from "./MarkerPostSummary/MarkerPostSummary";
 export { default as HomeMapFilterChips } from "./HomeMapFilterChips/HomeMapFilterChips";
 export { default as PlaceFilterPanel } from "./PlaceFilterPanel/PlaceFilterPanel";
+export { default as PostFeedPanel } from "./PostFeedPanel/PostFeedPanel";
