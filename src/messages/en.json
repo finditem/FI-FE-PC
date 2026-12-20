@@ -218,6 +218,24 @@
     "category": "Category",
     "loadingLabel": "Loading posts"
   },
+  "MarkerPostCard": {
+    "thumbnailAlt": "Photo of {title}",
+    "favoriteCount": "Favorites",
+    "viewCount": "Views",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
   "HomeItemCard": {
     "thumbnailAlt": "Photo of {title}",
     "postType": {

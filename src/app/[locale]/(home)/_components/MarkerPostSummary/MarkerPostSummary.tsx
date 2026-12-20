@@ -1,5 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Filter } from "@/components";
+import type { MarkerPost } from "../../_types/MarkerPost";
+import MarkerPostCard from "./_internal/MarkerPostCard/MarkerPostCard";
 import MarkerPostSummarySkeleton from "./_internal/MarkerPostSummarySkeleton/MarkerPostSummarySkeleton";
 
 /**
@@ -7,17 +9,19 @@ import MarkerPostSummarySkeleton from "./_internal/MarkerPostSummarySkeleton/Mar
  *
  * @remarks
  * - 제목, 부제, 모두보기·카테고리 필터가 있는 상단은 고정되고, 아래 게시글 목록만 스크롤됩니다.
- * - 마커 게시글 요약 API가 아직 없어 게시글 자리에 로딩 스켈레톤만 보여 줍니다.
+ * - `posts`가 없으면 불러오는 중으로 보고 로딩 스켈레톤을, 있으면 게시글 카드 목록을 보여 줍니다.
  * - 너비는 홈 왼쪽 패널과 같은 634px(목록 620px + 스크롤바 14px)입니다.
+ *
+ * @param posts - 마커에 묶인 게시글. 불러오는 중이면 넘기지 않습니다.
  *
  * @author suhyeon
  *
  * @example
  * ```tsx
- * <MarkerPostSummary />
+ * <MarkerPostSummary posts={posts} />
  * ```
  */
-const MarkerPostSummary = () => {
+const MarkerPostSummary = ({ posts }: { posts?: readonly MarkerPost[] }) => {
   const t = useTranslations("MarkerPostSummary");
 
   return (
@@ -42,13 +46,17 @@ const MarkerPostSummary = () => {
         </div>
       </div>
 
-      {/* TODO(수현): 마커 게시글 요약 API를 옮길 때 불러오는 동안만 스켈레톤을 보이고, 게시글 카드와 빈 화면을 그린다. */}
+      {/* TODO(수현): 마커 게시글 요약 API를 옮길 때 응답이 오기 전에는 `posts`를 비워 스켈레톤을 보이고, 빈 화면을 그린다. */}
       <ul
-        aria-busy={true}
-        aria-label={t("loadingLabel")}
+        aria-busy={!posts}
+        aria-label={posts ? undefined : t("loadingLabel")}
         className="min-h-0 flex-1 overflow-y-scroll pc-scrollbar"
       >
-        <MarkerPostSummarySkeleton />
+        {posts ? (
+          posts.map((post) => <MarkerPostCard key={post.postId} post={post} />)
+        ) : (
+          <MarkerPostSummarySkeleton />
+        )}
       </ul>
     </section>
   );
