@@ -10,7 +10,7 @@ import ListFilterModal from "../ListFilterModal/ListFilterModal";
  * 게시글 목록 툴바의 필터 버튼입니다. 누르면 화면 가운데에 필터 모달을 엽니다.
  *
  * @remarks
- * - 버튼은 공통 `PostFilter`의 PC 크기입니다.
+ * - 버튼은 공통 `PostFilter`입니다.
  * - 적용한 필터는 아직 이 컴포넌트 안에만 남고 목록에는 반영되지 않습니다.
  *
  * @author suhyeon
