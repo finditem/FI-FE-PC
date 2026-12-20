@@ -114,7 +114,10 @@ const HeaderSearch = () => {
       {isOpen &&
         createPortal(
           // TODO(수현): 확인 필요 - Figma 검색 배경 딤(#333333, 66%)은 대응하는 bg 토큰이 없어(dimTransparent는 검정 50%) 값을 그대로 쓴다.
-          <div aria-hidden="true" className="fixed inset-x-0 bottom-0 top-20 z-30 bg-[#333333]/[0.66]" />,
+          <div
+            aria-hidden="true"
+            className="fixed inset-x-0 bottom-0 top-20 z-30 bg-[#333333]/[0.66]"
+          />,
           document.body
         )}
     </div>
