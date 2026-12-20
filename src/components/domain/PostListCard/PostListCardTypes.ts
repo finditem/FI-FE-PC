@@ -1,10 +1,13 @@
-import type { HomeItemCategory, HomePostType } from "./HomeItem";
+import type { CategoryType } from "@/types/CategoryTypes";
 
-/** 마커 게시글 요약 카드 한 장의 값입니다. 마커 게시글 요약 API를 연결하면 응답 타입으로 바꿉니다. */
-export interface MarkerPost {
+/** 게시글 종류. `"LOST"`: 분실, `"FOUND"`: 발견 */
+export type PostType = "LOST" | "FOUND";
+
+/** 게시글 카드 한 장의 값입니다. 게시글 API를 연결하면 응답 타입으로 바꿉니다. */
+export interface PostListCardPost {
   postId: number;
-  postType: HomePostType;
-  category: HomeItemCategory;
+  postType: PostType;
+  category: CategoryType;
   title: string;
   /** 분실·발견 장소 */
   address: string;

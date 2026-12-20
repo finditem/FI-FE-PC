@@ -218,7 +218,7 @@
     "category": "Category",
     "loadingLabel": "Loading posts"
   },
-  "MarkerPostCard": {
+  "PostListCard": {
     "thumbnailAlt": "Photo of {title}",
     "favoriteCount": "Favorites",
     "viewCount": "Views",

@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
-import { Filter } from "@/components";
-import type { MarkerPost } from "../../_types/MarkerPost";
-import MarkerPostCard from "./_internal/MarkerPostCard/MarkerPostCard";
+import { Filter, PostListCard } from "@/components";
+import type { PostListCardPost } from "@/components";
 import MarkerPostSummarySkeleton from "./_internal/MarkerPostSummarySkeleton/MarkerPostSummarySkeleton";
 
 /**
@@ -21,7 +20,7 @@ import MarkerPostSummarySkeleton from "./_internal/MarkerPostSummarySkeleton/Mar
  * <MarkerPostSummary posts={posts} />
  * ```
  */
-const MarkerPostSummary = ({ posts }: { posts?: readonly MarkerPost[] }) => {
+const MarkerPostSummary = ({ posts }: { posts?: readonly PostListCardPost[] }) => {
   const t = useTranslations("MarkerPostSummary");
 
   return (
@@ -53,7 +52,7 @@ const MarkerPostSummary = ({ posts }: { posts?: readonly MarkerPost[] }) => {
         className="min-h-0 flex-1 overflow-y-scroll pc-scrollbar"
       >
         {posts ? (
-          posts.map((post) => <MarkerPostCard key={post.postId} post={post} />)
+          posts.map((post) => <PostListCard key={post.postId} post={post} />)
         ) : (
           <MarkerPostSummarySkeleton />
         )}
