@@ -234,6 +234,44 @@
       "ETC": "Other"
     }
   },
+  "PostFeedPanel": {
+    "title": "Items waiting for their owners",
+    "subtitle": "Could it be yours? Check the photos and places.",
+    "filterAriaLabel": "Post filter",
+    "all": "All",
+    "categoryFilter": "Category",
+    "categoryAll": "All",
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "empty": "No posts to show."
+  },
+  "PostFeedItem": {
+    "thumbnailAlt": "Photo of {title}",
+    "newBadge": "New",
+    "hotBadge": "Popular",
+    "favoriteCount": "Favorites",
+    "viewCount": "Views",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
   "PoliceBanner": {
     "logoAlt": "Korean National Police Agency Lost & Found logo",
     "title": "Police lost & found, too",
