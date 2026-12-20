@@ -158,3 +158,24 @@ Figma 메인홈 `FNC-003-4_홈_위치검색_검색 후_PC`(20891:79985), `FNC-00
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [x] 임시 서버에서 검색 후, 분실물 0개 화면을 Figma와 비교
+
+## 마커 게시글 요약 카드 퍼블리싱 (PC)
+
+Figma `메인홈 컴포넌트(DESKTOP)`의 Post 영역 `List Container`(20093:153838)를 따른다. 마커 게시글 요약의 스켈레톤 자리에 게시글 카드를 그리고, 마우스를 올리면 배경을 `#f5f5f5` 70%(`fill-neutral-subtle-hover`)로 바꾼다. 구성은 공통 `PostListItem`과 같지만 썸네일이 왼쪽(137px)이고 진행 상태 대신 분실/발견 칩을 쓴다. Figma에 마이페이지 변형도 있어 여러 화면에서 쓰므로 공통 `src/components/domain/PostListCard`로 만든다(사용자 결정).
+
+- [x] `src/components/domain/PostListCard/PostListCardTypes.ts`: 카드 한 장의 값(분실/발견, 카테고리, 제목, 장소, 등록일, 요약, 썸네일, 사진 수, 찜·조회 수, NEW/HOT)
+- [x] `src/mock/data/home.data.ts`: `MOCK_HOME_MARKER_POSTS`
+- [x] `src/components/domain/PostListCard`: 썸네일, 칩, 뱃지와 제목, 장소·등록일, 요약, 찜·조회 수, Hover 배경
+- [x] `_components/MarkerPostSummary`: `posts`가 없으면 스켈레톤, 있으면 카드 목록
+- [x] `page.tsx`: 마커를 고르면 mock 게시글을 넘긴다
+- [x] 네임스페이스 정하기: `PostListCard`
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 Figma 값과 비교 (크기, 색, Hover 배경)
+
+### 후속 작업
+
+- [x] 사진 없는 썸네일 타일 배경을 Figma대로 `#efefef`로 바꾼다. 공통 `ListItemImage`에 `tileClassName`을 추가하고 기본값은 그대로 둔다
+- [ ] 마커 게시글 요약 API 연동, 빈 화면

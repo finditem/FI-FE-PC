@@ -14,6 +14,7 @@ import { LIST_WRITE_MENU } from "../../_constants/LIST_CONST";
  * @remarks
  * - 메뉴는 버튼 오른쪽 끝에 맞춰 4px 아래에 열리고, 다시 누르거나 바깥을 누르거나 Esc를 누르면 닫힙니다.
  * - 메뉴가 열려 있는 동안 버튼은 눌린 초록(`#009e53`)으로 보입니다.
+ * - 메뉴 항목에 마우스를 올리거나 키보드로 포커스하면 항목 배경이 Figma Hover 상태처럼 연한 회색(`#f5f5f5`)이 됩니다.
  * - Figma의 흰 그라데이션 테두리는 그리지 않습니다.
  * - 메뉴 아이콘은 Figma 아이콘과 모양이 같은 기존 `LostWriteBtn`, `FindWriteBtn`을 24px로 씁니다. 두 SVG는 색을 지정하지 않아 `fill-*` 클래스로 칠합니다.
  *
@@ -76,7 +77,7 @@ const ListWriteButton = () => {
               role="menuitem"
               href={`/write/post?type=${type}`}
               onClick={close}
-              className="flex items-center gap-[14px] rounded-2xl p-[10px]"
+              className="flex items-center gap-[14px] rounded-2xl p-[10px] outline-none transition-colors hover:bg-fill-neutral-strong-hover focus-visible:bg-fill-neutral-strong-hover"
             >
               <span className="size-[54px] shrink-0 rounded-[10px] border border-divider-default bg-fill-neutral-subtle-default flex-center">
                 <Icon name={icon} size={24} className="fill-brand-normal-default" />

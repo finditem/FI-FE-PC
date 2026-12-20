@@ -1,6 +1,7 @@
 import {
   MOCK_HOME_FEED_POSTS,
   MOCK_HOME_FILTER_PLACES,
+  MOCK_HOME_MARKER_POSTS,
   MOCK_HOME_NEIGHBORHOOD_ITEMS,
   MOCK_HOME_NEIGHBORHOOD_PLACES,
 } from "@/mock/data";
@@ -42,7 +43,7 @@ export default async function Home({ searchParams }: PageProps) {
   return (
     <div className="flex min-h-0 flex-1">
       {isMarkerSelected ? (
-        <MarkerPostSummary />
+        <MarkerPostSummary posts={MOCK_HOME_MARKER_POSTS} />
       ) : placeValue ? (
         <PlaceFilterPanel
           placeValue={placeValue}
