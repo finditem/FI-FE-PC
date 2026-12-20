@@ -100,5 +100,5 @@ Figma `메인홈 컴포넌트(DESKTOP)`의 Post 영역 `List Container`(20093:15
 
 ### 후속 작업
 
-- [ ] 사진 없는 썸네일 타일 배경: Figma는 `#efefef`인데 공통 `ListItemImage`는 `#d9d9d9`로 그린다 (확인 필요)
+- [x] 사진 없는 썸네일 타일 배경을 Figma대로 `#efefef`로 바꾼다. 공통 `ListItemImage`에 `tileClassName`을 추가하고 기본값은 그대로 둔다
 - [ ] 마커 게시글 요약 API 연동, 빈 화면

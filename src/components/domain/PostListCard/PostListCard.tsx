@@ -64,6 +64,8 @@ const PostListCard = ({ post }: { post: PostListCardPost }) => {
           size={137}
           imageCount={imageCount}
           className="rounded-[15px]"
+          // TODO(수현): 확인 필요 - 타일 배경 #efefef와 같은 값은 `fill-neutralInversed-moderate-default`뿐인데, 타일은 글자색으로 칠해 fill 토큰을 쓸 수 없어 값을 그대로 쓴다.
+          tileClassName="text-[#efefef]"
         />
 
         <span className="flex min-w-0 flex-1 flex-col gap-2">
