@@ -96,6 +96,10 @@
   "Filter": {
     "ariaLabel": "{label} filter"
   },
+  "PostFilter": {
+    "label": "Filter",
+    "ariaLabelWithCount": "Filter, {count} applied"
+  },
   "Location": {
     "ariaLabel": "View location"
   },
@@ -218,8 +222,72 @@
     "category": "Category",
     "loadingLabel": "Loading posts"
   },
+  "PostListCard": {
+    "thumbnailAlt": "Photo of {title}",
+    "favoriteCount": "Favorites",
+    "viewCount": "Views",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
   "HomeItemCard": {
     "thumbnailAlt": "Photo of {title}",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
+  "PostFeedPanel": {
+    "title": "Items waiting for their owners",
+    "subtitle": "Could it be yours? Check the photos and places.",
+    "filterAriaLabel": "Post filter",
+    "all": "All",
+    "categoryFilter": "Category",
+    "categoryAll": "All",
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "empty": "No posts to show.",
+    "searchEmpty": {
+      "title": "Items owners are looking for",
+      "subtitle": "A small tip can be a big help to the owner.",
+      "guideTitle": "No items registered at this location",
+      "guideDescription": "Post one yourself to register it on finditem!",
+      "lost": "Register a lost item",
+      "found": "Register a found item"
+    }
+  },
+  "PostFeedItem": {
+    "thumbnailAlt": "Photo of {title}",
+    "newBadge": "New",
+    "hotBadge": "Popular",
+    "favoriteCount": "Favorites",
+    "viewCount": "Views",
     "postType": {
       "LOST": "Lost",
       "FOUND": "Found"
@@ -315,8 +383,7 @@
   "ListToolbar": {
     "searchLabel": "Search posts",
     "searchPlaceholder": "Search by title, content, or address.",
-    "searchPlaceholderFiltered": "Search by title or content.",
-    "filter": "Filter"
+    "searchPlaceholderFiltered": "Search by title or content."
   },
   "ListWriteButton": {
     "label": "Write",
