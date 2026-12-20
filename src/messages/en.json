@@ -96,6 +96,10 @@
   "Filter": {
     "ariaLabel": "{label} filter"
   },
+  "PostFilter": {
+    "label": "Filter",
+    "ariaLabelWithCount": "Filter, {count} applied"
+  },
   "Location": {
     "ariaLabel": "View location"
   },
@@ -217,6 +221,24 @@
     "all": "View all",
     "category": "Category",
     "loadingLabel": "Loading posts"
+  },
+  "PostListCard": {
+    "thumbnailAlt": "Photo of {title}",
+    "favoriteCount": "Favorites",
+    "viewCount": "Views",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
   },
   "HomeItemCard": {
     "thumbnailAlt": "Photo of {title}",
@@ -353,8 +375,7 @@
   "ListToolbar": {
     "searchLabel": "Search posts",
     "searchPlaceholder": "Search by title, content, or address.",
-    "searchPlaceholderFiltered": "Search by title or content.",
-    "filter": "Filter"
+    "searchPlaceholderFiltered": "Search by title or content."
   },
   "ListWriteButton": {
     "label": "Write",
