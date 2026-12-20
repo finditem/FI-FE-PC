@@ -45,10 +45,10 @@ const PostFilter = ({ count = 0, className, ...props }: PostFilterProps) => {
           ? "border-labelsVibrant-primary text-neutralInversed-normal-default bg-fill-neutral-strong-enteredSelected"
           : cn(
               "border-labelsVibrant-quaternary text-neutralInversed-normal-default bg-fill-neutral-normal-default",
-              "enabled:hover:bg-fill-neutral-strong-hover",
-              "enabled:active:text-neutralInversed-normal-pressed enabled:active:bg-fill-neutral-strong-pressed"
+              "enabled:hover:bg-fill-neutralInversed-normal-hover",
+              "enabled:active:text-neutralInversed-normal-pressed enabled:active:bg-fill-neutralInversed-normal-pressed"
             ),
-        "disabled:border-[transparent] disabled:text-neutralInversed-normal-disabled disabled:bg-fill-neutral-strong-disabled",
+        "disabled:border-[transparent] disabled:text-neutralInversed-normal-disabled disabled:bg-fill-neutralInversed-normal-disabled",
         className
       )}
     >
