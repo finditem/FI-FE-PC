@@ -316,8 +316,14 @@
     "searchLabel": "Search posts",
     "searchPlaceholder": "Search by title, content, or address.",
     "searchPlaceholderFiltered": "Search by title or content.",
-    "filter": "Filter",
-    "write": "Write"
+    "filter": "Filter"
+  },
+  "ListWriteButton": {
+    "label": "Write",
+    "lostTitle": "Report a lost item",
+    "lostDescription": "Register an item you lost",
+    "foundTitle": "Report a found item",
+    "foundDescription": "Register an item you found"
   },
   "ListFilterModal": {
     "title": "Filter",

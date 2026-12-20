@@ -316,8 +316,14 @@
     "searchLabel": "게시글 검색",
     "searchPlaceholder": "제목, 내용, 주소를 입력해 주세요.",
     "searchPlaceholderFiltered": "제목, 내용을 입력해 주세요.",
-    "filter": "필터",
-    "write": "글쓰기"
+    "filter": "필터"
+  },
+  "ListWriteButton": {
+    "label": "글쓰기",
+    "lostTitle": "분실했어요 글쓰기",
+    "lostDescription": "잃어버린 물건을 등록해요",
+    "foundTitle": "발견했어요 글쓰기",
+    "foundDescription": "발견한 물건을 등록해요"
   },
   "ListFilterModal": {
     "title": "필터",
