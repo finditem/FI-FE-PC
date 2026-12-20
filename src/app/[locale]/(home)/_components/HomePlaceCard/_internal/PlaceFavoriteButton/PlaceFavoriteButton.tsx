@@ -51,7 +51,11 @@ const PlaceFavoriteButton = ({ name, isFavorite: initialIsFavorite }: PlaceFavor
         name={isFavorite ? "PlaceHeartOutlineActive" : "PlaceHeartOutline"}
         width={30}
         height={26}
-        className={cn("max-w-none", isPopping && "animate-heart-pop")}
+        className={cn(
+          "max-w-none",
+          isFavorite && "text-system-favorite",
+          isPopping && "animate-heart-pop"
+        )}
       />
     </button>
   );
