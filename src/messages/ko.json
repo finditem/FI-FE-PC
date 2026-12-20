@@ -393,5 +393,86 @@
     "prev": "이전 페이지",
     "next": "다음 페이지",
     "page": "{page}페이지"
+  },
+  "Badge": {
+    "label": {
+      "new": "새 글",
+      "hot": "인기 글"
+    },
+    "text": {
+      "new": "NEW",
+      "hot": "HOT"
+    }
+  },
+  "ListItemImage": {
+    "categoryFallbackAlt": "{category} 기본 이미지",
+    "imageCount": "사진 수",
+    "category": {
+      "ELECTRONICS": "전자기기",
+      "WALLET": "지갑",
+      "ID_CARD": "신분증",
+      "JEWELRY": "귀금속",
+      "BAG": "가방",
+      "CARD": "카드",
+      "ETC": "기타"
+    }
+  },
+  "PostListItem": {
+    "thumbnailAlt": "{title} 사진",
+    "favoriteCount": "찜 수",
+    "viewCount": "조회 수",
+    "postStatus": {
+      "SEARCHING": "찾는중",
+      "FOUND": "찾았어요"
+    },
+    "category": {
+      "ELECTRONICS": "전자기기",
+      "WALLET": "지갑",
+      "ID_CARD": "신분증",
+      "JEWELRY": "귀금속",
+      "BAG": "가방",
+      "CARD": "카드",
+      "ETC": "기타"
+    }
+  },
+  "InputEmail": {
+    "suggestionAriaLabel": "{email}로 입력"
+  },
+  "RecentSearchItem": {
+    "removeAriaLabel": "최근 검색어 {keyword} 삭제"
+  },
+  "PlaceSearchDropdown": {
+    "recentTitle": "최근 검색",
+    "clearAll": "전체 삭제",
+    "emptyTitle": "최근 검색한 기록이 없어요",
+    "outOfAreaTitle": "‘{keyword}’은 성수 지역 밖이에요",
+    "outOfAreaDescription": "찾길은 성수동 근처에서만 찾을 수 있어요.\n성수 인근 장소명이나 도로명을 검색해 보세요.",
+    "tabs": {
+      "address": "주소",
+      "place": "장소"
+    },
+    "recommendTitle": "이런 곳을 많이 찾아요",
+    "recommended": {
+      "seongsuStation": "성수역",
+      "ttukseomStation": "뚝섬역",
+      "seoulForest": "서울숲",
+      "yeonmujangGil": "연무장길",
+      "seongsuiRo": "성수이로"
+    },
+    "keyboard": {
+      "move": {
+        "key": "↑ ↓",
+        "action": "이동"
+      },
+      "select": {
+        "key": "Enter",
+        "action": "선택"
+      },
+      "close": {
+        "key": "Esc",
+        "action": "닫기"
+      }
+    },
+    "searchScope": "검색 범위 · 성수동"
   }
 }
