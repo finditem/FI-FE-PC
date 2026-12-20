@@ -42,7 +42,7 @@ const PostFilter = ({ count = 0, className, ...props }: PostFilterProps) => {
         // Figma는 테두리를 안쪽에 그리고 CSS는 여백 바깥에 그리므로, 좌우 여백은 Figma 값 14px에서 테두리 1px을 뺐다.
         "inline-flex h-12 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] border px-[13px] text-body1-semibold transition-colors duration-150",
         isSelected
-          ? "border-labelsVibrant-primary text-neutralInversed-normal-default bg-fill-neutral-strong-enteredSelected"
+          ? "border-labelsVibrant-primary text-neutralInversed-normal-default bg-fill-neutralInversed-normal-hover"
           : cn(
               "border-labelsVibrant-quaternary text-neutralInversed-normal-default bg-fill-neutral-normal-default",
               "enabled:hover:bg-fill-neutralInversed-normal-hover",
