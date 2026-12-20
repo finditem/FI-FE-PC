@@ -250,7 +250,15 @@
       "CARD": "Card",
       "ETC": "Other"
     },
-    "empty": "No posts to show."
+    "empty": "No posts to show.",
+    "searchEmpty": {
+      "title": "Items owners are looking for",
+      "subtitle": "A small tip can be a big help to the owner.",
+      "guideTitle": "No items registered at this location",
+      "guideDescription": "Post one yourself to register it on finditem!",
+      "lost": "Register a lost item",
+      "found": "Register a found item"
+    }
   },
   "PostFeedItem": {
     "thumbnailAlt": "Photo of {title}",
