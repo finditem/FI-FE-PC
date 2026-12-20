@@ -5,3 +5,4 @@ export { default as usePopoverPosition } from "./usePopoverPosition/usePopoverPo
 export { default as useIsHeaderHidden } from "./useIsHeaderHidden/useIsHeaderHidden";
 export { default as useObjectURLs } from "./useObjectURLs/useObjectURLs";
 export { default as useHorizontalDragScroll } from "./useHorizontalDragScroll/useHorizontalDragScroll";
+export { default as useRecentPlaceSearch } from "./useRecentPlaceSearch/useRecentPlaceSearch";

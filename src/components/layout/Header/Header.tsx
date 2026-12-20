@@ -3,10 +3,11 @@
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { Icon, SearchBar } from "@/components/common";
+import { Icon } from "@/components/common";
 import { useIsHeaderHidden } from "@/hooks";
 import NavTabs from "./_internal/NavTabs/NavTabs";
 import LanguageMenu from "./_internal/LanguageMenu/LanguageMenu";
+import HeaderSearch from "./_internal/HeaderSearch/HeaderSearch";
 
 /**
  * PC 화면 상단의 공통 헤더입니다. 로고, 화면 이동 탭, 위치 검색창, 언어 선택, 알림, 마이페이지를 보여 줍니다.
@@ -15,7 +16,8 @@ import LanguageMenu from "./_internal/LanguageMenu/LanguageMenu";
  * - `[locale]/layout.tsx`에서 한 번만 그려 화면을 옮겨도 다시 만들어지지 않습니다. 탭 아래 초록 막대가 이전 탭에서 미끄러져 오는 것도 이 덕분이므로, 라우트 레이아웃에서 따로 그리지 않습니다.
  * - `HEADER_HIDDEN_PATHS`에 있는 경로(로그인, 회원가입)에서는 그리지 않습니다.
  * - 높이는 80px로 고정이며, 아래 콘텐츠는 `h-[calc(100vh-80px)]`처럼 헤더 높이를 빼서 맞춥니다.
- * - 검색, 알림, 마이페이지는 아직 연결된 화면이 없어 모양만 있습니다.
+ * - 위치 검색창은 포커스하면 최근 검색·자동 완성 드롭다운과 화면 딤을 띄웁니다(`HeaderSearch`).
+ * - 알림, 마이페이지는 아직 연결된 화면이 없어 모양만 있습니다.
  *
  * @author suhyeon
  *
@@ -40,8 +42,7 @@ const Header = () => {
       </div>
 
       <div className="flex items-center gap-[85px]">
-        {/* TODO(수현): 홈 검색(최근 검색, 자동 완성)을 옮길 때 입력값으로 위치 검색을 연결한다. */}
-        <SearchBar label={t("searchLabel")} placeholder={t("searchPlaceholder")} />
+        <HeaderSearch />
 
         <div className="flex items-center gap-2">
           {/* 언어 메뉴가 useSearchParams를 써서 정적 렌더링 중 Suspense 경계가 필요하다. 버튼 크기만큼 자리를 비워 둔다. */}
