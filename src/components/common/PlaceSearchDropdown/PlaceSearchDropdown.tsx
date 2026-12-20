@@ -19,6 +19,8 @@ import type { PlaceSearchResult, PlaceSearchTab, RecentSearch } from "./PlaceSea
  *   - `isOutOfArea`이면 검색어가 성수 지역 밖이라는 안내를 보여 줍니다.
  *   - 검색어가 비어 있으면 최근 검색 목록을, 최근 검색 기록도 없으면 기록이 없다는 안내를 보여 줍니다.
  *   - 검색어가 있으면 주소·장소 탭과 선택한 탭의 결과 목록을 보여 줍니다. 탭 선택은 컴포넌트 안에서 관리합니다.
+ * - `variant="compact"`는 홈 헤더 위치 검색(Figma FNC-003)처럼 탭, 추천 검색어, 키보드 안내 없이 본문만 그립니다.
+ *   검색 결과는 `addressResults`만 보여 주고, 안내 문구는 242px 높이 가운데에 둡니다.
  * - 결과·최근 검색어·추천 검색어를 누르면 그 값으로 `onSelect`를 호출합니다. 검색 실행과 최근 검색어 저장은 사용하는 쪽에서 처리합니다.
  * - 드롭다운 안에 포커스가 있을 때 위·아래 방향키로 항목 사이를 이동하고, Enter로 선택하며, Esc로 `onClose`를 호출합니다.
  *   검색창에서 방향키로 드롭다운에 들어오게 하려면 검색창의 keydown에서 첫 `[data-search-dropdown-item]`에 포커스를 옮깁니다.
@@ -37,6 +39,8 @@ interface PlaceSearchDropdownProps {
   placeResults: readonly PlaceSearchResult[];
   /** 검색어가 성수 지역 밖인지 여부 (default: false) */
   isOutOfArea?: boolean;
+  /** 모양. `compact`는 탭, 추천 검색어, 키보드 안내를 뺍니다. (default: 'default') */
+  variant?: "default" | "compact";
   /** 결과, 최근 검색어, 추천 검색어를 눌렀을 때 실행할 함수 */
   onSelect: (value: string) => void;
   /** 최근 검색어의 X를 눌렀을 때 실행할 함수 */
@@ -68,8 +72,13 @@ interface PlaceSearchDropdownProps {
  * ```
  */
 
-// ISO 8601 시각에서 월과 일만 `MM.DD`로 꺼낸다.
-const formatSearchedAt = (searchedAt: string) => searchedAt.slice(5, 10).replace("-", ".");
+// ISO 8601 시각을 사용자 시간대 기준 `MM.DD`로 바꾼다. 문자열을 그대로 자르면 UTC 날짜가 나와 한국 오전 9시 전 검색이 전날로 보인다.
+const formatSearchedAt = (searchedAt: string) => {
+  const date = new Date(searchedAt);
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${month}.${day}`;
+};
 
 const PlaceSearchDropdown = ({
   keyword,
@@ -77,6 +86,7 @@ const PlaceSearchDropdown = ({
   addressResults,
   placeResults,
   isOutOfArea = false,
+  variant = "default",
   onSelect,
   onRemoveRecent,
   onClearRecent,
@@ -87,8 +97,18 @@ const PlaceSearchDropdown = ({
   const rootRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<PlaceSearchTab>("address");
 
+  const isCompact = variant === "compact";
   const hasKeyword = keyword.trim().length > 0;
   const results = activeTab === "address" ? addressResults : placeResults;
+
+  const renderGuide = (guideKeyword?: string) =>
+    isCompact ? (
+      <div className="min-h-[242px] flex-col-center">
+        <SearchGuide keyword={guideKeyword} />
+      </div>
+    ) : (
+      <SearchGuide keyword={guideKeyword} />
+    );
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Escape") {
@@ -113,10 +133,10 @@ const PlaceSearchDropdown = ({
   };
 
   const renderBody = () => {
-    if (isOutOfArea) return <SearchGuide keyword={keyword.trim()} />;
+    if (isOutOfArea) return renderGuide(keyword.trim());
 
     if (!hasKeyword) {
-      if (recentSearches.length === 0) return <SearchGuide />;
+      if (recentSearches.length === 0) return renderGuide();
 
       return (
         <section className="pb-6 pt-[18px]">
@@ -138,6 +158,23 @@ const PlaceSearchDropdown = ({
             ))}
           </ul>
         </section>
+      );
+    }
+
+    if (isCompact) {
+      return (
+        <ul className="flex flex-col gap-1 p-2.5">
+          {addressResults.map((item) => (
+            <SearchResultItem
+              key={item.id}
+              type="address"
+              title={item.title}
+              address={item.address}
+              distance={item.distance}
+              onSelect={() => onSelect(item.title)}
+            />
+          ))}
+        </ul>
       );
     }
 
@@ -197,8 +234,12 @@ const PlaceSearchDropdown = ({
       )}
     >
       {renderBody()}
-      <RecommendedKeywords onSelect={onSelect} />
-      <KeyboardGuide />
+      {!isCompact && (
+        <>
+          <RecommendedKeywords onSelect={onSelect} />
+          <KeyboardGuide />
+        </>
+      )}
     </div>
   );
 };
