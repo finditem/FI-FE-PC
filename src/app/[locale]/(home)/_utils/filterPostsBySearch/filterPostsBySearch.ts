@@ -1,4 +1,4 @@
-import type { HomeFeedPost } from "../../_types/HomeItem";
+import type { PostListCardPost } from "@/components";
 
 /**
  * 위치 검색어로 게시글을 거릅니다. 게시글 API(`/main/posts/search-location`)를 옮기기 전까지 mock 게시글로 검색 결과를 흉내 내는 데 씁니다.
@@ -19,7 +19,7 @@ import type { HomeFeedPost } from "../../_types/HomeItem";
  * filterPostsBySearch(MOCK_HOME_FEED_POSTS, "서울 노원구 공릉로 232"); // 노원구 게시글
  * ```
  */
-const filterPostsBySearch = (posts: readonly HomeFeedPost[], search: string) => {
+const filterPostsBySearch = (posts: readonly PostListCardPost[], search: string) => {
   // eslint-disable-next-line i18n/no-korean-literal -- 화면 문구가 아니라 한국 주소의 구 이름을 찾는 비교 값이다.
   const district = search.split(/\s+/).find((word) => word.length > 1 && word.endsWith("구"));
   const keyword = district ?? search.replace(/\s/g, "");
