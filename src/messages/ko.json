@@ -370,7 +370,9 @@
     "lostTitle": "분실했어요 글쓰기",
     "lostDescription": "잃어버린 물건을 등록해요",
     "foundTitle": "발견했어요 글쓰기",
-    "foundDescription": "발견한 물건을 등록해요"
+    "foundDescription": "발견한 물건을 등록해요",
+    "foundWarningTitle": "게시글 작성 전 확인해 주세요!",
+    "foundWarningContent": "발견했어요 게시글 작성 시에는 경찰청에 우선\n신고해 주시고 작성해 주시기 바랍니다."
   },
   "ListFilterModal": {
     "title": "필터",
