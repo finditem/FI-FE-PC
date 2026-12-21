@@ -157,4 +157,11 @@ Figma `FNC-020_게시글_목록조회_글쓰기메뉴_PC`(21039:144603)의 `Conf
 - [x] `_components/ListWriteButton`: 발견했어요 항목은 링크 대신 버튼으로 두고 누르면 `ConfirmModal`을 연다. 글쓰기를 누르면 `/write/post?type=found`로 이동하고, 취소·배경 클릭·Esc는 모달만 닫는다
 - [x] 네임스페이스는 기존 `ListWriteButton`을 쓰고 `foundWarningTitle`, `foundWarningContent` 키를 `ko.json`, `en.json`에 함께 추가한다(확인 버튼 문구는 기존 `label`)
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+
+## 범위 칩을 공통 Filter로 교체 (PC)
+
+전체·우리동네·경찰청 칩은 `Link`에 클래스를 직접 써서 기본과 선택 상태만 있었다. 같은 모양의 공통 `Filter` 칩으로 바꿔 hover, pressed 상태를 함께 보여 준다(사용자 요청). 새 문구는 없다.
+
+- [x] `Filter`: 선택되면 아이콘을 뒤집을지 정하는 `rotateIconOnSelected`(기본 `true`)를 추가한다
+- [x] `_components/ListScopeChips`: `Filter`로 그리고 누르면 `router.push`로 `?scope`를 바꾼다. 아이콘은 뒤집지 않고, 고른 칩을 다시 누르면 이동하지 않는다
 - [x] `npm run test`, `npm run build` 통과

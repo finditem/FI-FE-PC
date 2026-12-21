@@ -12,6 +12,7 @@ import Icon, { Props } from "../../Icon/Icon";
  * - `variant="filled"`이면 선택 전에도 테두리 없이 회색 바탕입니다. 필터 모달 안의 선택지처럼 흰 바탕 위에 칩을 여러 개 늘어놓을 때 씁니다.
  * - 크기는 Figma의 Medium(높이 40px), Small(높이 36px)을 `size`로 고르며, 글자 크기·좌우 여백·아이콘 크기·간격이 함께 바뀝니다.
  * - 아이콘은 아래 화살표(`ChevronDown`)를 기준으로 하며, 선택되면 위를 향하도록 뒤집힙니다. 펼침 메뉴를 여는 필터에 쓰는 것을 전제로 합니다.
+ *   펼침 메뉴가 없는 칩에 다른 아이콘을 쓸 때는 `rotateIconOnSelected={false}`로 뒤집지 않게 합니다.
  * - `loading`이면 아이콘과 글자 대신 회색 스피너가 보이고 버튼이 비활성화됩니다. 로딩 칩은 Figma대로 `size`와 관계없이 56×36px입니다.
  * - `aria-label`에는 인자로 넘긴 문자열 뒤에 ` 필터` 접미사가 붙고, 선택 여부는 `aria-pressed`로 알립니다.
  *
@@ -31,6 +32,8 @@ interface FilterProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: Props;
   /** 아이콘을 자식 콘텐츠 기준 앞·뒤 배치 (`icon`이 있을 때만, default: 'leading') */
   iconPosition?: "leading" | "trailing";
+  /** 선택되면 아이콘을 위아래로 뒤집을지 여부 (default: true) */
+  rotateIconOnSelected?: boolean;
   /** 현재 필터가 선택된 상태인지 여부 */
   onSelected: boolean;
   /** 접근성용 라벨. 실제 `aria-label`은 `{값} 필터` 형식입니다. */
@@ -78,6 +81,7 @@ const Filter = ({
   loading = false,
   icon,
   iconPosition,
+  rotateIconOnSelected = true,
   onSelected,
   ariaLabel,
   className,
@@ -94,7 +98,7 @@ const Filter = ({
       {...icon}
       className={cn(
         "shrink-0 transition-transform duration-200 motion-reduce:transition-none",
-        onSelected && "rotate-180",
+        onSelected && rotateIconOnSelected && "rotate-180",
         icon.className
       )}
     />
