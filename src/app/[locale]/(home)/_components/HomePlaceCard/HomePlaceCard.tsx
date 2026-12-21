@@ -4,6 +4,7 @@ import { Icon } from "@/components";
 import { cn } from "@/utils";
 import { PLACE_STATUS_LABEL_KEY, PLACE_STATUS_STYLE } from "../../_constants/HOME_CONST";
 import type { HomePlace } from "../../_types/HomePlace";
+import PlaceFavoriteButton from "./_internal/PlaceFavoriteButton/PlaceFavoriteButton";
 
 /**
  * 동네 장소(팝업, 카페, 맛집) 카드입니다. 썸네일 위에 운영 상태와 찜 버튼을, 아래에 이름, 주소, 역 거리, 운영 기간·시간을 보여 줍니다.
@@ -11,7 +12,7 @@ import type { HomePlace } from "../../_types/HomePlace";
  * @remarks
  * - 팝업은 달력 아이콘과 운영 기간을, 카페·맛집은 시계 아이콘과 운영 시간을 보여 줍니다.
  * - 장소 정보 마커와 시계는 Figma에서 PNG 2배로 내보낸 뒤 무손실 WebP로 바꾼 이미지를 씁니다.
- * - 찜 버튼은 아직 API가 없어 누름 상태만 표시합니다.
+ * - 찜 버튼은 `PlaceFavoriteButton`이 맡고, 아직 API가 없어 화면 안에서만 상태를 바꿉니다.
  *
  * @author suhyeon
  *
@@ -47,15 +48,7 @@ const HomePlaceCard = ({ place }: { place: HomePlace }) => {
         >
           {t(PLACE_STATUS_LABEL_KEY[operationStatus])}
         </span>
-        {/* TODO(수현): 장소 API를 옮길 때 FI-FE의 usePlaceFavorite로 찜 추가·해제를 연결한다. */}
-        <button
-          type="button"
-          aria-pressed={isFavorite}
-          aria-label={t("favoriteAriaLabel", { name })}
-          className="absolute right-3.5 top-4 h-6 w-7 flex-center"
-        >
-          <Icon name="PlaceHeartOutline" width={30} height={26} className="max-w-none" />
-        </button>
+        <PlaceFavoriteButton name={name} isFavorite={isFavorite} />
       </div>
 
       <div className="flex flex-col gap-3">
