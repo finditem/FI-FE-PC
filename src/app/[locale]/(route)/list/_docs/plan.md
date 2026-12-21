@@ -113,7 +113,7 @@ Figma `글쓰기 Button`(21192:59003)의 열린 상태를 기준으로 한다. �
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [ ] 글쓰기 화면을 옮기면 메뉴 링크(`/write/post?type=lost|found`)가 실제 화면으로 가는지 확인한다
-- [ ] 발견했어요 글쓰기 전에 띄우는 경찰청 신고 안내 모달(FI-FE `FindWarningModal`)을 옮긴다
+- [x] 발견했어요 글쓰기 전에 띄우는 경찰청 신고 안내 모달(FI-FE `FindWarningModal`)을 옮긴다
 
 ## 글쓰기 메뉴 항목 Hover 상태 (PC)
 
@@ -149,6 +149,14 @@ Figma 글쓰기 버튼 컴포넌트(`State=Default/Hover/Pressed/Disabled`, 1972
 - [x] `_components/ListWriteButton`: Hover와 누르는 동안 `bg-fill-brand-strong-hover`, `-pressed`, 비활성 배경·글자 클래스를 추가한다
 - [x] `npm run test`, `npm run build` 통과
 - [x] 빌드 결과를 띄워 기본, Hover, 누름, 메뉴 열림 상태의 배경색 확인
+
+## 발견했어요 글쓰기 전 확인 모달 (PC)
+
+Figma `FNC-020_게시글_목록조회_글쓰기메뉴_PC`(21039:144603)의 `Confirm`(21502:68947)을 기준으로 한다. 글쓰기 메뉴에서 발견했어요 글쓰기를 누르면 바로 이동하지 않고 경찰청 신고를 먼저 안내하는 확인 모달을 띄운다. 모달은 공통 `ConfirmModal`과 모양이 같아 그대로 쓴다. 위 글쓰기 메뉴 섹션의 `FindWarningModal` 항목을 이 작업으로 처리한다.
+
+- [x] `_components/ListWriteButton`: 발견했어요 항목은 링크 대신 버튼으로 두고 누르면 `ConfirmModal`을 연다. 글쓰기를 누르면 `/write/post?type=found`로 이동하고, 취소·배경 클릭·Esc는 모달만 닫는다
+- [x] 네임스페이스는 기존 `ListWriteButton`을 쓰고 `foundWarningTitle`, `foundWarningContent` 키를 `ko.json`, `en.json`에 함께 추가한다(확인 버튼 문구는 기존 `label`)
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 
 ## 범위 칩을 공통 Filter로 교체 (PC)
 

@@ -381,7 +381,9 @@
     "lostTitle": "Report a lost item",
     "lostDescription": "Register an item you lost",
     "foundTitle": "Report a found item",
-    "foundDescription": "Register an item you found"
+    "foundDescription": "Register an item you found",
+    "foundWarningTitle": "Please check before writing a post!",
+    "foundWarningContent": "Before posting a found item,\nplease report it to the police first."
   },
   "ListFilterModal": {
     "title": "Filter",
