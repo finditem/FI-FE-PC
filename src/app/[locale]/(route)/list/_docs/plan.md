@@ -129,5 +129,5 @@ Figma `PostFilter`의 `State=Selected, PC`(21359:67737)를 따른다. 필터 모
 
 - [x] `_components/ListFilterButton`: 기본값과 다른 항목(지역, 카테고리, 찾음 여부, 정렬) 수를 `PostFilter`의 `count`로 넘긴다
 - [x] `src/utils/customStylePlugins`: `pc-scrollbar` 트랙의 왼쪽 구분선을 지우고 `pc-scrollbar-borderless`를 없앤다
-- [ ] `npm run test`, `npm run build` 통과
-- [ ] 빌드 결과를 띄워 필터를 고른 개수대로 배지 숫자가 바뀌고, 필터 모달 스크롤바 옆에 선이 없는지 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 필터를 고른 개수대로 배지 숫자가 바뀌고, 필터 모달 스크롤바 옆에 선이 없는지 확인
