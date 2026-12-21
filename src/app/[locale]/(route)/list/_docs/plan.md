@@ -131,3 +131,13 @@ Figma `PostFilter`의 `State=Selected, PC`(21359:67737)를 따른다. 필터 모
 - [x] `src/utils/customStylePlugins`: `pc-scrollbar` 트랙의 왼쪽 구분선을 지우고 `pc-scrollbar-borderless`를 없앤다
 - [x] `npm run test`, `npm run build` 통과
 - [x] 빌드 결과를 띄워 필터를 고른 개수대로 배지 숫자가 바뀌고, 필터 모달 스크롤바 옆에 선이 없는지 확인
+
+## 분실/발견 탭 인터랙션 (PC)
+
+Figma `Lost Posts Tab`(20341:173254)의 상태(Default, hover, pressed, Selected, disabled)를 기준으로 한다. 지금 `ListBanner` 탭은 Default와 Selected만 있어 나머지 상태를 더한다. 새 문구는 없다.
+
+- [x] `ListBanner`: 고르지 않은 탭에 hover(흰색 50% 배경, 라벨 `#333`, 개수 `#999`)와 pressed(`#f5f5f5` 배경, 같은 글자색)를 더하고, 키보드 포커스(`focus-visible`)에도 hover 모양을 보여 준다
+- [x] `ListBanner`: 게시글 수가 0인 탭은 disabled(라벨·개수 `#d9d9d9`)로 그리고 이동하지 않는다. 지금 보고 있는 탭은 0이어도 Selected로 둔다
+- [x] hover 배경은 `bg-fill-neutral-normal-hover` 흰 겹을 탭 위에 덮고 겹의 불투명도를 50%로 올려 그린다(누르는 동안은 겹을 숨긴다)
+- [x] 로컬 화면에서 상태별 모양을 Figma와 비교한다
+- [x] `npm run test`, `npm run build` 통과
