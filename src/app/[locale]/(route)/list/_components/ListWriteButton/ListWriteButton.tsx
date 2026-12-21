@@ -13,7 +13,8 @@ import { LIST_WRITE_MENU } from "../../_constants/LIST_CONST";
  *
  * @remarks
  * - 메뉴는 버튼 오른쪽 끝에 맞춰 4px 아래에 열리고, 다시 누르거나 바깥을 누르거나 Esc를 누르면 닫힙니다.
- * - 메뉴가 열려 있는 동안 버튼은 눌린 초록(`#009e53`)으로 보입니다.
+ * - 버튼은 Figma 글쓰기 버튼 상태를 따릅니다. 마우스를 올리거나 누르는 동안, 메뉴가 열려 있는 동안 진한 초록(`#009e53`)이 되고,
+ *   비활성이면 연한 초록 바탕(`#6ed5a7`)에 연한 글자(`#c2f1d4`)로 보입니다.
  * - 메뉴 항목에 마우스를 올리거나 키보드로 포커스하면 항목 배경이 Figma Hover 상태처럼 연한 회색(`#f5f5f5`)이 됩니다.
  * - Figma의 흰 그라데이션 테두리는 그리지 않습니다.
  * - 메뉴 아이콘은 Figma 아이콘과 모양이 같은 기존 `LostWriteBtn`, `FindWriteBtn`을 24px로 씁니다. 두 SVG는 색을 지정하지 않아 `fill-*` 클래스로 칠합니다.
@@ -55,8 +56,11 @@ const ListWriteButton = () => {
           aria-haspopup="menu"
           onClick={() => setIsOpen((prev) => !prev)}
           className={cn(
-            "flex h-12 items-center gap-2 rounded-full pl-[18px] pr-5 text-body1-semibold text-brand-subtle-default shadow-[0_4px_8px_rgba(0,0,0,0.1)]",
-            isOpen ? "bg-fill-brand-strong-pressed" : "bg-fill-brand-strong-default"
+            "flex h-12 items-center gap-2 rounded-full pl-[18px] pr-5 text-body1-semibold text-brand-subtle-default shadow-[0_4px_8px_rgba(0,0,0,0.1)] transition-colors duration-150",
+            isOpen
+              ? "bg-fill-brand-strong-pressed"
+              : "bg-fill-brand-strong-default enabled:hover:bg-fill-brand-strong-hover enabled:active:bg-fill-brand-strong-pressed",
+            "disabled:text-brand-subtle-disabled disabled:bg-fill-brand-strong-disabled"
           )}
         >
           <Icon name="ListWrite" size={20} />
