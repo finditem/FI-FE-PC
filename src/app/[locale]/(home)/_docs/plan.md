@@ -210,15 +210,21 @@ Figma `메인홈 컴포넌트(DESKTOP)`(18801:99438)의 상태 변형과 프로�
 
 Figma `FNC-005_홈_마커게시글요약_팝업 핀_동네정보_PC`(20105:132080)와 메인홈 컴포넌트의 `Pin`(19900:181843)을 따른다. 지도가 아직 없어 지도 영역에 장소 핀을 고정 위치로 임시로 띄우고, 핀을 누르면 선택 핀(동심원)과 왼쪽 장소 선택 패널을 보여 준다. 쿼리와 패널 구성은 FI-FE `PLACE_ID_PARAM`(`?place-id`), `PlaceDetailSheetContent`(동네 정보 / 근처 분실물 탭)를 따른다.
 
-- [ ] `_constants/HOME_CONST.ts`: `PLACE_ID_PARAM`, 장소 칩을 바꾸면 `place-id`도 비운다
-- [ ] `src/mock/data/home.data.ts`: `MOCK_HOME_PLACE_PINS`(장소 id와 지도 영역 안 임시 위치)
-- [ ] `_components/HomeMapArea/_internal/PlacePin`: 기본 핀(32x43, 원형 사진)과 선택 핀(47x63, 동심원 166px)
-- [ ] `_components/HomeMapArea`: 장소 칩을 골랐거나 장소를 선택했으면 그 종류의 장소 핀을 띄운다. 핀을 누르면 `?place-id`를 바꾸고, 선택한 핀을 다시 누르면 해제한다
-- [ ] `_components/PlaceDetailPanel`: 동네 정보 / 근처 분실물 탭, 동네 정보는 같은 종류 장소 목록(`PlaceFilterListItem`), 근처 분실물은 게시글 카드 목록(`PostListCard`)
-- [ ] `page.tsx`: `?place-id`가 있으면 왼쪽 패널을 장소 선택 패널로 바꾼다
-- [ ] 네임스페이스 정하기: `PlaceDetailPanel`, `PlacePin`
-- [ ] 하드코딩 대신 `useTranslations`로 구현
-- [ ] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
-- [ ] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
-- [ ] `npm run test`, `npm run build` 통과
-- [ ] 빌드 결과를 띄워 Figma 값과 비교 (핀 위치·크기, 선택 핀, 탭, 목록)
+- [x] `_constants/HOME_CONST.ts`: `PLACE_ID_PARAM`, 장소 칩을 바꾸면 `place-id`도 비운다
+- [x] `src/mock/data/home.data.ts`: `MOCK_HOME_PLACE_PINS`(장소 id와 지도 영역 안 임시 위치)
+- [x] `_components/HomeMapArea/_internal/PlacePin`: 기본 핀(32x43, 원형 사진)과 선택 핀(47x63, 동심원 166px)
+- [x] `_components/HomeMapArea`: 장소 칩을 골랐거나 장소를 선택했으면 그 종류의 장소 핀을 띄운다. 핀을 누르면 `?place-id`를 바꾸고, 선택한 핀을 다시 누르면 해제한다
+- [x] `_components/PlaceDetailPanel`: 동네 정보 / 근처 분실물 탭, 동네 정보는 같은 종류 장소 목록(`PlaceFilterListItem`), 근처 분실물은 게시글 카드 목록(`PostListCard`)
+- [x] `page.tsx`: `?place-id`가 있으면 왼쪽 패널을 장소 선택 패널로 바꾼다
+- [x] 네임스페이스 정하기: `PlaceDetailPanel`, `PlacePin`
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 Figma 값과 비교 (핀 위치·크기, 선택 핀, 탭, 목록)
+
+### 후속 작업
+
+- [ ] 지도를 옮길 때 임시 핀(`MOCK_HOME_PLACE_PINS`)을 지우고 장소 조회 결과로 지도에 핀을 그린다
+- [ ] 핀 그림자와 선택 핀 바깥 동심원 불투명도 확인 (Talk to Figma로 읽을 수 없어 FI-FE 그림자와 캡처 기준 값을 씀)
+- [ ] 근처 분실물 탭의 Figma 시안 확인, FI-FE `NearbyPostFilter` 필터 옮기기
