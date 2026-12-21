@@ -282,26 +282,6 @@
       "found": "Register a found item"
     }
   },
-  "PostFeedItem": {
-    "thumbnailAlt": "Photo of {title}",
-    "newBadge": "New",
-    "hotBadge": "Popular",
-    "favoriteCount": "Favorites",
-    "viewCount": "Views",
-    "postType": {
-      "LOST": "Lost",
-      "FOUND": "Found"
-    },
-    "category": {
-      "ELECTRONICS": "Electronics",
-      "WALLET": "Wallet",
-      "ID_CARD": "ID card",
-      "JEWELRY": "Jewelry",
-      "BAG": "Bag",
-      "CARD": "Card",
-      "ETC": "Other"
-    }
-  },
   "PoliceBanner": {
     "logoAlt": "Korean National Police Agency Lost & Found logo",
     "title": "Police lost & found, too",

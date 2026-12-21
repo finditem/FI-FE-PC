@@ -123,6 +123,25 @@ Figma `분실했어요 글쓰기`(20665:44795)의 `속성 1=Hover`를 기준으�
 - [x] 로컬 화면에서 메뉴를 열고 항목 hover 모양을 Figma와 비교한다
 - [x] `npm run test`, `npm run build` 통과
 
+## 필터 버튼 적용 개수 배지와 스크롤바 구분선 제거 (PC)
+
+Figma `PostFilter`의 `State=Selected, PC`(21359:67737)를 따른다. 필터 모달에서 기본값과 다르게 적용한 항목 수를 필터 버튼 배지로 보여 준다. 스크롤바 트랙 왼쪽 구분선은 시안에 없으므로 `pc-scrollbar`에서 지운다(사용자 요청).
+
+- [x] `_components/ListFilterButton`: 기본값과 다른 항목(지역, 카테고리, 찾음 여부, 정렬) 수를 `PostFilter`의 `count`로 넘긴다
+- [x] `src/utils/customStylePlugins`: `pc-scrollbar` 트랙의 왼쪽 구분선을 지우고 `pc-scrollbar-borderless`를 없앤다
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 필터를 고른 개수대로 배지 숫자가 바뀌고, 필터 모달 스크롤바 옆에 선이 없는지 확인
+
+## 분실/발견 탭 인터랙션 (PC)
+
+Figma `Lost Posts Tab`(20341:173254)의 상태(Default, hover, pressed, Selected, disabled)를 기준으로 한다. 지금 `ListBanner` 탭은 Default와 Selected만 있어 나머지 상태를 더한다. 새 문구는 없다.
+
+- [x] `ListBanner`: 고르지 않은 탭에 hover(흰색 50% 배경, 라벨 `#333`, 개수 `#999`)와 pressed(`#f5f5f5` 배경, 같은 글자색)를 더하고, 키보드 포커스(`focus-visible`)에도 hover 모양을 보여 준다
+- [x] `ListBanner`: 게시글 수가 0인 탭은 disabled(라벨·개수 `#d9d9d9`)로 그리고 이동하지 않는다. 지금 보고 있는 탭은 0이어도 Selected로 둔다
+- [x] hover 배경은 `bg-fill-neutral-normal-hover` 흰 겹을 탭 위에 덮고 겹의 불투명도를 50%로 올려 그린다(누르는 동안은 겹을 숨긴다)
+- [x] 로컬 화면에서 상태별 모양을 Figma와 비교한다
+- [x] `npm run test`, `npm run build` 통과
+
 ## 글쓰기 버튼 Hover, Pressed, Disabled 상태 (PC)
 
 Figma 글쓰기 버튼 컴포넌트(`State=Default/Hover/Pressed/Disabled`, 19725:125071~125093)를 따른다. Hover와 Pressed는 배경 `#009e53`, Pressed는 메뉴가 열린 모습이고, Disabled는 배경 `#6ed5a7`, 글자 `#c2f1d4`다. 프로토타입 인터랙션은 연결되어 있지 않다.
