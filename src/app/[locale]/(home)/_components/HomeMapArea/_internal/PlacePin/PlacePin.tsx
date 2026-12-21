@@ -25,6 +25,18 @@ const PIN_SIZE = {
 } as const;
 
 /**
+ * 고른 핀 뒤의 초록 동심원. 핀 끝을 가운데로 두는 Figma `Type=Neutral-select` 변형의 원 네 개를 바깥부터 적었다.
+ * 바깥 두 원은 가운데가 비치는 방사형 그라데이션, 안쪽 두 원은 #0aa874 33%와 100%다.
+ */
+// TODO(수현): 확인 필요 - Talk to Figma로 바깥 두 원의 레이어 불투명도를 읽을 수 없어 시안 캡처에 맞춰 20%, 30%로 둔다.
+const SELECTED_RINGS = [
+  "size-[166px] bg-[radial-gradient(circle,rgba(10,168,116,0)_0%,rgba(10,168,116,0.2)_100%)]",
+  "size-[93px] bg-[radial-gradient(circle,rgba(10,168,116,0)_0%,rgba(10,168,116,0.3)_100%)]",
+  "size-[46.5px] bg-[rgba(10,168,116,0.33)]",
+  "size-[24.3px] bg-[#0aa874]",
+] as const;
+
+/**
  * 지도 위 장소 핀입니다. Figma 메인홈 컴포넌트의 Pin(`Type=Neutral, Content=Image`)을 따릅니다.
  *
  * @remarks
@@ -58,16 +70,13 @@ const PlacePin = ({ name, thumbnailUrl, x, y, href, isSelected = false }: PlaceP
       }}
     >
       {isSelected && (
-        // Figma 동심원(166px)은 핀 끝을 가운데로 두고, 바깥 두 원은 가운데가 비치는 방사형 그라데이션, 안쪽 두 원은 #0aa874 33%와 100%다.
-        // TODO(수현): 확인 필요 - Talk to Figma로 바깥 두 원의 레이어 불투명도를 읽을 수 없어 시안 캡처에 맞춰 20%, 30%로 둔다.
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-[-59.5px] top-[-20px] size-[166px]"
+          className="pointer-events-none absolute left-[-59.5px] top-[-20px] size-[166px] flex-center"
         >
-          <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(10,168,116,0)_0%,rgba(10,168,116,0.2)_100%)]" />
-          <span className="absolute left-[36.5px] top-[36.5px] size-[93px] rounded-full bg-[radial-gradient(circle,rgba(10,168,116,0)_0%,rgba(10,168,116,0.3)_100%)]" />
-          <span className="absolute left-[59.75px] top-[59.75px] size-[46.5px] rounded-full bg-[rgba(10,168,116,0.33)]" />
-          <span className="absolute left-[70.85px] top-[70.85px] size-[24.3px] rounded-full bg-[#0aa874]" />
+          {SELECTED_RINGS.map((ring) => (
+            <span key={ring} className={cn("absolute rounded-full", ring)} />
+          ))}
         </span>
       )}
       {/* TODO(수현): 확인 필요 - Talk to Figma로 핀 그림자 값을 읽을 수 없어 FI-FE 장소 마커 그림자(0 3px 4px 17%)를 쓴다. */}
