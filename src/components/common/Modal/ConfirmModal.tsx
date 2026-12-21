@@ -92,16 +92,17 @@ const ConfirmModal = ({
         </div>
       </div>
 
-      <div className="flex gap-2">
+      {/* 공통 Button의 좌우 padding이 flex 기준 너비에 더해져 확인 버튼이 넓어지므로, 2열 grid로 두 버튼 너비를 똑같이 맞춘다. */}
+      <div className="grid grid-cols-2 gap-2">
         {/* Figma Medium 취소 버튼은 테두리 없는 회색 바탕이라 공통 Button 변형에 없어 클래스로 그린다. */}
         <Button
           ignoreBase
           onClick={onCancel}
-          className="h-12 flex-1 rounded-[10px] text-body1-semibold text-neutral-normal-default transition-colors duration-150 bg-fill-neutral-strong-default flex-center hover:text-neutral-normal-hover hover:bg-fill-neutral-strong-hover active:text-neutral-normal-pressed active:bg-fill-neutral-strong-pressed"
+          className="h-12 rounded-[10px] text-body1-semibold text-neutral-normal-default transition-colors duration-150 bg-fill-neutral-strong-default flex-center hover:text-neutral-normal-hover hover:bg-fill-neutral-strong-hover active:text-neutral-normal-pressed active:bg-fill-neutral-strong-pressed"
         >
           {cancelLabel ?? t("cancel")}
         </Button>
-        <Button size="big" onClick={onConfirm} className="flex-1">
+        <Button size="big" onClick={onConfirm}>
           {confirmLabel ?? t("confirm")}
         </Button>
       </div>
