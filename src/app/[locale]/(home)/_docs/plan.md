@@ -180,6 +180,21 @@ Figma `메인홈 컴포넌트(DESKTOP)`의 Post 영역 `List Container`(20093:15
 - [x] 사진 없는 썸네일 타일 배경을 Figma대로 `#efefef`로 바꾼다. 공통 `ListItemImage`에 `tileClassName`을 추가하고 기본값은 그대로 둔다
 - [ ] 마커 게시글 요약 API 연동, 빈 화면
 
+## 메인홈 컴포넌트 인터랙션 (PC)
+
+Figma `메인홈 컴포넌트(DESKTOP)`(18801:99438)의 상태 변형과 프로토타입 인터랙션을 따른다. Hover 그림자는 shadow2이고, Pressed는 Default와 같은 모습이다. 분실했어요 제목이 Hover/Pressed에서 검정으로 바뀌는 부분은 시안 실수로 보고 두 카드 모두 #333을 유지한다(사용자 확인).
+
+- [x] `LostFindActions`: Hover에 shadow2, 누르는 동안 그림자 없음
+- [x] `HomeItemCard`: Hover에 shadow2, 누르는 동안 기본 그림자
+- [x] `PoliceBanner`: 경찰청 유실물 보기 버튼 Hover에 테두리 #adadad, 글자 #000
+- [x] `HomePlaceCard/_internal/PlaceFavoriteButton`: 찜 버튼을 누르면 빨간 하트로 바뀌며 크게 튀어 올랐다 돌아오고, 다시 누르면 회색으로 돌아간다
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 상태별 그림자, 색, 하트 동작 확인
+
+### 후속 작업
+
+- [ ] 마커 게시글 요약 목록 카드(List Container)의 Hover 배경. 카드가 아직 없어 카드를 퍼블리싱할 때 함께 넣는다
+
 ## 게시글 목록 패널 카드를 PostListCard로 합치기 (PC)
 
 동네 분실물 보관함 더보기 게시글 목록(`PostFeedPanel`)의 `PostFeedItem`은 공통 `PostListCard`와 같은 Figma List Container 카드다. 같은 카드가 두 벌이라 `PostListCard`로 합치고, 게시글 목록 패널에도 Hover 배경이 들어가게 한다.
