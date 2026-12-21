@@ -40,7 +40,7 @@ const PlaceDetailPanel = ({ places, posts }: PlaceDetailPanelProps) => {
 
   return (
     <section className="flex h-full w-[634px] shrink-0 flex-col">
-      <div className="shrink-0 bg-white px-10 py-8">
+      <div className="w-[620px] shrink-0 bg-white px-10 py-8">
         {/* Figma 탭 바깥 모서리(9.2px)는 대응하는 값이 없어 그대로 쓴다. */}
         <div
           role="tablist"
