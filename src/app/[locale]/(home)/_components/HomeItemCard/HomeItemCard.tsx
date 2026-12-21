@@ -14,6 +14,7 @@ const TAG_STYLE = "h-5 rounded-full px-2.5 text-[11px] font-semibold leading-[14
  * @remarks
  * - 썸네일이 없으면 카테고리 아이콘을 회색 배경 가운데에 그립니다.
  * - 태그 글꼴(11px)은 대응하는 타이포 토큰이 없어 값을 그대로 씁니다.
+ * - 마우스를 올리면 그림자가 shadow2로 짙어지고, 누르는 동안에는 기본 그림자로 돌아갑니다.
  *
  * @author suhyeon
  *
@@ -29,10 +30,9 @@ const HomeItemCard = ({ item }: { item: HomeItem }) => {
   return (
     <Link
       href={`/list/${postId}`}
-      className="flex h-[218px] w-full flex-col drop-shadow-[0_0_6px_rgba(0,0,0,0.04)]"
+      className="flex h-[218px] w-full flex-col rounded-[16.38px] shadow-[0_0_6px_rgba(0,0,0,0.04)] transition-shadow duration-150 hover:shadow-[0_0_2px_rgba(0,0,0,0.05),0_4px_8px_rgba(0,0,0,0.08)] active:shadow-[0_0_6px_rgba(0,0,0,0.04)]"
     >
-      {/* Figma `[fill]/neutral-inversed/moderate/default`(#efefef)는 대응하는 토큰이 없어 값을 그대로 쓴다. */}
-      <span className="relative h-[132px] w-full overflow-hidden rounded-t-[16.38px] border-x-[0.5px] border-t-[0.5px] border-divider-default bg-[#efefef] flex-center">
+      <span className="relative h-[132px] w-full overflow-hidden rounded-t-[16.38px] border-x-[0.5px] border-t-[0.5px] border-divider-default bg-fill-neutralInversed-moderate-default flex-center">
         {thumbnailUrl ? (
           <Image
             src={thumbnailUrl}

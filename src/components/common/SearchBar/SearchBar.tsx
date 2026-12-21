@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, FocusEventHandler, KeyboardEventHandler, useState } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/utils";
 import Icon from "../Icon/Icon";
@@ -12,6 +12,7 @@ import Icon from "../Icon/Icon";
  * - 입력값은 컴포넌트 안에서 관리하며, Enter 또는 검색 버튼을 누르면 앞뒤 공백을 뺀 값으로 `onSearch`를 호출합니다.
  * - 포커스 중에는 테두리와 검색 버튼이 진한 초록색으로 바뀌고, 입력값이 있으면 검색 버튼 왼쪽에 전체 삭제 버튼이 나타납니다.
  * - 화면에 보이는 문구가 쓰는 곳마다 달라 `placeholder`와 `label`은 번역된 문자열로 넘깁니다.
+ * - 입력값을 밖에서 알아야 하면(자동 완성 등) `value`와 `onValueChange`를 함께 넘겨 제어 모드로 씁니다. 이때 `defaultValue`는 무시합니다.
  *
  * @author suhyeon
  */
@@ -23,6 +24,14 @@ interface SearchBarProps {
   label: string;
   /** 처음 채워 둘 입력값 (default: '') */
   defaultValue?: string;
+  /** 제어 모드 입력값. 넘기면 `onValueChange`로 바뀐 값을 받아 직접 갱신합니다. */
+  value?: string;
+  /** 입력값이 바뀌거나 전체 삭제 버튼을 눌렀을 때 호출되며 바뀐 값을 전달받습니다. */
+  onValueChange?: (value: string) => void;
+  /** 입력칸에 포커스가 들어왔을 때 실행할 함수 */
+  onFocus?: FocusEventHandler<HTMLInputElement>;
+  /** 입력칸의 keydown. 드롭다운으로 방향키 포커스를 옮길 때 씁니다. */
+  onKeyDown?: KeyboardEventHandler<HTMLInputElement>;
   /** 검색 실행 시 호출되며 앞뒤 공백을 뺀 입력값을 전달받습니다. */
   onSearch?: (value: string) => void;
   /** 비활성화 여부. 입력과 검색, 삭제가 모두 막힙니다. */
@@ -47,13 +56,23 @@ const SearchBar = ({
   placeholder,
   label,
   defaultValue = "",
+  value: controlledValue,
+  onValueChange,
+  onFocus,
+  onKeyDown,
   onSearch,
   disabled,
   className,
 }: SearchBarProps) => {
   const t = useTranslations("SearchBar");
-  const [value, setValue] = useState(defaultValue);
+  const [innerValue, setInnerValue] = useState(defaultValue);
+  const value = controlledValue ?? innerValue;
   const hasValue = !!value.trim();
+
+  const setValue = (next: string) => {
+    if (controlledValue === undefined) setInnerValue(next);
+    onValueChange?.(next);
+  };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -76,10 +95,13 @@ const SearchBar = ({
     >
       <input
         type="search"
+        autoComplete="off"
         aria-label={label}
         placeholder={placeholder}
         value={value}
         onChange={(e) => setValue(e.target.value)}
+        onFocus={onFocus}
+        onKeyDown={onKeyDown}
         disabled={disabled}
         className="min-w-0 flex-1 bg-[transparent] text-h3-medium text-layout-header-default caret-labelsVibrant-primary outline-none placeholder:text-labelsVibrant-tertiary disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden"
       />

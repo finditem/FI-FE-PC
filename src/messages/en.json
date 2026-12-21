@@ -96,6 +96,10 @@
   "Filter": {
     "ariaLabel": "{label} filter"
   },
+  "PostFilter": {
+    "label": "Filter",
+    "ariaLabelWithCount": "Filter, {count} applied"
+  },
   "Location": {
     "ariaLabel": "View location"
   },
@@ -218,8 +222,72 @@
     "category": "Category",
     "loadingLabel": "Loading posts"
   },
+  "PostListCard": {
+    "thumbnailAlt": "Photo of {title}",
+    "favoriteCount": "Favorites",
+    "viewCount": "Views",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
   "HomeItemCard": {
     "thumbnailAlt": "Photo of {title}",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
+  "PostFeedPanel": {
+    "title": "Items waiting for their owners",
+    "subtitle": "Could it be yours? Check the photos and places.",
+    "filterAriaLabel": "Post filter",
+    "all": "All",
+    "categoryFilter": "Category",
+    "categoryAll": "All",
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "empty": "No posts to show.",
+    "searchEmpty": {
+      "title": "Items owners are looking for",
+      "subtitle": "A small tip can be a big help to the owner.",
+      "guideTitle": "No items registered at this location",
+      "guideDescription": "Post one yourself to register it on finditem!",
+      "lost": "Register a lost item",
+      "found": "Register a found item"
+    }
+  },
+  "PostFeedItem": {
+    "thumbnailAlt": "Photo of {title}",
+    "newBadge": "New",
+    "hotBadge": "Popular",
+    "favoriteCount": "Favorites",
+    "viewCount": "Views",
     "postType": {
       "LOST": "Lost",
       "FOUND": "Found"
@@ -296,8 +364,9 @@
     "description": "From police lost-and-found records to tips from your neighbors, find them all in one place on finditem!."
   },
   "ListEmpty": {
-    "title": "No results found.",
-    "description": "Please check what you entered and try again."
+    "noPostsTitle": "No posts yet.\nBe the first to write one!",
+    "noResultTitle": "No results found.",
+    "noResultDescription": "Please check what you entered and try again."
   },
   "ListBanner": {
     "logoAlt": "finditem!",
@@ -314,8 +383,51 @@
   "ListToolbar": {
     "searchLabel": "Search posts",
     "searchPlaceholder": "Search by title, content, or address.",
-    "filter": "Filter",
-    "write": "Write"
+    "searchPlaceholderFiltered": "Search by title or content."
+  },
+  "ListWriteButton": {
+    "label": "Write",
+    "lostTitle": "Report a lost item",
+    "lostDescription": "Register an item you lost",
+    "foundTitle": "Report a found item",
+    "foundDescription": "Register an item you found"
+  },
+  "ListFilterModal": {
+    "title": "Filter",
+    "close": "Close filter",
+    "regionLabel": "Search region",
+    "regionPlaceholder": "Enter a region name.",
+    "removeRegion": "Remove the {region} region filter",
+    "reset": "Reset filters",
+    "apply": "Apply",
+    "field": {
+      "region": "Region",
+      "category": "Category",
+      "findStatus": "Found status",
+      "sort": "Sort"
+    },
+    "category": {
+      "ALL": "All",
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CLOTHING": "Clothing",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "findStatus": {
+      "ALL": "All",
+      "SEARCHING": "Searching",
+      "FOUND": "Found"
+    },
+    "sort": {
+      "LATEST": "Newest",
+      "OLDEST": "Oldest",
+      "MOST_FAVORITED": "Most favorited",
+      "MOST_VIEWED": "Most viewed"
+    }
   },
   "ListScopeChips": {
     "ariaLabel": "Post scope",
@@ -348,5 +460,86 @@
     "prev": "Previous page",
     "next": "Next page",
     "page": "Page {page}"
+  },
+  "Badge": {
+    "label": {
+      "new": "New post",
+      "hot": "Popular post"
+    },
+    "text": {
+      "new": "NEW",
+      "hot": "HOT"
+    }
+  },
+  "ListItemImage": {
+    "categoryFallbackAlt": "Default image for {category}",
+    "imageCount": "Number of photos",
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
+  "PostListItem": {
+    "thumbnailAlt": "Photo of {title}",
+    "favoriteCount": "Favorites",
+    "viewCount": "Views",
+    "postStatus": {
+      "SEARCHING": "Searching",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    }
+  },
+  "InputEmail": {
+    "suggestionAriaLabel": "Enter {email}"
+  },
+  "RecentSearchItem": {
+    "removeAriaLabel": "Remove recent search {keyword}"
+  },
+  "PlaceSearchDropdown": {
+    "recentTitle": "Recent searches",
+    "clearAll": "Clear all",
+    "emptyTitle": "No recent searches yet",
+    "outOfAreaTitle": "‘{keyword}’ is outside the Seongsu area",
+    "outOfAreaDescription": "Finditem only searches around Seongsu-dong.\nTry a place or street name near Seongsu.",
+    "tabs": {
+      "address": "Address",
+      "place": "Place"
+    },
+    "recommendTitle": "Popular searches",
+    "recommended": {
+      "seongsuStation": "Seongsu Station",
+      "ttukseomStation": "Ttukseom Station",
+      "seoulForest": "Seoul Forest",
+      "yeonmujangGil": "Yeonmujang-gil",
+      "seongsuiRo": "Seongsui-ro"
+    },
+    "keyboard": {
+      "move": {
+        "key": "↑ ↓",
+        "action": "Move"
+      },
+      "select": {
+        "key": "Enter",
+        "action": "Select"
+      },
+      "close": {
+        "key": "Esc",
+        "action": "Close"
+      }
+    },
+    "searchScope": "Search area · Seongsu-dong"
   }
 }

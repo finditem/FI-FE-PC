@@ -81,3 +81,116 @@ Figma `FNC-005_홈_마커게시글요약_팝업_PC`(20105:35963)를 기준으로
 - [ ] 분실물·발견물 칩을 눌렀을 때의 왼쪽 패널 (시안 확인 필요)
 - [ ] 장소 목록 상단의 모두보기·카테고리·기간·상태 필터 (시안에서 가려져 있어 확인 필요)
 - [ ] 장소 API 연동, 찜 연결, 로딩·오류 상태
+
+## 동네 분실물 보관함 더보기 게시글 목록 퍼블리싱 (PC)
+
+Figma(🎨 Desktop > 메인홈 > 마커게시글요약): 모두보기 `20597:61744`, 카테고리 드롭다운 `20898:56139`, 카테고리 선택 `20898:56884`
+
+동네 분실물 보관함의 더보기를 누르면 왼쪽 패널이 게시글 목록으로 바뀐다. FI-FE의 `PostTypeSheetContent`처럼 `?feed=post`로 목록을 열고 `?category`로 카테고리를 거른다. 지도 위 칩, 핀, 분실물·발견물 칩 필터, 게시글 API와 무한 스크롤은 이번 범위에서 제외하고 목록은 mock 데이터로 그린다.
+
+### 공통 코드
+
+- [x] `src/mock/data/home.data.ts`: 게시글 목록 mock(주소, 요약, 찜·조회 수, 새 글 여부 포함)
+
+### 라우트
+
+- [x] `_types/HomeItem.ts`: 목록 한 줄 값 `HomeFeedPost` 타입 추가
+- [x] `_constants/HOME_CONST.ts`: `feed`, `category` 쿼리 이름과 카테고리 순서 상수 추가
+- [x] `_hooks/useHomeFeedQuery`: 목록 열림 여부와 선택 카테고리를 쿼리에서 읽고 바꾸는 훅
+- [x] `_components/HomePanel`: 쿼리에 따라 기본 패널과 게시글 목록 패널을 바꿔 보여 주는 왼쪽 패널
+- [x] `_components/PostFeedPanel`: 제목, 모두보기·카테고리 칩, 게시글 목록(스크롤)
+- [x] `_components/PostFeedPanel/_internal/CategoryFilter`: 카테고리 칩과 드롭다운(전체 + 카테고리 7종)
+- [x] `_components/PostFeedPanel/_internal/PostFeedItem`: 썸네일, 분실/발견·카테고리 태그, 새 글 뱃지, 제목, 주소·날짜, 요약, 찜·조회 수
+- [x] `NeighborhoodItemSection` 더보기 링크를 `/list`에서 `?feed=post`로 변경
+- [x] `page.tsx`: 왼쪽 패널을 `HomePanel`로 감싸고 `useSearchParams`용 Suspense 경계 추가
+
+### 번역
+
+- [x] 네임스페이스 정하기: `PostFeedPanel`, `PostFeedItem`
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+
+### 검증
+
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 목록, 카테고리 드롭다운, 카테고리 선택 상태를 Figma와 비교
+
+### 시안 재검수 (숨김 처리된 Figma 속성 반영)
+
+- [x] 위쪽 영역 아래 구분선 제거(Figma에서 숨김)
+- [x] 칩 3상태: 모두보기는 기본 어두운 배경, 드롭다운을 열면 흰 배경과 테두리, 카테고리를 고르면 회색 배경. 카테고리 칩은 흰 배경과 테두리, 고르면 어두운 배경과 위쪽 화살표
+- [x] 칩 테두리를 안쪽 outline으로 그려 칩 크기를 시안(81px, 97px)과 맞춤
+- [x] 선형 캐럿(`CaretDown`)과 둥근 별(`ItemStar`) 아이콘 추가, 스프라이트 재생성
+- [x] 드롭다운 항목 사이 흰 구분선
+- [x] 게시글: 인기 글 뱃지(H), 사진 배경 #eaeaea, 사진 없을 때 흰 카테고리 아이콘, 197px 높이, 줄 높이를 Figma 텍스트 박스(25px, 20px)에 맞춤, 주소와 날짜를 `·` 문자로 연결
+- [x] mock 앞 4개를 시안 예시 값과 같게 바꾸고 시안 휴대폰 사진을 `public/mock`에 무손실 WebP로 추가
+- [x] 시안 3종(모두보기, 드롭다운, 카테고리 선택)과 구현 화면을 같은 크기로 캡처해 나란히 비교하고 요소 좌표를 측정해 1px 안으로 맞춤
+
+### 후속 작업 (별도 PR)
+
+- [ ] 게시글 API(`/main/posts/search-location`) 연동, 무한 스크롤, 로딩·오류 상태
+- [ ] 지도 위 분실물·발견물 칩으로 목록을 여는 흐름(`?post-type`)
+- [ ] `test/home`: 게시글 목록 패널 테스트, 스토리
+
+### develop 최신화 (2026-12-21)
+
+develop의 `page.tsx`가 서버에서 `searchParams`를 읽어 마커 요약, 장소 목록, 기본 패널(`HomeSidePanel`)을 고르는 구조로 바뀌어, 게시글 목록도 같은 방식으로 고르도록 맞춘다.
+
+- [x] `page.tsx`: `?feed=post`면 `PostFeedPanel`을 보여 준다(마커 요약, 장소 목록 다음 순서). `HomePanel`과 Suspense 경계는 지운다.
+- [x] `HOME_CONST.ts`: develop에서 함께 추가된 `FEED_PARAM`, `FEED_PARAM_VALUE` 중복 선언을 하나로 합친다.
+- [x] 아이콘 manifest에 develop 아이콘과 `CaretDown`을 함께 두고 스프라이트를 다시 만든다.
+- [x] `npm run test`, `npm run build` 통과, 목록 패널이 이전과 같게 보이는지 확인
+
+## 위치 검색 후 화면 퍼블리싱 (PC)
+
+Figma 메인홈 `FNC-003-4_홈_위치검색_검색 후_PC`(20891:79985), `FNC-003-4_홈_위치검색_분실물 0개_PC`(20546:233567)를 기준으로 한다. 헤더 위치 검색에서 주소를 고르면 `/?search=주소`로 이동하고, 왼쪽 패널은 게시글 목록(`PostFeedPanel`)으로 바뀐다. 검색한 위치에 게시글이 없으면 목록 자리에 안내와 분실·발견 등록 버튼을 보여 준다. 게시글 API가 없어 결과는 mock 게시글을 주소로 걸러 만든다. 헤더 검색 드롭다운(`HeaderSearch`)과 게시글 목록 패널 브랜치 위에 쌓는다.
+
+- [x] `_constants/HOME_CONST.ts`: `SEARCH_PARAM`(헤더 `HeaderSearch`와 같은 `search`)
+- [x] `_utils/filterPostsBySearch`: 검색어에 든 구 이름(없으면 검색어 전체)이 주소에 들어간 mock 게시글만 남긴다
+- [x] `page.tsx`: `?search=`가 있으면 검색 결과로 `PostFeedPanel`을 연다(마커 요약, 장소 목록 다음, 더보기 목록보다 먼저)
+- [x] `_components/PostFeedPanel`: `isSearchResult`이고 게시글이 없으면 빈 검색 안내를 보여 주고, 제목·부제와 모두보기 칩을 Figma 분실물 0개 시안대로 바꾼다
+- [x] `_components/PostFeedPanel/_internal/SearchEmpty`: 느낌표 아이콘(54px), 안내 제목·설명, 분실한·발견한 물건 등록하기 버튼(350x78)
+- [x] `src/mock/data/search.data.ts`: 검색 결과가 보이도록 노원구 주소 자동 완성 mock 추가
+- [x] 네임스페이스 정하기: 기존 `PostFeedPanel`에 `searchEmpty` 키를 추가한다
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 임시 서버에서 검색 후, 분실물 0개 화면을 Figma와 비교
+
+## 마커 게시글 요약 카드 퍼블리싱 (PC)
+
+Figma `메인홈 컴포넌트(DESKTOP)`의 Post 영역 `List Container`(20093:153838)를 따른다. 마커 게시글 요약의 스켈레톤 자리에 게시글 카드를 그리고, 마우스를 올리면 배경을 `#f5f5f5` 70%(`fill-neutral-subtle-hover`)로 바꾼다. 구성은 공통 `PostListItem`과 같지만 썸네일이 왼쪽(137px)이고 진행 상태 대신 분실/발견 칩을 쓴다. Figma에 마이페이지 변형도 있어 여러 화면에서 쓰므로 공통 `src/components/domain/PostListCard`로 만든다(사용자 결정).
+
+- [x] `src/components/domain/PostListCard/PostListCardTypes.ts`: 카드 한 장의 값(분실/발견, 카테고리, 제목, 장소, 등록일, 요약, 썸네일, 사진 수, 찜·조회 수, NEW/HOT)
+- [x] `src/mock/data/home.data.ts`: `MOCK_HOME_MARKER_POSTS`
+- [x] `src/components/domain/PostListCard`: 썸네일, 칩, 뱃지와 제목, 장소·등록일, 요약, 찜·조회 수, Hover 배경
+- [x] `_components/MarkerPostSummary`: `posts`가 없으면 스켈레톤, 있으면 카드 목록
+- [x] `page.tsx`: 마커를 고르면 mock 게시글을 넘긴다
+- [x] 네임스페이스 정하기: `PostListCard`
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 Figma 값과 비교 (크기, 색, Hover 배경)
+
+### 후속 작업
+
+- [x] 사진 없는 썸네일 타일 배경을 Figma대로 `#efefef`로 바꾼다. 공통 `ListItemImage`에 `tileClassName`을 추가하고 기본값은 그대로 둔다
+- [ ] 마커 게시글 요약 API 연동, 빈 화면
+
+## 메인홈 컴포넌트 인터랙션 (PC)
+
+Figma `메인홈 컴포넌트(DESKTOP)`(18801:99438)의 상태 변형과 프로토타입 인터랙션을 따른다. Hover 그림자는 shadow2이고, Pressed는 Default와 같은 모습이다. 분실했어요 제목이 Hover/Pressed에서 검정으로 바뀌는 부분은 시안 실수로 보고 두 카드 모두 #333을 유지한다(사용자 확인).
+
+- [x] `LostFindActions`: Hover에 shadow2, 누르는 동안 그림자 없음
+- [x] `HomeItemCard`: Hover에 shadow2, 누르는 동안 기본 그림자
+- [x] `PoliceBanner`: 경찰청 유실물 보기 버튼 Hover에 테두리 #adadad, 글자 #000
+- [x] `HomePlaceCard/_internal/PlaceFavoriteButton`: 찜 버튼을 누르면 빨간 하트로 바뀌며 크게 튀어 올랐다 돌아오고, 다시 누르면 회색으로 돌아간다
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 상태별 그림자, 색, 하트 동작 확인
+
+### 후속 작업
+
+- [ ] 마커 게시글 요약 목록 카드(List Container)의 Hover 배경. 카드가 아직 없어 카드를 퍼블리싱할 때 함께 넣는다

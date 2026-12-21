@@ -31,6 +31,49 @@ export const CATEGORY_ICON = {
   ETC: "CategoryEtc",
 } as const satisfies Record<HomeItemCategory, string>;
 
+/**
+ * 동네 분실물 보관함 더보기와 지도 위 칩으로 여는 게시글 목록 패널의 열림 표시 파라미터. FI-FE `FEED_PARAM`과 같다.
+ * `?feed=post`면 왼쪽 패널이 게시글 목록으로 바뀌고, 목록에서 카테고리 없이 "모두보기"를 다시 누르면 지워져 기본 패널로 돌아간다.
+ */
+export const FEED_PARAM = "feed";
+export const FEED_PARAM_VALUE = "post";
+
+/**
+ * 헤더 위치 검색으로 고른 주소 파라미터. 헤더 `HeaderSearch`가 `/?search=주소`로 이동할 때 쓰는 값과 같다.
+ * 있으면 왼쪽 패널이 검색한 위치의 게시글 목록으로 바뀐다.
+ */
+export const SEARCH_PARAM = "search";
+
+/** 게시글 목록의 카테고리 필터 파라미터. FI-FE와 같이 값은 소문자(`?category=wallet`)로 둔다. */
+export const CATEGORY_PARAM = "category";
+
+/** 카테고리 드롭다운에 보여 줄 순서 */
+export const HOME_ITEM_CATEGORIES = [
+  "ELECTRONICS",
+  "WALLET",
+  "ID_CARD",
+  "JEWELRY",
+  "BAG",
+  "CARD",
+  "ETC",
+] as const satisfies readonly HomeItemCategory[];
+
+/**
+ * 게시글 목록 패널의 모두보기·카테고리 칩 모양과 색. 좌우 여백은 칩마다 달라 각 칩에서 정한다.
+ * - `selected`: 고른 칩. 어두운 배경
+ * - `outlined`: 아무 카테고리도 고르지 않았을 때 고르지 않은 칩. 흰 배경과 회색 테두리
+ * - `filled`: 카테고리를 고른 뒤의 모두보기 칩. 회색 배경
+ *
+ * 테두리는 Figma 안쪽 선과 같이 칩 크기를 바꾸지 않도록 outline을 안쪽으로 그린다.
+ */
+export const FEED_FILTER_CHIP_STYLE = {
+  base: "h-9 rounded-full text-body2-semibold flex-center",
+  selected: "text-white bg-fill-neutralInversed-normal-enteredSelected",
+  outlined:
+    "bg-white text-neutral-strong-default outline outline-1 -outline-offset-1 outline-labelsVibrant-quaternary",
+  filled: "text-neutral-strong-default bg-fill-neutral-strong-default",
+} as const;
+
 /** 동네 장소 종류 필터 칩. 라벨은 `NeighborhoodPlaceSection` 번역 네임스페이스의 `filter.{value}` 키다. */
 export const PLACE_FILTER_OPTIONS = [
   "ALL",
@@ -60,10 +103,6 @@ export const PLACE_STATUS_LABEL_KEY = {
   BREAK_TIME: "statusBreakTime",
   CLOSED: "statusClosed",
 } as const satisfies Record<HomePlaceStatus, string>;
-
-/** 지도 위 칩으로 여는 게시글 목록의 열림 표시 쿼리 키와 값. FI-FE와 같은 값이다. */
-export const FEED_PARAM = "feed";
-export const FEED_PARAM_VALUE = "post";
 
 /** 게시글 종류(`lost`, `find`) 쿼리 키. FI-FE와 같은 값이다. */
 export const POST_TYPE = "post-type";

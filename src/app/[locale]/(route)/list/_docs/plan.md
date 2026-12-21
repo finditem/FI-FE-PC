@@ -43,3 +43,82 @@ Figma 게시글 목록 `CON`(21242:183238)의 빈 목록 영역을 기준으로 
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [x] 빌드 결과를 띄워 Figma 값과 비교 (위치, 크기, 색)
+
+## 게시글 0개 화면 퍼블리싱 (PC)
+
+Figma `FNC-020_게시글_목록조회_게시글0개_PC`(19725:131639)를 기준으로 한다. 이미지는 Talk to Figma로 PNG 2배를 내보낸 뒤 무손실 WebP로 바꾼다.
+
+- [x] `public/list/empty-no-posts.webp`: 캐릭터 이미지 틀(21044:147968, 142px)을 PNG 2배로 내보내 무손실 WebP로 바꾼다
+- [x] `_components/ListEmpty`: `variant`로 게시글 0개(`noPosts`, 높이 400px, 이미지와 두 줄 문구)와 검색 결과 없음(`noResult`)을 나눈다
+- [x] `page.tsx`: 게시글이 없으면 `noPosts`를 보여 준다. 검색어 쿼리가 아직 없어 `noResult`는 게시글 검색을 옮길 때 연결한다
+- [x] 네임스페이스 정하기: 기존 `ListEmpty`의 키를 `noPostsTitle`, `noResultTitle`, `noResultDescription`으로 나눈다
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 Figma 값과 비교 (위치, 크기, 색)
+- [x] 게시글 검색을 옮길 때 검색어가 있으면 `noResult`를 보여 준다 (아래 정정 섹션에서 `?keyword`로 연결)
+
+## 필터 여부에 따른 검색 placeholder (PC)
+
+필터가 없으면 "제목, 내용, 주소를 입력해 주세요.", 필터가 걸려 있으면 "제목, 내용을 입력해 주세요."를 보여 준다.
+
+- [x] `ListToolbar`: `hasFilter` prop으로 placeholder 문구를 고른다
+- [x] `ListToolbar.searchPlaceholderFiltered` 키를 ko/en에 함께 추가
+- [ ] 필터 쿼리를 연결할 때 `region`, `category` 등 필터 쿼리가 있으면 `page.tsx`에서 `hasFilter`를 켠다
+
+## 필터 버튼과 필터 모달 퍼블리싱 (PC)
+
+Figma `Filter` 컴포넌트 세트(21123:66044)의 기본·지역 검색·지역 선택 세 상태를 기준으로 한다. 필터 버튼을 누른 화면은 `FNC-020_게시글_목록조회_필터_PC`(21222:150809)로, 헤더까지 덮는 검정 50% 딤 위 화면 가운데에 띄운다. 툴바 필터 버튼은 Figma에서 `Button`이 아니라 `Filter` 인스턴스(48px, 모서리 10px)다.
+
+- [x] 공통 `Filter`에 `size="large"`(툴바 버튼)와 `variant="filled"`(모달 선택지) 추가. 별도 브랜치 `design/filter-large`에서 만들어 이 브랜치에 가져온다
+- [x] 초기화 아이콘(`icon/arrow-rotate-right-01`)을 SVG로 받아 스프라이트에 등록
+- [x] `_components/ListFilterButton`: 툴바 필터 버튼을 `Filter size="large"`로 바꾸고, 누르면 필터 모달을 연다
+- [x] 툴바 필터 버튼을 공통 `Button`(outlined, big, `gap={6}`, 아이콘 18px)으로 교체하고 `Filter`의 large 크기는 되돌린다. 간격 prop은 `design/button-gap`에서 가져온다
+- [x] `_components/ListFilterModal`: `document.body` 포털, `bg-dimTransparent` 딤, 스크롤 잠금과 Esc·배경 클릭 닫기(`useModalLockAndEsc`, `useModalBackdrop`), 헤더(제목, 닫기), 지역·카테고리·찾음 여부·정렬 섹션, 초기화와 적용하기 버튼
+- [x] `ListFilterModal/_internal/FilterRegionSearch`: 지역 검색창, 추천 지역 목록, 고른 지역 칩과 지우기 버튼
+- [x] 지역 검색창을 공통 `InputSearch`(RHF 모드, `shape="pill"`)로 교체하고 입력값은 `useWatch`로 읽기
+- [x] `ListFilterModal/_internal/FilterOptionGroup`: 섹션 제목과 `Filter variant="filled"` 선택지 묶음
+- [x] 추천 지역 mock(`MOCK_LIST_REGION_SUGGESTIONS`)을 `src/mock/data/list.data.ts`에 추가
+- [x] 네임스페이스 정하기: `ListFilterModal`
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] 빌드를 띄워 Figma와 위치·크기 비교
+- [ ] 지역 검색 API(VWorld)를 옮길 때 추천 지역 mock을 검색 결과로 바꾼다
+- [ ] 적용하기를 누르면 필터 쿼리(`region`, `category`, `findStatus`, `sort`)로 목록을 다시 불러오고 `hasFilter`를 켠다
+
+## 게시글 0개와 검색 결과 없음 화면 정정 (PC)
+
+develop에는 게시글이 없을 때 검색 결과 없음 화면이 보이고 있다. Figma `FNC-020_게시글_목록조회_게시글0개_PC`(19725:131639)대로 게시글이 없으면 게시글 0개 화면을, 검색어가 있는데 결과가 없을 때만 검색 결과 없음 화면을 보여 준다. 게시글 0개 화면 자체는 위 섹션에서 만들었고, 이번에는 검색어 쿼리를 이어 둘을 나눈다.
+
+- [x] `LIST_CONST`: 검색어 쿼리 이름 `LIST_KEYWORD_PARAM`(`keyword`) 추가
+- [x] `parseListQuery`: `?keyword`를 앞뒤 공백을 지운 값으로 읽는다
+- [x] `buildListHref`: 탭·칩·페이지를 옮겨도 검색어를 유지한다
+- [x] `page.tsx`: 검색어가 있으면 `noResult`, 없으면 `noPosts`를 보여 준다
+- [x] `npm run test`, `npm run build` 통과
+- [ ] 검색창 입력값으로 `?keyword` 이동을 연결한다 (게시글 검색을 옮길 때)
+
+## 글쓰기 메뉴 퍼블리싱 (PC)
+
+Figma `글쓰기 Button`(21192:59003)의 열린 상태를 기준으로 한다. 글쓰기 버튼을 누르면 버튼 오른쪽 끝에 맞춰 4px 아래에 흰 메뉴(300px, 모서리 16px, 그림자 X0 Y0 B12 #000 4%)를 열고, 열린 동안 버튼은 눌린 초록(`#009e53`)으로 보인다. 아이콘은 Figma 공식 MCP 한도로 SVG를 받지 못해 모양이 같은 기존 `LostWriteBtn`, `FindWriteBtn`을 쓴다.
+
+- [x] `lost-write-btn.svg`, `find-write-btn.svg`: 고정 회색(`#5D5D5D`)과 루트 `fill="none"`을 지워 `fill-brand-normal-default`로 칠할 수 있게 하고 스프라이트를 다시 만든다
+- [x] `LIST_CONST`: 글쓰기 메뉴 항목(`LIST_WRITE_MENU`, 분실·발견과 아이콘)
+- [x] `_components/ListWriteButton`: 글쓰기 버튼과 메뉴(54px 아이콘 틀, 제목, 설명), 다시 누르기·바깥 클릭·Esc로 닫기
+- [x] `ListToolbar`: 글쓰기 버튼 자리를 `ListWriteButton`으로 바꾼다
+- [x] 네임스페이스 정하기: `ListWriteButton`
+- [x] 하드코딩 대신 `useTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [ ] 글쓰기 화면을 옮기면 메뉴 링크(`/write/post?type=lost|found`)가 실제 화면으로 가는지 확인한다
+- [ ] 발견했어요 글쓰기 전에 띄우는 경찰청 신고 안내 모달(FI-FE `FindWarningModal`)을 옮긴다
+
+## 글쓰기 메뉴 항목 Hover 상태 (PC)
+
+Figma `분실했어요 글쓰기`(20665:44795)의 `속성 1=Hover`를 기준으로 한다. 메뉴 항목에 마우스를 올리면 항목 전체 배경이 `#f5f5f5`(모서리 16px)로 바뀐다. 새 문구는 없다.
+
+- [x] `ListWriteButton`: 메뉴 항목(`Link`)에 hover 배경 `bg-fill-neutral-strong-hover` 추가, 키보드 포커스(`focus-visible`)에도 같은 배경을 보여 준다
+- [x] 로컬 화면에서 메뉴를 열고 항목 hover 모양을 Figma와 비교한다
+- [x] `npm run test`, `npm run build` 통과

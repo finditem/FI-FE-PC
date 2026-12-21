@@ -21,3 +21,9 @@ export const MOCK_LIST_POLICE_PAGES = {
   lost: { lostCount: 128, foundCount: 128, totalPages: 10, posts: createPolicePosts("LOST") },
   found: { lostCount: 128, foundCount: 128, totalPages: 10, posts: createPolicePosts("FOUND") },
 };
+
+/**
+ * 필터 모달 지역 검색창의 추천 지역 mock 데이터. 지역 검색 API(VWorld)를 옮기기 전까지 입력값이 들어간 항목만 보여 준다.
+ * 값은 Figma 필터 모달 지역 검색 시안의 예시를 따른다.
+ */
+export const MOCK_LIST_REGION_SUGGESTIONS = ["서울시 광진구", "경기 광명시"];
