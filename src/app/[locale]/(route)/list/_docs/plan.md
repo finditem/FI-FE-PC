@@ -122,3 +122,12 @@ Figma `분실했어요 글쓰기`(20665:44795)의 `속성 1=Hover`를 기준으�
 - [x] `ListWriteButton`: 메뉴 항목(`Link`)에 hover 배경 `bg-fill-neutral-strong-hover` 추가, 키보드 포커스(`focus-visible`)에도 같은 배경을 보여 준다
 - [x] 로컬 화면에서 메뉴를 열고 항목 hover 모양을 Figma와 비교한다
 - [x] `npm run test`, `npm run build` 통과
+
+## 필터 버튼 적용 개수 배지와 스크롤바 구분선 제거 (PC)
+
+Figma `PostFilter`의 `State=Selected, PC`(21359:67737)를 따른다. 필터 모달에서 기본값과 다르게 적용한 항목 수를 필터 버튼 배지로 보여 준다. 스크롤바 트랙 왼쪽 구분선은 시안에 없으므로 `pc-scrollbar`에서 지운다(사용자 요청).
+
+- [x] `_components/ListFilterButton`: 기본값과 다른 항목(지역, 카테고리, 찾음 여부, 정렬) 수를 `PostFilter`의 `count`로 넘긴다
+- [x] `src/utils/customStylePlugins`: `pc-scrollbar` 트랙의 왼쪽 구분선을 지우고 `pc-scrollbar-borderless`를 없앤다
+- [ ] `npm run test`, `npm run build` 통과
+- [ ] 빌드 결과를 띄워 필터를 고른 개수대로 배지 숫자가 바뀌고, 필터 모달 스크롤바 옆에 선이 없는지 확인

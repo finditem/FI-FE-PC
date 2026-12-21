@@ -85,7 +85,7 @@ const PostFeedPanel = ({
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-scroll pc-scrollbar pc-scrollbar-borderless">
+      <div className="min-h-0 flex-1 overflow-y-scroll pc-scrollbar">
         {isSearchEmpty ? (
           <SearchEmpty />
         ) : filteredPosts.length === 0 ? (

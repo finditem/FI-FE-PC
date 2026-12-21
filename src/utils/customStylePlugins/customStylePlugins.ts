@@ -153,18 +153,14 @@ export const footerAlertDot = plugin(function ({ addUtilities }) {
 /**
  * pc-scrollbar
  *
- * Figma PC 시안의 세로 스크롤바(왼쪽 구분선이 있는 14px 트랙, 9px 회색 막대)를 그린다.
+ * Figma PC 시안의 세로 스크롤바(14px 트랙, 9px 회색 막대)를 그린다. 트랙에는 구분선을 그리지 않는다.
  * 스크롤이 생기는 요소에 `overflow-y-auto`와 함께 붙인다.
- * 트랙 왼쪽 구분선이 없는 시안(메인홈 게시글 목록 패널 등)에서는 `pc-scrollbar-borderless`를 함께 붙인다.
  */
 export const pcScrollbar = plugin(function ({ addUtilities }) {
   const utilities: Record<string, CSSRuleObject> = {
     ".pc-scrollbar": {
       "&::-webkit-scrollbar": {
         width: "14px",
-      },
-      "&::-webkit-scrollbar-track": {
-        borderLeft: "1px solid #d9d9d9",
       },
       "&::-webkit-scrollbar-thumb": {
         borderRadius: "9999px",
@@ -173,11 +169,6 @@ export const pcScrollbar = plugin(function ({ addUtilities }) {
         borderStyle: "solid",
         borderColor: "transparent",
         borderWidth: "0 3px 0 2px",
-      },
-    },
-    ".pc-scrollbar-borderless": {
-      "&::-webkit-scrollbar-track": {
-        borderLeft: "none",
       },
     },
   };
