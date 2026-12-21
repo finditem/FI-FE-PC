@@ -184,6 +184,20 @@ export const MOCK_HOME_FILTER_PLACES = [
 ] as const;
 
 /**
+ * 지도가 없는 동안 지도 영역에 임시로 띄우는 장소 핀입니다. `placeId`는 `MOCK_HOME_FILTER_PLACES`의 장소이고,
+ * `x`, `y`는 지도 영역 왼쪽 위에서 핀 끝까지의 거리(px)입니다. 팝업 핀 위치는 Figma 팝업 핀 시안(FNC-005)을 따릅니다.
+ */
+export const MOCK_HOME_PLACE_PINS = [
+  { placeId: 11, x: 320, y: 297 },
+  { placeId: 12, x: 396, y: 305 },
+  { placeId: 13, x: 589, y: 383 },
+  { placeId: 14, x: 246, y: 555 },
+  { placeId: 15, x: 470, y: 520 },
+  { placeId: 16, x: 300, y: 420 },
+  { placeId: 17, x: 520, y: 260 },
+] as const;
+
+/**
  * 동네 분실물 보관함 더보기로 여는 게시글 목록의 mock 데이터입니다.
  * 앞의 4개는 Figma 마커게시글요약 시안(FNC-005 모두보기)의 예시 값과 같고, 뒤의 6개는 카테고리 필터를 확인할 수 있도록 종류를 섞었습니다.
  * 시안의 휴대폰 사진은 Figma에서 PNG 2배로 내보낸 뒤 무손실 WebP로 바꿔 `public/mock`에 두었습니다.
