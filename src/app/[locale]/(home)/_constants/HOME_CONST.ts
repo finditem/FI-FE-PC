@@ -110,6 +110,17 @@ export const POST_TYPE = "post-type";
 /** 지도 위 장소 칩으로 여는 장소 목록의 쿼리 키. FI-FE와 같은 값이며, 있으면 왼쪽 패널이 장소 목록으로 바뀐다. */
 export const PLACE_FILTER_PARAM = "place";
 
+/** 지도에서 고른 장소 핀의 장소 id 쿼리 키. FI-FE와 같은 값이며, 있으면 왼쪽 패널이 장소 선택 패널로 바뀐다. */
+export const PLACE_ID_PARAM = "place-id";
+
+/** 장소 선택 패널의 탭. 첫 값이 처음 열리는 탭이고, 라벨은 `PlaceDetailPanel` 번역 네임스페이스의 `{value}Tab` 키다. */
+export const PLACE_DETAIL_TABS = [
+  { value: "place", icon: "PlaceMarker" },
+  { value: "post", icon: "PlaceNearbyPost" },
+] as const;
+
+export type PlaceDetailTab = (typeof PLACE_DETAIL_TABS)[number]["value"];
+
 /** 장소 목록 쿼리 값과 장소 종류의 대응. 쿼리 값은 FI-FE와 같다. */
 export const PLACE_FILTER_TO_TYPE = {
   popup: "POPUP",

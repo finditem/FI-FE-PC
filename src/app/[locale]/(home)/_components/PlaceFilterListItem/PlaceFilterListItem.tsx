@@ -2,8 +2,8 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
 import { cn } from "@/utils";
-import { PLACE_STATUS_LABEL_KEY, PLACE_STATUS_STYLE } from "../../../../_constants/HOME_CONST";
-import type { HomePlace } from "../../../../_types/HomePlace";
+import { PLACE_STATUS_LABEL_KEY, PLACE_STATUS_STYLE } from "../../_constants/HOME_CONST";
+import type { HomePlace } from "../../_types/HomePlace";
 
 /**
  * 장소 목록의 한 줄입니다. 썸네일, 이름, 주소, 역 거리, 운영 상태와 운영 기간·시간, 찜 버튼을 보여 줍니다. `<ul>` 안에서 사용합니다.
