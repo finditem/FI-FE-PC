@@ -135,6 +135,23 @@
   animation: toast-in 0.28s ease-out;
 }
 
+/* 장소 찜 하트 애니메이션. Figma heart 변형처럼 28px에서 46px로 커졌다가 돌아온다. */
+@keyframes heart-pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.64);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-heart-pop {
+    animation: heart-pop 0.4s ease-out;
+  }
+}
+
 /* 스켈레톤 애니메이션 */
 @-webkit-keyframes skeleton-gradient {
   0% {
