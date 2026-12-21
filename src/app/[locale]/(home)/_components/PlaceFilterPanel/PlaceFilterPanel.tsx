@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import PlaceFilterListItem from "./_internal/PlaceFilterListItem/PlaceFilterListItem";
+import PlaceFilterListItem from "../PlaceFilterListItem/PlaceFilterListItem";
 import type { PlaceFilterValue } from "../../_constants/HOME_CONST";
 import type { HomePlace } from "../../_types/HomePlace";
 

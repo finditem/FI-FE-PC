@@ -11,13 +11,14 @@ import {
   MAP_FILTER_CHIPS,
   MARKER_ID,
   PLACE_FILTER_PARAM,
+  PLACE_ID_PARAM,
   POST_TYPE,
 } from "../../_constants/HOME_CONST";
 
 type MapFilterChip = (typeof MAP_FILTER_CHIPS)[number];
 
 /** 칩이 여는 왼쪽 패널을 정하는 쿼리 키. 칩을 바꾸면 함께 비운다. */
-const MODE_KEYS = [FEED_PARAM, POST_TYPE, PLACE_FILTER_PARAM, MARKER_ID];
+const MODE_KEYS = [FEED_PARAM, POST_TYPE, PLACE_FILTER_PARAM, PLACE_ID_PARAM, MARKER_ID];
 
 const isChipSelected = (chip: MapFilterChip, params: Pick<URLSearchParams, "get">) => {
   if ("place" in chip) return params.get(PLACE_FILTER_PARAM) === chip.place;

@@ -331,6 +331,17 @@
     "restaurantCount": "{count} restaurants are open now.",
     "empty": "No places to show."
   },
+  "PlaceDetailPanel": {
+    "tabListLabel": "Place information",
+    "placeTab": "Nearby places",
+    "postTab": "Nearby items",
+    "emptyPlace": "No places nearby.",
+    "emptyPost": "No posts nearby."
+  },
+  "PlacePin": {
+    "ariaLabel": "View {name}",
+    "selectedAriaLabel": "Deselect {name}"
+  },
   "PlaceFilterListItem": {
     "statusOpen": "Open now",
     "statusUpcoming": "Opening soon",
