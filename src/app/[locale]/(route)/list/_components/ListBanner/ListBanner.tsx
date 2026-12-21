@@ -70,20 +70,24 @@ const ListBanner = ({ query, counts }: ListBannerProps) => {
           {LIST_TYPES.map((type) => {
             const active = type === query.type;
             const disabled = !active && counts[type] === 0;
-            // hover 배경(흰색 50%)은 투명도를 붙일 수 없는 `bg-fill-*` 대신 같은 흰색 색상 토큰(`flatGray-0`)에 투명도를 붙인다.
             const tabClassName = cn(
               // 브라우저 글꼴 렌더링이 Figma보다 1px 위에 그려져 pt-px로 글자 위치를 맞춘다.
-              "group flex h-12 w-[100px] items-center gap-1 rounded-t-md pl-[18px] pt-px outline-none transition-colors",
+              "group relative flex h-12 w-[100px] items-center gap-1 rounded-t-md pl-[18px] pt-px outline-none transition-colors",
               active && "bg-white shadow-[0_12px_16px_rgba(0,0,0,0.15)]",
-              !active &&
-                !disabled &&
-                "hover:bg-flatGray-0/50 focus-visible:bg-flatGray-0/50 active:bg-fill-neutral-normal-pressed"
+              !active && !disabled && "active:bg-fill-neutral-normal-pressed"
             );
             const content = (
               <>
+                {/* hover 배경(흰색 50%). `bg-fill-*`는 투명도 표기를 받지 못해 흰 겹을 덮고 겹의 불투명도를 50%로 올린다. 누르는 동안은 pressed 회색이 보이도록 겹을 숨긴다. */}
+                {!active && !disabled && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-t-md opacity-0 transition-opacity bg-fill-neutral-normal-hover group-hover:opacity-50 group-focus-visible:opacity-50 group-active:opacity-0"
+                  />
+                )}
                 <span
                   className={cn(
-                    "text-h3-semibold font-bold",
+                    "relative text-h3-semibold font-bold",
                     active && "text-labelsVibrant-primary",
                     disabled && "text-labelsVibrant-quaternary",
                     !active &&
@@ -95,7 +99,7 @@ const ListBanner = ({ query, counts }: ListBannerProps) => {
                 </span>
                 <span
                   className={cn(
-                    "text-body1-medium",
+                    "relative text-body1-medium",
                     active && "text-flatGreen-500",
                     disabled && "text-labelsVibrant-quaternary",
                     !active &&

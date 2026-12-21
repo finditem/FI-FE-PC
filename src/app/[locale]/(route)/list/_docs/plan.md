@@ -129,5 +129,6 @@ Figma `Lost Posts Tab`(20341:173254)의 상태(Default, hover, pressed, Selected
 
 - [x] `ListBanner`: 고르지 않은 탭에 hover(흰색 50% 배경, 라벨 `#333`, 개수 `#999`)와 pressed(`#f5f5f5` 배경, 같은 글자색)를 더하고, 키보드 포커스(`focus-visible`)에도 hover 모양을 보여 준다
 - [x] `ListBanner`: 게시글 수가 0인 탭은 disabled(라벨·개수 `#d9d9d9`)로 그리고 이동하지 않는다. 지금 보고 있는 탭은 0이어도 Selected로 둔다
+- [x] hover 배경은 `bg-fill-neutral-normal-hover` 흰 겹을 탭 위에 덮고 겹의 불투명도를 50%로 올려 그린다(누르는 동안은 겹을 숨긴다)
 - [x] 로컬 화면에서 상태별 모양을 Figma와 비교한다
 - [x] `npm run test`, `npm run build` 통과
