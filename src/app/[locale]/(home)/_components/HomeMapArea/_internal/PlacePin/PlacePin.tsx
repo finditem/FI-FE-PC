@@ -43,15 +43,33 @@ const PlacePin = ({ name, thumbnailUrl, x, y, href, isSelected = false }: PlaceP
   const t = useTranslations("PlacePin");
   const size = PIN_SIZE[isSelected ? "large" : "small"];
 
-  const pin = (
-    <span
-      className="absolute block"
-      style={
-        isSelected
-          ? { left: 59, top: 21, width: size.width, height: size.height }
-          : { left: -size.width / 2, top: -size.height, width: size.width, height: size.height }
-      }
+  return (
+    <Link
+      href={href}
+      scroll={false}
+      aria-label={t(isSelected ? "selectedAriaLabel" : "ariaLabel", { name })}
+      aria-current={isSelected ? "true" : undefined}
+      className={cn("absolute block", isSelected ? "z-20" : "z-10")}
+      style={{
+        left: x - size.width / 2,
+        top: y - size.height,
+        width: size.width,
+        height: size.height,
+      }}
     >
+      {isSelected && (
+        // Figma 동심원(166px)은 핀 끝을 가운데로 두고, 바깥 두 원은 가운데가 비치는 방사형 그라데이션, 안쪽 두 원은 #0aa874 33%와 100%다.
+        // TODO(수현): 확인 필요 - Talk to Figma로 바깥 두 원의 레이어 불투명도를 읽을 수 없어 시안 캡처에 맞춰 20%, 30%로 둔다.
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[-59.5px] top-[-20px] size-[166px]"
+        >
+          <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(10,168,116,0)_0%,rgba(10,168,116,0.2)_100%)]" />
+          <span className="absolute left-[36.5px] top-[36.5px] size-[93px] rounded-full bg-[radial-gradient(circle,rgba(10,168,116,0)_0%,rgba(10,168,116,0.3)_100%)]" />
+          <span className="absolute left-[59.75px] top-[59.75px] size-[46.5px] rounded-full bg-[rgba(10,168,116,0.33)]" />
+          <span className="absolute left-[70.85px] top-[70.85px] size-[24.3px] rounded-full bg-[#0aa874]" />
+        </span>
+      )}
       {/* TODO(수현): 확인 필요 - Talk to Figma로 핀 그림자 값을 읽을 수 없어 FI-FE 장소 마커 그림자(0 3px 4px 17%)를 쓴다. */}
       <svg
         viewBox="0 0 32 43"
@@ -77,31 +95,6 @@ const PlacePin = ({ name, thumbnailUrl, x, y, href, isSelected = false }: PlaceP
           />
         )}
       </span>
-    </span>
-  );
-
-  return (
-    <Link
-      href={href}
-      scroll={false}
-      aria-label={t(isSelected ? "selectedAriaLabel" : "ariaLabel", { name })}
-      aria-current={isSelected ? "true" : undefined}
-      className={cn("absolute block size-0", isSelected ? "z-20" : "z-10")}
-      style={{ left: x, top: y }}
-    >
-      {isSelected ? (
-        // Figma 동심원(166px)은 바깥 두 원이 가운데가 비치는 방사형 그라데이션이고, 안쪽 두 원은 #0aa874 33%와 100%다.
-        // TODO(수현): 확인 필요 - Talk to Figma로 바깥 두 원의 레이어 불투명도를 읽을 수 없어 시안 캡처에 맞춰 20%, 30%로 둔다.
-        <span className="absolute left-[-83px] top-[-83px] size-[166px]">
-          <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(10,168,116,0)_0%,rgba(10,168,116,0.2)_100%)]" />
-          <span className="absolute left-[36.5px] top-[36.5px] size-[93px] rounded-full bg-[radial-gradient(circle,rgba(10,168,116,0)_0%,rgba(10,168,116,0.3)_100%)]" />
-          <span className="absolute left-[59.75px] top-[59.75px] size-[46.5px] rounded-full bg-[rgba(10,168,116,0.33)]" />
-          <span className="absolute left-[70.85px] top-[70.85px] size-[24.3px] rounded-full bg-[#0aa874]" />
-          {pin}
-        </span>
-      ) : (
-        pin
-      )}
     </Link>
   );
 };
