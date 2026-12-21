@@ -282,26 +282,6 @@
       "found": "Register a found item"
     }
   },
-  "PostFeedItem": {
-    "thumbnailAlt": "Photo of {title}",
-    "newBadge": "New",
-    "hotBadge": "Popular",
-    "favoriteCount": "Favorites",
-    "viewCount": "Views",
-    "postType": {
-      "LOST": "Lost",
-      "FOUND": "Found"
-    },
-    "category": {
-      "ELECTRONICS": "Electronics",
-      "WALLET": "Wallet",
-      "ID_CARD": "ID card",
-      "JEWELRY": "Jewelry",
-      "BAG": "Bag",
-      "CARD": "Card",
-      "ETC": "Other"
-    }
-  },
   "PoliceBanner": {
     "logoAlt": "Korean National Police Agency Lost & Found logo",
     "title": "Police lost & found, too",
@@ -351,6 +331,17 @@
     "restaurantCount": "{count} restaurants are open now.",
     "empty": "No places to show."
   },
+  "PlaceDetailPanel": {
+    "tabListLabel": "Place information",
+    "placeTab": "Nearby places",
+    "postTab": "Nearby items",
+    "emptyPlace": "No places nearby.",
+    "emptyPost": "No posts nearby."
+  },
+  "PlacePin": {
+    "ariaLabel": "View {name}",
+    "selectedAriaLabel": "Deselect {name}"
+  },
   "PlaceFilterListItem": {
     "statusOpen": "Open now",
     "statusUpcoming": "Opening soon",
@@ -390,7 +381,9 @@
     "lostTitle": "Report a lost item",
     "lostDescription": "Register an item you lost",
     "foundTitle": "Report a found item",
-    "foundDescription": "Register an item you found"
+    "foundDescription": "Register an item you found",
+    "foundWarningTitle": "Please check before writing a post!",
+    "foundWarningContent": "Before posting a found item,\nplease report it to the police first."
   },
   "ListFilterModal": {
     "title": "Filter",

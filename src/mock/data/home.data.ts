@@ -184,6 +184,20 @@ export const MOCK_HOME_FILTER_PLACES = [
 ] as const;
 
 /**
+ * 지도가 없는 동안 지도 영역에 임시로 띄우는 장소 핀입니다. `placeId`는 `MOCK_HOME_FILTER_PLACES`의 장소이고,
+ * `x`, `y`는 지도 영역 왼쪽 위에서 핀 끝까지의 거리(px)입니다. 팝업 핀 위치는 Figma 팝업 핀 시안(FNC-005)을 따릅니다.
+ */
+export const MOCK_HOME_PLACE_PINS = [
+  { placeId: 11, x: 320, y: 297 },
+  { placeId: 12, x: 396, y: 305 },
+  { placeId: 13, x: 589, y: 383 },
+  { placeId: 14, x: 246, y: 555 },
+  { placeId: 15, x: 470, y: 520 },
+  { placeId: 16, x: 300, y: 420 },
+  { placeId: 17, x: 520, y: 260 },
+] as const;
+
+/**
  * 동네 분실물 보관함 더보기로 여는 게시글 목록의 mock 데이터입니다.
  * 앞의 4개는 Figma 마커게시글요약 시안(FNC-005 모두보기)의 예시 값과 같고, 뒤의 6개는 카테고리 필터를 확인할 수 있도록 종류를 섞었습니다.
  * 시안의 휴대폰 사진은 Figma에서 PNG 2배로 내보낸 뒤 무손실 WebP로 바꿔 `public/mock`에 두었습니다.
@@ -195,6 +209,7 @@ export const MOCK_HOME_FEED_POSTS = [
     category: "ELECTRONICS",
     title: "게시글 제목",
     thumbnailUrl: "/mock/home-feed-iphone.webp",
+    imageCount: 1,
     createdAt: "2025-11-11",
     address: "서울특별시 노원구 00동",
     summary:
@@ -210,6 +225,7 @@ export const MOCK_HOME_FEED_POSTS = [
     category: "ELECTRONICS",
     title: "게시글 제목",
     thumbnailUrl: "/mock/home-feed-iphone.webp",
+    imageCount: 1,
     createdAt: "2025-11-11",
     address: "서울특별시 노원구 00동",
     summary:
@@ -224,7 +240,8 @@ export const MOCK_HOME_FEED_POSTS = [
     postType: "FOUND",
     category: "ELECTRONICS",
     title: "게시글 제목",
-    thumbnailUrl: "",
+    thumbnailUrl: null,
+    imageCount: 0,
     createdAt: "2025-11-11",
     address: "서울특별시 노원구 00동",
     summary:
@@ -239,7 +256,8 @@ export const MOCK_HOME_FEED_POSTS = [
     postType: "LOST",
     category: "ELECTRONICS",
     title: "게시글 제목",
-    thumbnailUrl: "",
+    thumbnailUrl: null,
+    imageCount: 0,
     createdAt: "2025-11-11",
     address: "서울특별시 노원구 00동",
     summary:
@@ -254,7 +272,8 @@ export const MOCK_HOME_FEED_POSTS = [
     postType: "FOUND",
     category: "WALLET",
     title: "노란색 반지갑",
-    thumbnailUrl: "",
+    thumbnailUrl: null,
+    imageCount: 0,
     createdAt: "2025-11-10",
     address: "서울특별시 노원구 하계동",
     summary: "하계동 공원 산책로에서 노란색 반지갑을 주웠어요. 안에 카드 두 장이 들어 있어요.",
@@ -268,7 +287,8 @@ export const MOCK_HOME_FEED_POSTS = [
     postType: "LOST",
     category: "CARD",
     title: "교통카드",
-    thumbnailUrl: "",
+    thumbnailUrl: null,
+    imageCount: 0,
     createdAt: "2025-11-09",
     address: "서울특별시 노원구 공릉동",
     summary:
@@ -283,7 +303,8 @@ export const MOCK_HOME_FEED_POSTS = [
     postType: "LOST",
     category: "BAG",
     title: "검정 백팩",
-    thumbnailUrl: "",
+    thumbnailUrl: null,
+    imageCount: 0,
     createdAt: "2025-11-08",
     address: "서울특별시 노원구 월계동",
     summary:
@@ -298,7 +319,8 @@ export const MOCK_HOME_FEED_POSTS = [
     postType: "FOUND",
     category: "ID_CARD",
     title: "학생증",
-    thumbnailUrl: "",
+    thumbnailUrl: null,
+    imageCount: 0,
     createdAt: "2025-11-07",
     address: "서울특별시 노원구 상계동",
     summary: "상계동 편의점 앞에서 학생증을 주웠어요. 편의점에 맡겨 두었어요.",
@@ -312,7 +334,8 @@ export const MOCK_HOME_FEED_POSTS = [
     postType: "LOST",
     category: "JEWELRY",
     title: "은색 반지",
-    thumbnailUrl: "",
+    thumbnailUrl: null,
+    imageCount: 0,
     createdAt: "2025-11-06",
     address: "서울특별시 노원구 중계동",
     summary: "중계동 헬스장 탈의실에서 은색 반지를 잃어버렸어요. 안쪽에 이니셜이 새겨져 있어요.",
@@ -326,7 +349,8 @@ export const MOCK_HOME_FEED_POSTS = [
     postType: "FOUND",
     category: "ETC",
     title: "검정 우산",
-    thumbnailUrl: "",
+    thumbnailUrl: null,
+    imageCount: 0,
     createdAt: "2025-11-05",
     address: "서울특별시 노원구 공릉동",
     summary: "공릉동 버스 정류장 의자에 검정 장우산이 놓여 있었어요.",

@@ -282,26 +282,6 @@
       "found": "발견한 물건 등록하기"
     }
   },
-  "PostFeedItem": {
-    "thumbnailAlt": "{title} 사진",
-    "newBadge": "최신 글",
-    "hotBadge": "인기 글",
-    "favoriteCount": "찜 수",
-    "viewCount": "조회 수",
-    "postType": {
-      "LOST": "분실",
-      "FOUND": "발견"
-    },
-    "category": {
-      "ELECTRONICS": "전자기기",
-      "WALLET": "지갑",
-      "ID_CARD": "신분증",
-      "JEWELRY": "귀금속",
-      "BAG": "가방",
-      "CARD": "카드",
-      "ETC": "기타"
-    }
-  },
   "PoliceBanner": {
     "logoAlt": "경찰민원24 로고",
     "title": "경찰청 분실물도 확인해요",
@@ -351,6 +331,17 @@
     "restaurantCount": "현재 {count}개 지점의 맛집이 영업 중에 있습니다.",
     "empty": "표시할 장소가 없어요."
   },
+  "PlaceDetailPanel": {
+    "tabListLabel": "장소 정보",
+    "placeTab": "동네 정보",
+    "postTab": "근처 분실물",
+    "emptyPlace": "주변에 표시할 장소가 없어요.",
+    "emptyPost": "주변에 등록된 게시글이 없어요."
+  },
+  "PlacePin": {
+    "ariaLabel": "{name} 보기",
+    "selectedAriaLabel": "{name} 선택 해제"
+  },
   "PlaceFilterListItem": {
     "statusOpen": "운영중",
     "statusUpcoming": "오픈 예정",
@@ -390,7 +381,9 @@
     "lostTitle": "분실했어요 글쓰기",
     "lostDescription": "잃어버린 물건을 등록해요",
     "foundTitle": "발견했어요 글쓰기",
-    "foundDescription": "발견한 물건을 등록해요"
+    "foundDescription": "발견한 물건을 등록해요",
+    "foundWarningTitle": "게시글 작성 전 확인해 주세요!",
+    "foundWarningContent": "발견했어요 게시글 작성 시에는 경찰청에 우선\n신고해 주시고 작성해 주시기 바랍니다."
   },
   "ListFilterModal": {
     "title": "필터",

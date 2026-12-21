@@ -20,6 +20,8 @@ interface ListBannerProps {
  *
  * @remarks
  * - 탭은 `?type` 쿼리를 바꾸는 링크라 서버 컴포넌트로 그립니다.
+ * - 탭 상태는 Figma `Lost Posts Tab`을 따릅니다. 고르지 않은 탭은 마우스를 올리거나 키보드로 포커스하면 반투명 흰 배경과 진한 글자(hover), 누르는 동안 회색 배경(pressed)이 됩니다.
+ * - 게시글 수가 0인 탭은 연한 회색 글자의 disabled로 그리고 링크를 걸지 않습니다. 지금 보고 있는 탭은 0이어도 고른 모양을 유지합니다.
  * - 일러스트는 Figma에서 배너 아래로 넘치는 부분이 잘려 있어, 배너에 `overflow-hidden`을 두고 잘린 이미지를 그대로 씁니다.
  *
  * @author suhyeon
@@ -67,35 +69,66 @@ const ListBanner = ({ query, counts }: ListBannerProps) => {
         <nav aria-label={t("tabAriaLabel")} className="relative flex">
           {LIST_TYPES.map((type) => {
             const active = type === query.type;
-
-            return (
-              <Link
-                key={type}
-                href={buildListHref({ ...query, type, page: 1 })}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  // 브라우저 글꼴 렌더링이 Figma보다 1px 위에 그려져 pt-px로 글자 위치를 맞춘다.
-                  "flex h-12 w-[100px] items-center gap-1 rounded-t-md pl-[18px] pt-px",
-                  active && "bg-white shadow-[0_12px_16px_rgba(0,0,0,0.15)]"
+            const disabled = !active && counts[type] === 0;
+            const tabClassName = cn(
+              // 브라우저 글꼴 렌더링이 Figma보다 1px 위에 그려져 pt-px로 글자 위치를 맞춘다.
+              "group relative flex h-12 w-[100px] items-center gap-1 rounded-t-md pl-[18px] pt-px outline-none transition-colors",
+              active && "bg-white shadow-[0_12px_16px_rgba(0,0,0,0.15)]",
+              !active && !disabled && "active:bg-fill-neutral-normal-pressed"
+            );
+            const content = (
+              <>
+                {/* hover 배경(흰색 50%). `bg-fill-*`는 투명도 표기를 받지 못해 흰 겹을 덮고 겹의 불투명도를 50%로 올린다. 누르는 동안은 pressed 회색이 보이도록 겹을 숨긴다. */}
+                {!active && !disabled && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-t-md opacity-0 transition-opacity bg-fill-neutral-normal-hover group-hover:opacity-50 group-focus-visible:opacity-50 group-active:opacity-0"
+                  />
                 )}
-              >
                 <span
                   className={cn(
-                    "text-h3-semibold font-bold",
-                    active ? "text-labelsVibrant-primary" : "text-labelsVibrant-secondary"
+                    "relative text-h3-semibold font-bold",
+                    active && "text-labelsVibrant-primary",
+                    disabled && "text-labelsVibrant-quaternary",
+                    !active &&
+                      !disabled &&
+                      "text-labelsVibrant-secondary group-hover:text-labelsVibrant-primary group-focus-visible:text-labelsVibrant-primary group-active:text-labelsVibrant-primary"
                   )}
                 >
                   {t(`tab.${type}`)}
                 </span>
                 <span
                   className={cn(
-                    "text-body1-medium",
-                    active ? "text-flatGreen-500" : "text-labelsVibrant-tertiary"
+                    "relative text-body1-medium",
+                    active && "text-flatGreen-500",
+                    disabled && "text-labelsVibrant-quaternary",
+                    !active &&
+                      !disabled &&
+                      "text-labelsVibrant-tertiary group-hover:text-labelsVibrant-secondary group-focus-visible:text-labelsVibrant-secondary group-active:text-labelsVibrant-secondary"
                   )}
                 >
                   <span className="sr-only">{t("countLabel")}</span>
                   {counts[type]}
                 </span>
+              </>
+            );
+
+            if (disabled) {
+              return (
+                <span key={type} aria-disabled="true" className={tabClassName}>
+                  {content}
+                </span>
+              );
+            }
+
+            return (
+              <Link
+                key={type}
+                href={buildListHref({ ...query, type, page: 1 })}
+                aria-current={active ? "page" : undefined}
+                className={tabClassName}
+              >
+                {content}
               </Link>
             );
           })}
