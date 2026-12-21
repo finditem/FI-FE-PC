@@ -46,14 +46,15 @@ export default async function Home({ searchParams }: PageProps) {
   const typePlaces = placeValue
     ? MOCK_HOME_FILTER_PLACES.filter((place) => place.type === PLACE_FILTER_TO_TYPE[placeValue])
     : [];
-  const selectedPlace = typePlaces.find(
-    (place) => String(place.placeId) === params[PLACE_ID_PARAM]
-  );
+  // 핀을 고른 채 다른 장소 칩을 눌러도 고른 장소는 남기고, 동네 정보와 핀은 칩 종류로 바꾼다.
+  const selectedPlace = placeValue
+    ? MOCK_HOME_FILTER_PLACES.find((place) => String(place.placeId) === params[PLACE_ID_PARAM])
+    : undefined;
   const placePins = MOCK_HOME_PLACE_PINS.flatMap(({ placeId, x, y }) => {
-    const place = typePlaces.find((item) => item.placeId === placeId);
-    if (!place || !placeValue) return [];
+    const place = MOCK_HOME_FILTER_PLACES.find((item) => item.placeId === placeId);
+    const isSelected = !!place && place === selectedPlace;
+    if (!place || !placeValue || (!isSelected && !typePlaces.includes(place))) return [];
 
-    const isSelected = place === selectedPlace;
     const query = new URLSearchParams({ [PLACE_FILTER_PARAM]: placeValue });
     if (!isSelected) query.set(PLACE_ID_PARAM, String(placeId));
 
