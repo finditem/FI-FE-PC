@@ -179,3 +179,14 @@ Figma `메인홈 컴포넌트(DESKTOP)`의 Post 영역 `List Container`(20093:15
 
 - [x] 사진 없는 썸네일 타일 배경을 Figma대로 `#efefef`로 바꾼다. 공통 `ListItemImage`에 `tileClassName`을 추가하고 기본값은 그대로 둔다
 - [ ] 마커 게시글 요약 API 연동, 빈 화면
+
+## 게시글 목록 패널 카드를 PostListCard로 합치기 (PC)
+
+동네 분실물 보관함 더보기 게시글 목록(`PostFeedPanel`)의 `PostFeedItem`은 공통 `PostListCard`와 같은 Figma List Container 카드다. 같은 카드가 두 벌이라 `PostListCard`로 합치고, 게시글 목록 패널에도 Hover 배경이 들어가게 한다.
+
+- [ ] `src/mock/data/home.data.ts`: `MOCK_HOME_FEED_POSTS`를 `PostListCardPost` 모양으로 바꾼다(사진 없음은 `null`, 사진 수 추가)
+- [ ] `_types/HomeItem.ts`: `HomeFeedPost`를 지우고 `PostListCardPost`를 쓴다
+- [ ] `_utils/filterPostsBySearch`, `_components/PostFeedPanel`: `PostListCardPost`와 `PostListCard`로 바꾼다
+- [ ] `_components/PostFeedPanel/_internal/PostFeedItem`과 번역 키 `PostFeedItem`을 지운다
+- [ ] `npm run test`, `npm run build` 통과
+- [ ] 빌드 결과를 띄워 게시글 목록 패널이 이전과 같게 보이고 Hover 배경이 바뀌는지 확인

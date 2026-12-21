@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { PostListCard } from "@/components";
+import type { PostListCardPost } from "@/components";
 import { cn } from "@/utils";
 import CategoryFilter from "./_internal/CategoryFilter/CategoryFilter";
-import PostFeedItem from "./_internal/PostFeedItem/PostFeedItem";
 import SearchEmpty from "./_internal/SearchEmpty/SearchEmpty";
 import useHomeFeedQuery from "../../_hooks/useHomeFeedQuery/useHomeFeedQuery";
 import { FEED_FILTER_CHIP_STYLE } from "../../_constants/HOME_CONST";
-import type { HomeFeedPost } from "../../_types/HomeItem";
 
 /**
  * 동네 분실물 보관함의 더보기를 눌렀을 때 왼쪽 패널에 보여 주는 게시글 목록입니다. 제목과 모두보기·카테고리 칩은 위에 고정하고 목록만 스크롤합니다.
@@ -34,7 +34,7 @@ const PostFeedPanel = ({
   posts,
   isSearchResult = false,
 }: {
-  posts: readonly HomeFeedPost[];
+  posts: readonly PostListCardPost[];
   isSearchResult?: boolean;
 }) => {
   const t = useTranslations("PostFeedPanel");
@@ -95,7 +95,7 @@ const PostFeedPanel = ({
         ) : (
           <ul className="w-[620px]">
             {filteredPosts.map((post) => (
-              <PostFeedItem key={post.postId} post={post} />
+              <PostListCard key={post.postId} post={post} />
             ))}
           </ul>
         )}
