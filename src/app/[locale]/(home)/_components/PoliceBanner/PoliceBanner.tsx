@@ -35,7 +35,7 @@ const PoliceBanner = () => {
 
       <Link
         href={POLICE_LOST_ITEMS_HREF}
-        className="h-12 w-full gap-2 rounded-[10px] border border-neutral-normal-default bg-[#fdfdfd] px-5 text-body1-semibold text-neutral-strong-default flex-center"
+        className="h-12 w-full gap-2 rounded-[10px] border border-neutral-normal-default bg-[#fdfdfd] px-5 text-body1-semibold text-neutral-strong-default transition-colors duration-150 flex-center hover:border-neutral-normal-hover hover:text-neutral-normal-hover"
       >
         {t("button")}
         <Icon name="ArrowRightContained" size={20} />

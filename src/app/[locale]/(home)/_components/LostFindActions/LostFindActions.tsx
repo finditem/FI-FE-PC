@@ -9,6 +9,7 @@ import { LOST_FIND_ACTIONS } from "../../_constants/HOME_CONST";
  *
  * @remarks
  * - Figma 제목 글꼴(NanumSquare Neo ExtraBold)은 프로젝트에 없어 같은 크기의 Pretendard Bold로 그립니다.
+ * - 마우스를 올리면 그림자(shadow2)가 생기고, 누르는 동안에는 그림자 없이 기본 모습으로 돌아갑니다.
  *
  * @author suhyeon
  *
@@ -29,7 +30,8 @@ const LostFindActions = () => {
           href={href}
           aria-label={t(`${type}AriaLabel`)}
           className={cn(
-            "flex h-[182px] flex-1 flex-col overflow-hidden rounded-2xl px-5 pb-4 pt-5",
+            "flex h-[182px] flex-1 flex-col overflow-hidden rounded-2xl px-5 pb-4 pt-5 transition-shadow duration-150",
+            "hover:shadow-[0_0_2px_rgba(0,0,0,0.05),0_4px_8px_rgba(0,0,0,0.08)] active:shadow-none",
             cardClassName
           )}
         >
