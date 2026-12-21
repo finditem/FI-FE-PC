@@ -48,7 +48,7 @@
     "@next/bundle-analyzer": "^16.5.0",
     "@playwright/test": "^1.65.2",
     "@storybook/addon-a11y": "^10.6.7",
-    "@storybook/addon-docs": "^10.6.7",
+    "@storybook/addon-docs": "^11.0.5",
     "@storybook/nextjs": "^10.6.7",
     "@svgr/webpack": "^8.1.0",
     "@testing-library/jest-dom": "^6.8.0",
