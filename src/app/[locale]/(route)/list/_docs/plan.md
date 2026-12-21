@@ -122,3 +122,12 @@ Figma `분실했어요 글쓰기`(20665:44795)의 `속성 1=Hover`를 기준으�
 - [x] `ListWriteButton`: 메뉴 항목(`Link`)에 hover 배경 `bg-fill-neutral-strong-hover` 추가, 키보드 포커스(`focus-visible`)에도 같은 배경을 보여 준다
 - [x] 로컬 화면에서 메뉴를 열고 항목 hover 모양을 Figma와 비교한다
 - [x] `npm run test`, `npm run build` 통과
+
+## 분실/발견 탭 인터랙션 (PC)
+
+Figma `Lost Posts Tab`(20341:173254)의 상태(Default, hover, pressed, Selected, disabled)를 기준으로 한다. 지금 `ListBanner` 탭은 Default와 Selected만 있어 나머지 상태를 더한다. 새 문구는 없다.
+
+- [x] `ListBanner`: 고르지 않은 탭에 hover(흰색 50% 배경, 라벨 `#333`, 개수 `#999`)와 pressed(`#f5f5f5` 배경, 같은 글자색)를 더하고, 키보드 포커스(`focus-visible`)에도 hover 모양을 보여 준다
+- [x] `ListBanner`: 게시글 수가 0인 탭은 disabled(라벨·개수 `#d9d9d9`)로 그리고 이동하지 않는다. 지금 보고 있는 탭은 0이어도 Selected로 둔다
+- [x] 로컬 화면에서 상태별 모양을 Figma와 비교한다
+- [x] `npm run test`, `npm run build` 통과
