@@ -149,3 +149,11 @@ Figma 글쓰기 버튼 컴포넌트(`State=Default/Hover/Pressed/Disabled`, 1972
 - [x] `_components/ListWriteButton`: Hover와 누르는 동안 `bg-fill-brand-strong-hover`, `-pressed`, 비활성 배경·글자 클래스를 추가한다
 - [x] `npm run test`, `npm run build` 통과
 - [x] 빌드 결과를 띄워 기본, Hover, 누름, 메뉴 열림 상태의 배경색 확인
+
+## 범위 칩을 공통 Filter로 교체 (PC)
+
+전체·우리동네·경찰청 칩은 `Link`에 클래스를 직접 써서 기본과 선택 상태만 있었다. 같은 모양의 공통 `Filter` 칩으로 바꿔 hover, pressed 상태를 함께 보여 준다(사용자 요청). 새 문구는 없다.
+
+- [x] `Filter`: 선택되면 아이콘을 뒤집을지 정하는 `rotateIconOnSelected`(기본 `true`)를 추가한다
+- [x] `_components/ListScopeChips`: `Filter`로 그리고 누르면 `router.push`로 `?scope`를 바꾼다. 아이콘은 뒤집지 않고, 고른 칩을 다시 누르면 이동하지 않는다
+- [x] `npm run test`, `npm run build` 통과
