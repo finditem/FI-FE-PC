@@ -141,3 +141,11 @@ Figma `Lost Posts Tab`(20341:173254)의 상태(Default, hover, pressed, Selected
 - [x] hover 배경은 `bg-fill-neutral-normal-hover` 흰 겹을 탭 위에 덮고 겹의 불투명도를 50%로 올려 그린다(누르는 동안은 겹을 숨긴다)
 - [x] 로컬 화면에서 상태별 모양을 Figma와 비교한다
 - [x] `npm run test`, `npm run build` 통과
+
+## 글쓰기 버튼 Hover, Pressed, Disabled 상태 (PC)
+
+Figma 글쓰기 버튼 컴포넌트(`State=Default/Hover/Pressed/Disabled`, 19725:125071~125093)를 따른다. Hover와 Pressed는 배경 `#009e53`, Pressed는 메뉴가 열린 모습이고, Disabled는 배경 `#6ed5a7`, 글자 `#c2f1d4`다. 프로토타입 인터랙션은 연결되어 있지 않다.
+
+- [x] `_components/ListWriteButton`: Hover와 누르는 동안 `bg-fill-brand-strong-hover`, `-pressed`, 비활성 배경·글자 클래스를 추가한다
+- [x] `npm run test`, `npm run build` 통과
+- [x] 빌드 결과를 띄워 기본, Hover, 누름, 메뉴 열림 상태의 배경색 확인
