@@ -45,7 +45,7 @@ const ListWriteButton = () => {
   const goToFoundWrite = () => {
     closeFoundWarning();
     close();
-    router.push("/write/post?type=found");
+    router.push("/write/post?type=find");
   };
 
   usePopoverOutsideClose(isOpen, anchorRef, menuRef, close);
@@ -88,7 +88,6 @@ const ListWriteButton = () => {
           role="menu"
           className="absolute right-0 top-[calc(100%+4px)] z-20 w-[300px] rounded-2xl p-[10px] shadow-[0_0_12px_rgba(0,0,0,0.04)] bg-fill-neutral-normal-default"
         >
-          {/* TODO(수현): 글쓰기 화면을 옮길 때 이 주소가 실제 화면으로 가는지 확인한다. */}
           {LIST_WRITE_MENU.map(({ type, icon }) => {
             const content = (
               <>

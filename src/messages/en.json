@@ -534,5 +534,42 @@
       }
     },
     "searchScope": "Search area · Seongsu-dong"
+  },
+  "PostWritePage": {
+    "defaultTitle": "Write a post",
+    "defaultDescription": "Post an item you lost or found.",
+    "LOST": {
+      "title": "Write a lost item post",
+      "description": "Post the item you lost and find its owner."
+    },
+    "FOUND": {
+      "title": "Write a found item post",
+      "description": "Post the item you found and return it to its owner."
+    }
+  },
+  "WriteForm": {
+    "imageButtonLabel": "Attach images ({count}/{max})",
+    "imageGuide": "You can attach up to 5 images, 10MB max each. (jpg, jpeg, png)",
+    "categoryLabel": "Category",
+    "categoryPlaceholder": "Select a category.",
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "titleLabel": "Title",
+    "titlePlaceholder": "Enter a title.",
+    "titleClear": "Clear title",
+    "contentLabel": "Content",
+    "contentPlaceholder": "Enter the content.",
+    "contentGuide": "Describe details that help find the item, such as the date it was lost or found, the item type, and its features.\nAlways cite the source for copyrighted content. Suspicious posts may be subject to sanctions.",
+    "dateLabel": "Date",
+    "locationLabel": "Location",
+    "locationPlaceholder": "Register a location.",
+    "submit": "Post"
   }
 }
