@@ -552,6 +552,7 @@
     "imageGuide": "최대 10MB, 총 5장의 이미지를 첨부할 수 있습니다. (jpg, jpeg, png)",
     "categoryLabel": "카테고리",
     "categoryPlaceholder": "카테고리를 선택해 주세요.",
+    "categoryPanelTitle": "카테고리 선택",
     "category": {
       "ELECTRONICS": "전자기기",
       "WALLET": "지갑",

@@ -552,6 +552,7 @@
     "imageGuide": "You can attach up to 5 images, 10MB max each. (jpg, jpeg, png)",
     "categoryLabel": "Category",
     "categoryPlaceholder": "Select a category.",
+    "categoryPanelTitle": "Select a category",
     "category": {
       "ELECTRONICS": "Electronics",
       "WALLET": "Wallet",

@@ -18,9 +18,15 @@
 - [x] 번역: `ko.json`, `en.json`에 키 동시 추가
 - [x] 번역: `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 
+## 카테고리 펼침 목록 (Figma `State=Pressed`)
+
+- [x] 항목 순서와 아이콘을 `WRITE_CATEGORY_OPTIONS`로 분리
+- [x] 선택칸을 누르면 아래에 목록을 열고, 고르면 `category`에 넣은 뒤 닫기
+- [x] 목록 밖 클릭과 Esc로 닫기
+- [x] 번역: `WriteForm.categoryPanelTitle`을 ko, en에 추가
+
 ## 후속 작업
 
-- [ ] 카테고리 펼침 목록 (Figma `State=Pressed`)
 - [ ] 날짜 선택 달력
 - [ ] 위치 등록 창과 검색 결과 목록
 - [ ] 이미지 첨부와 썸네일 목록
