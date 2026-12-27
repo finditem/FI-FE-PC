@@ -572,5 +572,14 @@
     "locationLabel": "Location",
     "locationPlaceholder": "Register a location.",
     "submit": "Post"
+  },
+  "WriteDatePicker": {
+    "monthTitle": "{month}/{year}",
+    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "dayLabel": "{month}/{day}/{year}",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "cancel": "Cancel",
+    "confirm": "Done"
   }
 }

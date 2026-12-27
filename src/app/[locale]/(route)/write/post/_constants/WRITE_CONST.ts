@@ -48,3 +48,6 @@ export const WRITE_CATEGORY_OPTIONS = [
   { value: "CARD", icon: "CategoryCard", iconSize: 32 },
   { value: "ETC", icon: "CategoryEtc", iconSize: 32 },
 ] as const satisfies readonly { value: CategoryType; icon: string; iconSize: number }[];
+
+/** 달력에서 고를 수 있는 첫 연도. FI-FE `DatePickerModal`의 `MIN_YEAR`(서비스 오픈 연도)와 같다. */
+export const WRITE_DATE_MIN_YEAR = 2025;

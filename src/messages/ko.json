@@ -572,5 +572,14 @@
     "locationLabel": "위치 등록",
     "locationPlaceholder": "위치를 등록해 주세요.",
     "submit": "작성 완료"
+  },
+  "WriteDatePicker": {
+    "monthTitle": "{year}년 {month}월",
+    "weekdays": ["일", "월", "화", "수", "목", "금", "토"],
+    "dayLabel": "{year}년 {month}월 {day}일",
+    "prevMonth": "이전 달",
+    "nextMonth": "다음 달",
+    "cancel": "취소",
+    "confirm": "선택완료"
   }
 }
