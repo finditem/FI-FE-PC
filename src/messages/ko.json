@@ -534,5 +534,30 @@
       }
     },
     "searchScope": "검색 범위 · 성수동"
+  },
+  "ChatLayout": {
+    "title": "채팅 목록",
+    "description": "찾길에서 진행 중인 채팅을 확인해보세요."
+  },
+  "ChatListPanel": {
+    "title": "채팅",
+    "region": "지역 선택",
+    "sort": "정렬",
+    "sortLatest": "최신순",
+    "type": "발견/분실",
+    "listLabel": "채팅방 목록"
+  },
+  "ChatListItem": {
+    "withdrawnUser": "탈퇴한 회원",
+    "imageMessage": "사진",
+    "unreadLabel": "읽지 않은 메시지",
+    "now": "방금 전",
+    "minutesAgo": "{count}분 전",
+    "hoursAgo": "{count}시간 전",
+    "daysAgo": "{count}일 전"
+  },
+  "ChatRoomEmpty": {
+    "title": "대화할 채팅을 선택해 주세요",
+    "description": "왼쪽 목록에서 채팅을 선택하면\n대화 내용을 확인할 수 있어요."
   }
 }
