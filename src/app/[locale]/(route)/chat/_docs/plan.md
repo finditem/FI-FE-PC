@@ -1,0 +1,22 @@
+# chat 작업 계획
+
+## 채팅 리스트 퍼블리싱 (PC)
+
+Figma `FNC-036_채팅_채팅리스트_PC`(21242:185442)를 기준으로 한다. 왼쪽 440px 패널에 제목, 필터 칩(지역 선택, 최신순, 발견/분실), 채팅방 목록을 두고, 오른쪽에는 채팅방을 고르기 전 안내(대화할 채팅을 선택해 주세요)를 보여 준다. 채팅 API와 소켓은 아직 옮기지 않아 mock 데이터로 그린다. 타입과 문구는 FI-FE `chat` 라우트(`ChatItem`, `ChatRoomResponse`)를 따른다.
+
+- [x] `chat-select-empty.svg`: 오른쪽 안내 아이콘. 목록이 비었을 때 쓰는 `chat-list-empty.svg`와 모양이 같고 색만 회색(사람 `#999`, 말풍선 `#bfbfbf`)이라 색을 바꿔 만들고 `ChatSelectEmpty`로 등록한다
+- [x] `_types/ChatRoom`: FI-FE `ChatRoom` 응답 타입을 옮긴다
+- [x] `src/mock/data/chat.data.ts`: 시안의 채팅방 6개
+- [x] `_utils/formatChatSentAt`: 마지막 메시지 시각을 방금 전, N분 전, N시간 전, N일 전(7일 미만), `YYYY.MM.DD`로 나눈다
+- [x] `_components/ChatListItem`: 프로필(26px)과 썸네일(50px)을 겹친 이미지, 닉네임, 안 읽은 수 배지, 주소와 시각, 마지막 메시지 한 줄. 탈퇴 회원과 사진 메시지 문구를 처리한다
+- [x] `_components/ChatListPanel`: 제목, 필터 칩(공통 `Filter` small), 채팅방 목록 스크롤
+- [x] `_components/ChatRoomEmpty`: 채팅방을 고르기 전 오른쪽 안내
+- [x] `layout.tsx`, `page.tsx`: 메타데이터와 헤더 아래 전체 높이 두 칸 배치
+- [x] 네임스페이스 정하기: `ChatLayout`, `ChatListPanel`, `ChatListItem`, `ChatRoomEmpty`
+- [x] 하드코딩 대신 `useTranslations`, `getTranslations`로 구현
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [ ] 필터 칩을 누르면 필터 모달(`FNC-036_채팅_필터_PC`)을 연다 (다음 작업)
+- [ ] 채팅 목록 빈 화면, 로딩 중, 불러오기 실패 토스트 (다음 작업)
+- [ ] 채팅방을 고르면 오른쪽에 채팅방을 연다 (다음 작업)
