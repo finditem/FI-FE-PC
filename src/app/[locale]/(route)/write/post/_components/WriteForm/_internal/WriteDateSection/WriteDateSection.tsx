@@ -11,14 +11,20 @@ import {
 import type { PostWriteFormValues } from "../../../../_types/PostWriteFormValues";
 import formatDateToYmd from "../../../../_utils/formatDateToYmd/formatDateToYmd";
 import WriteField from "../WriteField/WriteField";
-import WriteDatePicker from "./_internal/WriteDatePicker/WriteDatePicker";
+import DatePickerModal from "./_internal/DatePickerModal/DatePickerModal";
+
+/** 폼에 저장된 `YYYY-MM-DD` 문자열을 브라우저 시간대의 `Date`로 되돌린다. */
+const parseYmd = (value: string) => {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day);
+};
 
 /**
  * 글쓰기 폼의 날짜 선택칸입니다. Figma `Lost Date Picker`를 따릅니다.
  *
  * @remarks
  * - 고른 날짜가 있으면 검정 글자로, 없으면 오늘 날짜를 회색 안내로 보여 줍니다. 안내만 보일 때 폼 값은 비어 있어 작성 완료 버튼이 꺼져 있습니다.
- * - 칸을 누르면 달력 모달(`WriteDatePicker`)을 열고, 선택완료로 고른 날짜를 `date`에 `YYYY-MM-DD`로 넣습니다.
+ * - 칸을 누르면 달력 모달(`DatePickerModal`)을 열고, 선택완료로 고른 날짜를 `date`에 `YYYY-MM-DD`로 넣습니다.
  * - 오늘 날짜는 마운트 뒤 브라우저에서 계산합니다. 서버(UTC)와 브라우저의 날짜가 달라 하이드레이션이 어긋나는 것을 막기 위해서입니다.
  *
  * @author suhyeon
@@ -67,7 +73,11 @@ const WriteDateSection = () => {
         <Icon name="WriteCalendar" size={24} className="text-layout-body-default" />
       </button>
       {isOpen && (
-        <WriteDatePicker value={date} onSelect={selectDate} onClose={() => setIsOpen(false)} />
+        <DatePickerModal
+          selectedDate={date ? parseYmd(date) : null}
+          onSelect={selectDate}
+          onClose={() => setIsOpen(false)}
+        />
       )}
     </WriteField>
   );

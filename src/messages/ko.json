@@ -573,12 +573,28 @@
     "locationPlaceholder": "위치를 등록해 주세요.",
     "submit": "작성 완료"
   },
-  "WriteDatePicker": {
-    "monthTitle": "{year}년 {month}월",
-    "weekdays": ["일", "월", "화", "수", "목", "금", "토"],
+  "DatePickerModal": {
+    "monthTitle": "{year}년 {month}",
+    "months": [
+      "1월",
+      "2월",
+      "3월",
+      "4월",
+      "5월",
+      "6월",
+      "7월",
+      "8월",
+      "9월",
+      "10월",
+      "11월",
+      "12월"
+    ],
+    "weekdaysShort": ["일", "월", "화", "수", "목", "금", "토"],
+    "gridLabel": "날짜 선택 달력",
     "dayLabel": "{year}년 {month}월 {day}일",
     "prevMonth": "이전 달",
     "nextMonth": "다음 달",
+    "monthWheelLabel": "월 선택",
     "cancel": "취소",
     "confirm": "선택완료"
   }

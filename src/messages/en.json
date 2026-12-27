@@ -573,12 +573,28 @@
     "locationPlaceholder": "Register a location.",
     "submit": "Post"
   },
-  "WriteDatePicker": {
-    "monthTitle": "{month}/{year}",
-    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+  "DatePickerModal": {
+    "monthTitle": "{month} {year}",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "weekdaysShort": ["S", "M", "T", "W", "T", "F", "S"],
+    "gridLabel": "Date picker calendar",
     "dayLabel": "{month}/{day}/{year}",
     "prevMonth": "Previous month",
     "nextMonth": "Next month",
+    "monthWheelLabel": "Select month",
     "cancel": "Cancel",
     "confirm": "Done"
   }
