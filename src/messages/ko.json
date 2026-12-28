@@ -161,6 +161,16 @@
     "cancel": "취소",
     "confirm": "확인"
   },
+  "ContentShareModal": {
+    "title": "게시글 공유하기",
+    "close": "닫기",
+    "copySuccess": "링크를 클립보드에 복사했어요",
+    "copyError": "클립보드 복사에 실패했어요",
+    "kakaoWebViewButton": "웹으로 보기",
+    "kakaoLabel": "카카오톡",
+    "nativeLabel": "공유하기",
+    "copyLabel": "링크 복사"
+  },
   "TermsAgreement": {
     "defaultTitle": "회원가입",
     "descriptionLine1": "서비스 이용을 위해",
