@@ -63,7 +63,7 @@
 ## 작성 완료 확인 모달과 버튼 테두리 (Figma `FNC-024_게시글_이미지첨부_확인모달_PC`)
 
 - [x] 이미지 없이 작성 완료를 누르면 공통 `ConfirmModal`로 확인 모달 띄우기. "이미지 없이 등록"을 눌러야 등록하고, 아니요·배경 클릭·Esc는 모달만 닫기
-- [x] 작성 완료 버튼에 공통 Button solid와 같은 흰 그라데이션 테두리(`gradient-stroke`)와 shadow2 그림자 넣기
+- [x] 작성 완료 버튼의 색, 흰 그라데이션 테두리, shadow2 그림자를 공통 Button 스타일 상수(`BASE_STYLES`, `VARIANT_STYLES.solid.normal`)로 가져오기. 높이 56px와 18px 글자만 따로 적기
 - [x] 번역: `WriteForm` 네임스페이스에 확인 모달 키를 ko, en 동시 추가
 - [x] 번역: `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 

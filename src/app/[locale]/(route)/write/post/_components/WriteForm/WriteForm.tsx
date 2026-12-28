@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { ConfirmModal } from "@/components";
+import { BASE_STYLES, VARIANT_STYLES } from "@/components/common/Buttons/Button/constantButton";
+import { cn } from "@/utils";
 import { WRITE_FORM_DEFAULT_VALUES } from "../../_constants/WRITE_CONST";
 import type { PostWriteFormValues } from "../../_types/PostWriteFormValues";
 import {
@@ -67,11 +69,16 @@ const WriteForm = () => {
         <WriteDateSection />
         <WriteLocationSection />
 
-        {/* Figma `Brand -Solid (PC)`는 공통 Button solid와 같은 흰 그라데이션 테두리와 shadow2 그림자를 쓴다. 높이와 글자 크기만 달라 클래스로 그린다. */}
+        {/* Figma `Brand -Solid (PC)`는 공통 Button solid normal과 색, 테두리, 그림자가 같고 높이(56px)와 글자(18px)만 크다.
+            공통 크기에 없는 값이라 높이와 글자만 적고, 나머지는 공통 Button 스타일 상수를 그대로 가져온다. */}
         <button
           type="submit"
           disabled={!canSubmit}
-          className="gradient-stroke mt-10 h-14 w-full rounded-[10px] text-h3-semibold text-brand-subtle-default shadow-[0_0_2px_rgba(0,0,0,0.05),0_4px_8px_rgba(0,0,0,0.08)] transition-colors duration-150 bg-fill-brand-strong-default enabled:hover:bg-fill-brand-strong-hover enabled:active:bg-fill-brand-strong-pressed disabled:text-brand-subtle-disabled disabled:bg-fill-brand-strong-disabled"
+          className={cn(
+            BASE_STYLES,
+            VARIANT_STYLES.solid.normal,
+            "mt-10 h-14 w-full text-h3-semibold"
+          )}
         >
           {t("submit")}
         </button>
