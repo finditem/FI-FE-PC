@@ -629,7 +629,6 @@
     "title": "Chats",
     "region": "Select area",
     "sort": "Sort",
-    "sortLatest": "Latest",
     "type": "Found/Lost",
     "listLabel": "Chat rooms"
   },
@@ -645,6 +644,24 @@
   "ChatRoomEmpty": {
     "title": "Select a chat to start",
     "description": "Choose a chat from the list on the left\nto see the conversation."
+  },
+  "ChatFilterModal": {
+    "title": "Filter",
+    "field": {
+      "sort": "Sort",
+      "type": "Found/Lost"
+    },
+    "sort": {
+      "LATEST": "Latest",
+      "OLDEST": "Oldest",
+      "MOST_FAVORITED": "Most favorited",
+      "MOST_VIEWED": "Most viewed"
+    },
+    "type": {
+      "ALL": "All",
+      "FOUND": "Found",
+      "LOST": "Lost"
+    }
   },
   "DatePickerModal": {
     "monthTitle": "{month} {year}",

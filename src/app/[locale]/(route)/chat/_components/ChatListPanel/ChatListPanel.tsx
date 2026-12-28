@@ -1,13 +1,22 @@
+"use client";
+
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Filter } from "@/components";
-import ChatListItem from "../ChatListItem/ChatListItem";
+import { CHAT_FILTER_DEFAULTS } from "../../_constants/CHAT_CONST";
+import filterChatRooms from "../../_utils/filterChatRooms/filterChatRooms";
+import type { ChatFilters } from "../../_types/ChatFilter";
 import type { ChatRoom } from "../../_types/ChatRoom";
+import ChatFilterModal from "../ChatFilterModal/ChatFilterModal";
+import ChatListItem from "../ChatListItem/ChatListItem";
 
 /**
  * 채팅 화면 왼쪽 440px 패널입니다. 제목, 필터 칩, 채팅방 목록을 위에서부터 쌓습니다.
  *
  * @remarks
  * - 필터 칩은 공통 `Filter` small 크기로 그립니다. 지역 선택은 위치 아이콘을 앞에, 정렬과 발견/분실은 펼침 화살표를 뒤에 둡니다.
+ * - 어느 칩을 눌러도 같은 `ChatFilterModal`을 엽니다.
+ * - 기본값과 다르게 적용한 칩은 선택 상태(짙은 회색)로 바꾸고, 칩 문구를 고른 지역·정렬·발견/분실로 바꿉니다. 정렬과 발견/분실 칩의 화살표는 위를 향합니다.
  * - 채팅방 목록만 패널 안에서 세로로 스크롤되고, 제목과 필터 칩은 위에 고정됩니다.
  *
  * @param rooms - 보여 줄 채팅방 목록
@@ -21,6 +30,22 @@ import type { ChatRoom } from "../../_types/ChatRoom";
  */
 const ChatListPanel = ({ rooms }: { rooms: readonly ChatRoom[] }) => {
   const t = useTranslations("ChatListPanel");
+  const tFilter = useTranslations("ChatFilterModal");
+  const [filters, setFilters] = useState(CHAT_FILTER_DEFAULTS);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+
+  const visibleRooms = filterChatRooms(rooms, filters);
+  const isRegionApplied = filters.region !== CHAT_FILTER_DEFAULTS.region;
+  const isSortApplied = filters.sort !== CHAT_FILTER_DEFAULTS.sort;
+  const isTypeApplied = filters.type !== CHAT_FILTER_DEFAULTS.type;
+
+  const openFilter = () => setIsFilterOpen(true);
+  const closeFilter = () => setIsFilterOpen(false);
+
+  const handleApply = (next: ChatFilters) => {
+    setFilters(next);
+    closeFilter();
+  };
 
   return (
     <section
@@ -32,42 +57,52 @@ const ChatListPanel = ({ rooms }: { rooms: readonly ChatRoom[] }) => {
           {t("title")}
         </h1>
 
-        {/* TODO(수현): 채팅 필터 모달을 퍼블리싱할 때 칩을 누르면 모달을 열고, 고른 값으로 칩 문구를 바꾼다. */}
         <div className="flex gap-2">
           <Filter
             size="small"
+            aria-haspopup="dialog"
             ariaLabel={t("region")}
-            onSelected={false}
+            onSelected={isRegionApplied}
             icon={{ name: "Location" }}
+            rotateIconOnSelected={false}
+            onClick={openFilter}
           >
-            {t("region")}
+            {isRegionApplied ? filters.region : t("region")}
           </Filter>
           <Filter
             size="small"
+            aria-haspopup="dialog"
             ariaLabel={t("sort")}
-            onSelected={false}
+            onSelected={isSortApplied}
             icon={{ name: "CaretDown" }}
             iconPosition="trailing"
+            onClick={openFilter}
           >
-            {t("sortLatest")}
+            {tFilter(`sort.${filters.sort}`)}
           </Filter>
           <Filter
             size="small"
+            aria-haspopup="dialog"
             ariaLabel={t("type")}
-            onSelected={false}
+            onSelected={isTypeApplied}
             icon={{ name: "CaretDown" }}
             iconPosition="trailing"
+            onClick={openFilter}
           >
-            {t("type")}
+            {isTypeApplied ? tFilter(`type.${filters.type}`) : t("type")}
           </Filter>
         </div>
       </div>
 
       <ul aria-label={t("listLabel")} className="min-h-0 flex-1 overflow-y-auto pc-scrollbar">
-        {rooms.map((room) => (
+        {visibleRooms.map((room) => (
           <ChatListItem key={room.roomId} room={room} />
         ))}
       </ul>
+
+      {isFilterOpen && (
+        <ChatFilterModal value={filters} onApply={handleApply} onClose={closeFilter} />
+      )}
     </section>
   );
 };

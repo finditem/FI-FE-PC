@@ -11,6 +11,7 @@ export const MOCK_CHAT_ROOMS = [
     contactUser: { userId: 1, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
     postInfo: {
       postId: 1,
+      postType: "FOUND" as const,
       category: "WALLET" as const,
       address: "서울시 강남구 신사동",
       thumbnailUrl: "/mock/list-police-wallet.webp",
@@ -26,6 +27,7 @@ export const MOCK_CHAT_ROOMS = [
     contactUser: { userId: 2, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
     postInfo: {
       postId: 2,
+      postType: "LOST" as const,
       category: "ID_CARD" as const,
       address: "서울시 마포구 합정동",
       thumbnailUrl: null,
@@ -40,6 +42,7 @@ export const MOCK_CHAT_ROOMS = [
     contactUser: { userId: 3, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
     postInfo: {
       postId: 3,
+      postType: "FOUND" as const,
       category: "WALLET" as const,
       address: "서울시 중구 회현동",
       thumbnailUrl: "/mock/list-police-wallet.webp",
@@ -55,6 +58,7 @@ export const MOCK_CHAT_ROOMS = [
     contactUser: { userId: 4, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
     postInfo: {
       postId: 4,
+      postType: "FOUND" as const,
       category: "ETC" as const,
       address: "서울시 서초구 서초동",
       thumbnailUrl: null,
@@ -69,6 +73,7 @@ export const MOCK_CHAT_ROOMS = [
     contactUser: { userId: 5, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
     postInfo: {
       postId: 5,
+      postType: "LOST" as const,
       category: "ELECTRONICS" as const,
       address: "서울시 성동구 성수동",
       thumbnailUrl: null,
@@ -83,6 +88,7 @@ export const MOCK_CHAT_ROOMS = [
     contactUser: { userId: 6, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
     postInfo: {
       postId: 6,
+      postType: "LOST" as const,
       category: "ETC" as const,
       address: "서울시 중구 회현동",
       thumbnailUrl: null,

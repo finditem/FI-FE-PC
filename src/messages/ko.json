@@ -629,7 +629,6 @@
     "title": "채팅",
     "region": "지역 선택",
     "sort": "정렬",
-    "sortLatest": "최신순",
     "type": "발견/분실",
     "listLabel": "채팅방 목록"
   },
@@ -645,6 +644,24 @@
   "ChatRoomEmpty": {
     "title": "대화할 채팅을 선택해 주세요",
     "description": "왼쪽 목록에서 채팅을 선택하면\n대화 내용을 확인할 수 있어요."
+  },
+  "ChatFilterModal": {
+    "title": "필터",
+    "field": {
+      "sort": "정렬",
+      "type": "발견/분실"
+    },
+    "sort": {
+      "LATEST": "최신순",
+      "OLDEST": "오래된 순",
+      "MOST_FAVORITED": "즐겨찾기 많은 순",
+      "MOST_VIEWED": "조회 많은 순"
+    },
+    "type": {
+      "ALL": "전체",
+      "FOUND": "발견",
+      "LOST": "분실"
+    }
   },
   "DatePickerModal": {
     "monthTitle": "{year}년 {month}",
