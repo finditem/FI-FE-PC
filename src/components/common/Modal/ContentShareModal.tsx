@@ -21,7 +21,7 @@ const SHARE_OPTIONS = [
  *
  * @remarks
  * - 어두운 배경 위 390px 카드에 제목, 60px 원형 공유 버튼 세 개, 닫기 버튼을 둡니다.
- * - 공유 버튼을 눌러도 모달은 닫히지 않습니다. 링크 복사 결과는 토스트로 알립니다.
+ * - 공유 버튼을 누르면 공유를 실행하고 모달을 닫습니다. 링크 복사 결과 토스트가 어두운 배경에 가리지 않게 하기 위함이며, Figma 공유 성공·실패 시안도 모달이 닫힌 화면입니다.
  * - 카카오톡 공유는 `[locale]/layout.tsx`에서 불러오는 카카오 SDK를 씁니다.
  * - ESC 키와 배경 클릭, 닫기 버튼은 `onClose`를 호출합니다.
  *
@@ -57,7 +57,7 @@ const ContentShareModal = ({ isOpen, onClose, metaData, objectType }: ContentSha
   const { addToast } = useToast();
   const titleId = useId();
 
-  const share = (id: ShareId) =>
+  const share = (id: ShareId) => {
     executeShare({
       id,
       metaData,
@@ -66,6 +66,8 @@ const ContentShareModal = ({ isOpen, onClose, metaData, objectType }: ContentSha
       copyMessages: { success: t("copySuccess"), error: t("copyError") },
       kakaoWebViewButtonLabel: t("kakaoWebViewButton"),
     });
+    onClose();
+  };
 
   return (
     <ModalLayout
