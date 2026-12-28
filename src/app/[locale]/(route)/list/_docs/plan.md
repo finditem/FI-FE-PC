@@ -165,3 +165,13 @@ Figma `FNC-020_게시글_목록조회_글쓰기메뉴_PC`(21039:144603)의 `Conf
 - [x] `Filter`: 선택되면 아이콘을 뒤집을지 정하는 `rotateIconOnSelected`(기본 `true`)를 추가한다
 - [x] `_components/ListScopeChips`: `Filter`로 그리고 누르면 `router.push`로 `?scope`를 바꾼다. 아이콘은 뒤집지 않고, 고른 칩을 다시 누르면 이동하지 않는다
 - [x] `npm run test`, `npm run build` 통과
+
+## 필터 모달을 공통 컴포넌트로 분리
+
+채팅 필터 모달(`FNC-036_채팅_필터_PC`)이 게시글 목록 필터 모달과 틀이 같아, 목록 전용이던 틀과 섹션을 공통 컴포넌트로 올린다. 화면은 바뀌지 않는다.
+
+- [x] `src/components/common/Modal/FilterModal`: 헤더, 섹션 스크롤 영역, 초기화·적용하기 버튼, 포털과 딤을 `FilterModal`로 분리한다
+- [x] `ListFilterModal/_internal`의 `FilterRegionSearch`, `FilterOptionGroup`을 `FilterModal` 아래로 옮겨 공통으로 export한다
+- [x] 공통 문구(닫기, 지역, 지역 검색, 초기화, 적용하기)는 `FilterModal` 네임스페이스로 옮기고, `ListFilterModal`에는 제목과 목록 섹션 문구만 남긴다
+- [x] `ListFilterModal`: `FilterModal`로 다시 조립한다
+- [x] `npm run check:i18n-keys`, `npm run test`, `npm run build` 통과

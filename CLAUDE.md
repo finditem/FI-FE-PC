@@ -77,6 +77,7 @@ CI(`jest.yml`: PR→develop, `playwright.yml`: PR→main/develop)가 PR 시점�
 2. `npm run dev`는 사용자가 이미 띄워서 켜둔 상태라고 가정한다. Claude가 직접 실행하지 않는다 — 장기 실행 프로세스라 포트 충돌이나 좀비 프로세스를 남길 수 있다.
 3. 로컬 `git commit`은 응답 흐름에 맞춰 자율적으로 수행할 수 있다. 단, 이번 응답에서 Claude가 Edit/Write로 직접 건드린 파일만 `git add`한다 (`git add -A`/`git add .` 금지). 커밋 직전 `git status`로 staging 대상이 의도한 파일과 정확히 일치하는지 확인한다.
 4. `git push`, PR 생성 등 원격 저장소에 영향을 주는 작업은 사용자가 명시적으로 요청하기 전에는 수행하지 않는다. force-push는 요청 여부와 관계없이 수행하지 않는다.
+5. 작업용 git worktree는 리포 폴더와 같은 위치의 `FI-FE-PC-worktrees/` 아래에 만들고, 폴더 이름은 브랜치 이름의 `/`를 `-`로 바꿔 짓는다. 예를 들어 `design/write-category-dropdown` 브랜치는 `FI-FE-PC-worktrees/design-write-category-dropdown`에 만든다. 임시 폴더나 `wt-1`처럼 브랜치와 상관없는 이름을 쓰지 않는다 — 폴더 이름만 보고 어떤 브랜치의 작업인지 알 수 있게 하기 위함이다. 한 worktree에서 다른 브랜치로 이어서 작업하면 `git worktree move`로 폴더 이름도 새 브랜치에 맞춘다.
 
 ## PR 생성
 
