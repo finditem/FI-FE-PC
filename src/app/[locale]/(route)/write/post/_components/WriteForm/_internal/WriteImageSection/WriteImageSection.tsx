@@ -1,8 +1,23 @@
 import { useRef } from "react";
 import type { ChangeEvent } from "react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useFormContext, useWatch } from "react-hook-form";
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import type { Announcements, DragEndEvent, UniqueIdentifier } from "@dnd-kit/core";
+import { restrictToHorizontalAxis } from "@dnd-kit/modifiers";
+import {
+  SortableContext,
+  arrayMove,
+  horizontalListSortingStrategy,
+  sortableKeyboardCoordinates,
+} from "@dnd-kit/sortable";
 import { Icon } from "@/components";
 import { useToast } from "@/context/ToastContext";
 import { useHorizontalDragScroll, useObjectURLs } from "@/hooks";
@@ -12,6 +27,7 @@ import {
   WRITE_IMAGE_MAX_COUNT,
 } from "../../../../_constants/WRITE_CONST";
 import type { PostWriteFormValues } from "../../../../_types/PostWriteFormValues";
+import SortableImageThumbnail from "./_internal/SortableImageThumbnail/SortableImageThumbnail";
 
 /**
  * 글쓰기 폼 맨 위의 이미지 첨부 영역입니다. Figma `FNC-024_게시글_이미지첨부_성공_PC`를 따릅니다.
@@ -21,7 +37,8 @@ import type { PostWriteFormValues } from "../../../../_types/PostWriteFormValues
  * - 한 번에 고른 파일 중 하나라도 jpg, jpeg, png가 아니거나 10MB를 넘으면 아무것도 붙이지 않고 실패 토스트를 띄웁니다.
  *   붙이면 5장을 넘는 경우에는 FI-FE처럼 경고 토스트를 띄우고 붙이지 않습니다. 모두 붙이면 성공 토스트를 띄웁니다.
  * - 첨부한 이미지는 버튼 오른쪽에 157px 썸네일로 보여 주고, 첫 장에 대표 뱃지를 붙입니다. 썸네일마다 오른쪽 위 삭제 버튼이 있습니다.
- * - 썸네일이 폼 너비를 넘으면 가로 스크롤되며, 마우스로 끌어서도 넘길 수 있습니다.
+ * - 썸네일을 끌어 놓거나, 포커스한 뒤 Space와 방향키로 순서를 바꿉니다. 첫 자리로 옮긴 이미지가 대표 이미지가 됩니다.
+ * - 썸네일이 폼 너비를 넘으면 가로 스크롤됩니다. 첨부 버튼 위에서 끌면 목록이 넘어가고, 썸네일을 끌어 가장자리로 가져가면 자동으로 넘어갑니다.
  *
  * @author suhyeon
  *
@@ -38,6 +55,10 @@ const WriteImageSection = () => {
   const urls = useObjectURLs(images);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { ref: scrollRef, onMouseDown } = useHorizontalDragScroll();
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+  );
 
   const count = images.length;
 
@@ -67,6 +88,22 @@ const WriteImageSection = () => {
   };
 
   const removeImage = (index: number) => updateImages(images.filter((_, i) => i !== index));
+
+  const moveImage = ({ active, over }: DragEndEvent) => {
+    if (!over || active.id === over.id) return;
+    updateImages(arrayMove(images, urls.indexOf(String(active.id)), urls.indexOf(String(over.id))));
+  };
+
+  const numberOf = (id: UniqueIdentifier) => urls.indexOf(String(id)) + 1;
+
+  const announcements: Announcements = {
+    onDragStart: ({ active }) => t("imageReorderStart", { number: numberOf(active.id) }),
+    onDragOver: ({ over }) =>
+      over ? t("imageReorderOver", { number: numberOf(over.id) }) : undefined,
+    onDragEnd: ({ over }) =>
+      over ? t("imageReorderEnd", { number: numberOf(over.id) }) : undefined,
+    onDragCancel: () => t("imageReorderCancel"),
+  };
 
   return (
     <section className="flex flex-col gap-4">
@@ -98,35 +135,28 @@ const WriteImageSection = () => {
           </span>
         </button>
 
-        {urls.map((url, index) => (
-          <div
-            key={url}
-            className="relative size-[157px] shrink-0 overflow-hidden rounded-[10px] bg-fill-neutral-strong-default"
-          >
-            <Image
-              src={url}
-              alt={t("imageAlt", { number: index + 1 })}
-              fill
-              sizes="157px"
-              draggable={false}
-              className="object-cover"
-            />
-            {index === 0 && (
-              <span className="absolute left-0 top-0 bg-flatGreen-500 px-[15px] py-1.5 text-body1-semibold text-white">
-                {t("imagePrimaryBadge")}
-              </span>
-            )}
-            <button
-              type="button"
-              aria-label={t("imageDelete", { number: index + 1 })}
-              onMouseDown={(event) => event.stopPropagation()}
-              onClick={() => removeImage(index)}
-              className="absolute right-2.5 top-2.5"
-            >
-              <Icon name="XCircleFilled" size={30} />
-            </button>
-          </div>
-        ))}
+        <DndContext
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          modifiers={[restrictToHorizontalAxis]}
+          accessibility={{
+            screenReaderInstructions: { draggable: t("imageReorderInstructions") },
+            announcements,
+          }}
+          onDragEnd={moveImage}
+        >
+          <SortableContext items={urls} strategy={horizontalListSortingStrategy}>
+            {urls.map((url, index) => (
+              <SortableImageThumbnail
+                key={url}
+                id={url}
+                url={url}
+                index={index}
+                onRemove={removeImage}
+              />
+            ))}
+          </SortableContext>
+        </DndContext>
       </div>
 
       <p className="text-body2-regular text-neutral-normal-placeholder">{t("imageGuide")}</p>
