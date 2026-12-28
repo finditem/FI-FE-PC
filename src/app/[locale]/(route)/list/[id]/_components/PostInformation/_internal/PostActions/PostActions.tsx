@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Bookmark, ContentShareModal, Icon, KebabMenuButton } from "@/components/common";
+import { Bookmark, ContentShareModal, Icon } from "@/components/common";
+import { MOCK_LIST_DETAIL_VIEWER } from "@/mock/data";
 import { useToggleFavorite } from "../../../../_hooks/useToggleFavorite/useToggleFavorite";
 import type { ListDetailPost } from "../../../../_types/ListDetailPost";
 import LoginRequiredModal from "../LoginRequiredModal/LoginRequiredModal";
+import PostMoreMenu from "../PostMoreMenu/PostMoreMenu";
 
 const ACTION_BUTTON_STYLE = "flex size-[50px] items-center justify-center";
 
@@ -16,7 +18,7 @@ const ACTION_BUTTON_STYLE = "flex size-[50px] items-center justify-center";
  * - 버튼은 Figma대로 50px 칸 가운데에 24px 아이콘을 두고 2px 간격으로 놓습니다.
  * - 즐겨찾기는 `useToggleFavorite`로 켜고 끄며 결과를 토스트로 알립니다. 로그인하지 않았으면 `LoginRequiredModal`을 띄웁니다.
  * - 공유를 누르면 지금 주소로 `ContentShareModal`을 엽니다. 카카오톡 공유 카드에는 게시글 제목, 본문, 대표 사진, 주소를 넣습니다.
- * - 더보기는 아직 모양만 있습니다.
+ * - 더보기를 누르면 `PostMoreMenu`로 작성자 신고하기·차단하기 메뉴를 엽니다. 로그인하지 않았으면 메뉴를 고른 뒤 `LoginRequiredModal`을 띄웁니다.
  *
  * @param post - 보여 주는 게시글
  *
@@ -37,6 +39,15 @@ const PostActions = ({ post }: { post: ListDetailPost }) => {
     onLoginRequired: () => setIsLoginModalOpen(true),
   });
 
+  // TODO(수현): 로그인 상태를 옮길 때 mock 대신 실제 로그인 여부로 바꾼다.
+  const requireLogin = (action: () => void) => () => {
+    if (!MOCK_LIST_DETAIL_VIEWER.isLoggedIn) {
+      setIsLoginModalOpen(true);
+      return;
+    }
+    action();
+  };
+
   return (
     <div className="flex gap-0.5">
       <Bookmark
@@ -54,8 +65,12 @@ const PostActions = ({ post }: { post: ListDetailPost }) => {
       >
         <Icon name="Share" size={24} />
       </button>
-      {/* TODO(수현): 더보기 메뉴(수정·삭제·신고)를 옮길 때 동작을 붙인다. */}
-      <KebabMenuButton ariaLabel={t("menuAriaLabel")} className={ACTION_BUTTON_STYLE} />
+      {/* TODO(수현): 신고 모달과 차단 확인 모달을 퍼블리싱하면 각각 연다. 내 게시글 메뉴(수정·삭제·상태 변경)도 함께 나눈다. */}
+      <PostMoreMenu
+        buttonClassName={ACTION_BUTTON_STYLE}
+        onReport={requireLogin(() => {})}
+        onBlock={requireLogin(() => {})}
+      />
 
       <LoginRequiredModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
       <ContentShareModal

@@ -508,7 +508,9 @@
     "loginRequiredConfirm": "Log in",
     "favoriteAdded": "Post bookmarked",
     "favoriteRemoved": "Post removed from bookmarks",
-    "favoriteFailed": "Couldn't save the bookmark"
+    "favoriteFailed": "Couldn't save the bookmark",
+    "reportAuthor": "Report author",
+    "blockAuthor": "Block author"
   },
   "Badge": {
     "label": {

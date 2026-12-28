@@ -508,7 +508,9 @@
     "loginRequiredConfirm": "로그인",
     "favoriteAdded": "게시글을 즐겨찾기했어요",
     "favoriteRemoved": "게시글을 즐겨찾기 해제했어요",
-    "favoriteFailed": "즐겨찾기 저장에 실패했어요"
+    "favoriteFailed": "즐겨찾기 저장에 실패했어요",
+    "reportAuthor": "작성자 신고하기",
+    "blockAuthor": "작성자 차단하기"
   },
   "Badge": {
     "label": {
