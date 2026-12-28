@@ -17,6 +17,21 @@ Figma `FNC-036_채팅_채팅리스트_PC`(21242:185442)를 기준으로 한다. 
 - [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
-- [ ] 필터 칩을 누르면 필터 모달(`FNC-036_채팅_필터_PC`)을 연다 (다음 작업)
+- [x] 필터 칩을 누르면 필터 모달(`FNC-036_채팅_필터_PC`)을 연다 (아래 섹션에서 처리)
 - [ ] 채팅 목록 빈 화면, 로딩 중, 불러오기 실패 토스트 (다음 작업)
 - [ ] 채팅방을 고르면 오른쪽에 채팅방을 연다 (다음 작업)
+
+## 지역 필터/정렬 퍼블리싱 (PC)
+
+Figma `FNC-036_채팅_필터_PC`(21432:179401)의 필터 모달과, 필터를 적용한 칩 모양(`FNC-036_채팅_메시지, 상태, 시간 표시 영역` 시안의 짙은 칩)을 기준으로 한다. 모달 틀은 게시글 목록과 같아 공통 `FilterModal`(`refactor/filter-modal-common`)로 조립한다.
+
+- [x] `_constants/CHAT_CONST`, `_types/ChatFilter`: 정렬(최신순, 오래된 순, 즐겨찾기 많은 순, 조회 많은 순)과 발견/분실(전체, 발견, 분실) 선택지, 기본값
+- [x] `_types/ChatRoom`, mock: 발견/분실로 거르도록 게시글 종류(`postType`)를 더한다
+- [x] `_components/ChatFilterModal`: 지역 검색, 정렬, 발견/분실 섹션(섹션 영역 높이 418px)
+- [x] `_utils/filterChatRooms`: mock 목록을 지역, 발견/분실로 거르고 마지막 메시지 시각으로 정렬한다
+- [x] `_components/ChatListPanel`: 칩을 누르면 모달을 열고, 기본값과 다르게 적용한 칩은 선택 상태로 바꾸고 문구를 고른 값으로 바꾼다
+- [x] 네임스페이스 정하기: `ChatFilterModal`(공통 문구는 `FilterModal`)
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [ ] 채팅 API를 옮길 때 필터 값을 요청 쿼리로 넘기고, 즐겨찾기·조회 수 정렬을 연결한다
