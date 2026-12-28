@@ -636,7 +636,8 @@
     "region": "지역 선택",
     "sort": "정렬",
     "type": "발견/분실",
-    "listLabel": "채팅방 목록"
+    "listLabel": "채팅방 목록",
+    "loadFailed": "채팅 목록을 불러오지 못했어요"
   },
   "ChatListItem": {
     "withdrawnUser": "탈퇴한 회원",
@@ -646,6 +647,11 @@
     "minutesAgo": "{count}분 전",
     "hoursAgo": "{count}시간 전",
     "daysAgo": "{count}일 전"
+  },
+  "ChatListState": {
+    "emptyTitle": "아직 채팅 내역이 없어요",
+    "emptyDescription": "채팅이 시작되면 여기에 채팅 목록이 표기돼요.",
+    "loading": "채팅 목록 불러오는 중..."
   },
   "ChatRoomEmpty": {
     "title": "대화할 채팅을 선택해 주세요",
