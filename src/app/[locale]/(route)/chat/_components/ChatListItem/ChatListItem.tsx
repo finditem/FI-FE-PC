@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Icon, ListItemImage } from "@/components";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/utils";
 import formatChatSentAt from "../../_utils/formatChatSentAt/formatChatSentAt";
 import type { ChatRoom } from "../../_types/ChatRoom";
 
@@ -16,20 +17,22 @@ const MAX_UNREAD_COUNT = 99;
  * - 안 읽은 메시지가 있으면 닉네임 오른쪽에 초록 배지로 수를 보여 주고, 99개를 넘으면 `99+`로 줄입니다.
  * - 상대가 탈퇴했으면 닉네임 대신 '탈퇴한 회원'을, 마지막 메시지가 사진이면 메시지 대신 '사진'을 보여 줍니다.
  * - 마우스를 올리면 FI-FE 채팅 목록처럼 배경이 연한 회색이 됩니다. Figma에는 hover 상태가 없습니다.
+ * - 오른쪽에 열려 있는 채팅방이면 Figma처럼 배경을 같은 연한 회색으로 두고 `aria-current`로 알립니다.
  * - 목록 안에서 쓰도록 `li`로 감싸져 있으므로 `ul`의 자식으로 둡니다.
  *
  * @param room - 채팅방 값
+ * @param isSelected - 오른쪽에 열려 있는 채팅방인지 여부 (default: false)
  *
  * @author suhyeon
  *
  * @example
  * ```tsx
  * <ul>
- *   <ChatListItem room={room} />
+ *   <ChatListItem room={room} isSelected />
  * </ul>
  * ```
  */
-const ChatListItem = ({ room }: { room: ChatRoom }) => {
+const ChatListItem = ({ room, isSelected = false }: { room: ChatRoom; isSelected?: boolean }) => {
   const t = useTranslations("ChatListItem");
   const {
     roomId,
@@ -47,10 +50,13 @@ const ChatListItem = ({ room }: { room: ChatRoom }) => {
 
   return (
     <li className="border-b border-divider-default">
-      {/* TODO(수현): 채팅방 화면을 옮길 때 이 주소로 오른쪽에 채팅방을 열고, 고른 채팅방을 표시한다. */}
       <Link
         href={{ pathname: "/chat", query: { roomId } }}
-        className="flex items-center gap-3 px-10 py-5 outline-none transition-colors hover:bg-flatGray-25 focus-visible:bg-flatGray-25"
+        aria-current={isSelected ? "page" : undefined}
+        className={cn(
+          "flex items-center gap-3 px-10 py-5 outline-none transition-colors hover:bg-flatGray-25 focus-visible:bg-flatGray-25",
+          isSelected && "bg-flatGray-25"
+        )}
       >
         <span className="relative size-[58px] shrink-0" aria-hidden="true">
           {/* ListItemImage가 자체 `relative`를 가져 `absolute`를 덮으므로, 감싸는 span으로 오른쪽 아래에 붙인다. */}

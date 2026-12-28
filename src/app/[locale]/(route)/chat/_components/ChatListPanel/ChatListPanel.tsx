@@ -19,6 +19,8 @@ interface ChatListPanelProps {
   isLoading?: boolean;
   /** 채팅 목록을 불러오지 못했는지 여부 (default: false) */
   isError?: boolean;
+  /** 오른쪽에 열려 있는 채팅방 id. 목록에서 그 채팅방을 선택 상태로 그립니다. */
+  selectedRoomId?: number;
 }
 
 /**
@@ -40,7 +42,12 @@ interface ChatListPanelProps {
  * <ChatListPanel rooms={[]} isLoading />
  * ```
  */
-const ChatListPanel = ({ rooms, isLoading = false, isError = false }: ChatListPanelProps) => {
+const ChatListPanel = ({
+  rooms,
+  isLoading = false,
+  isError = false,
+  selectedRoomId,
+}: ChatListPanelProps) => {
   const t = useTranslations("ChatListPanel");
   const tFilter = useTranslations("ChatFilterModal");
   const [filters, setFilters] = useState(CHAT_FILTER_DEFAULTS);
@@ -127,7 +134,11 @@ const ChatListPanel = ({ rooms, isLoading = false, isError = false }: ChatListPa
       ) : (
         <ul aria-label={t("listLabel")} className="min-h-0 flex-1 overflow-y-auto pc-scrollbar">
           {visibleRooms.map((room) => (
-            <ChatListItem key={room.roomId} room={room} />
+            <ChatListItem
+              key={room.roomId}
+              room={room}
+              isSelected={room.roomId === selectedRoomId}
+            />
           ))}
         </ul>
       )}
