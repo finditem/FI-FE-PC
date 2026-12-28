@@ -454,6 +454,49 @@
     "next": "다음 페이지",
     "page": "{page}페이지"
   },
+  "ListDetailLayout": {
+    "title": "게시글 상세"
+  },
+  "PostImageCarousel": {
+    "label": "게시글 사진",
+    "imageAlt": "게시글 사진 {index}/{total}",
+    "previous": "이전 사진",
+    "next": "다음 사진",
+    "goTo": "{index}번째 사진 보기"
+  },
+  "PostInformation": {
+    "postType": {
+      "LOST": "분실",
+      "FOUND": "발견"
+    },
+    "category": {
+      "ELECTRONICS": "전자기기",
+      "WALLET": "지갑",
+      "ID_CARD": "신분증",
+      "JEWELRY": "귀금속",
+      "BAG": "가방",
+      "CARD": "카드",
+      "ETC": "기타"
+    },
+    "favoriteAriaLabel": "게시글 즐겨찾기",
+    "shareAriaLabel": "게시글 공유",
+    "menuAriaLabel": "게시글 메뉴",
+    "profileAlt": "{nickname} 프로필 사진",
+    "postCount": "작성글 {count}",
+    "chatCount": "현재 채팅 {count}",
+    "registered": "등록",
+    "viewCount": "조회 {count}",
+    "favoriteCount": "즐겨찾기 {count}",
+    "lostLocation": "분실장소",
+    "foundLocation": "습득장소",
+    "lostDate": "분실일",
+    "foundDate": "습득일",
+    "startChat": "채팅하러 가기",
+    "loginRequiredTitle": "로그인이 필요한 서비스입니다.",
+    "loginRequiredDescription": "해당 서비스는 로그인 후 이용해 주세요.",
+    "loginRequiredClose": "닫기",
+    "loginRequiredConfirm": "로그인"
+  },
   "Badge": {
     "label": {
       "new": "새 글",
