@@ -65,4 +65,18 @@ Figma `FNC-036_채팅_메시지, 상태, 시간 표시 영역 / 분실물_PC`(21
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [ ] 메시지 목록(말풍선, 날짜 구분, 보낸 시각, 번역 버튼) (다음 작업)
-- [ ] 더보기 메뉴(신고하기, 채팅방 나가기), 사진 전송, 메시지 전송 소켓 연결 (후속 작업)
+- [x] 더보기 메뉴(신고하기, 채팅방 나가기) (아래 섹션에서 처리)
+- [ ] 사진 전송, 메시지 전송 소켓 연결 (후속 작업)
+
+## 채팅방 더보기 메뉴와 나가기 (PC)
+
+Figma `FNC-036_채팅_신고하기_PC`(21242:218674), `FNC-036_채팅_채팅방나가기_PC`(21502:69539)를 기준으로 한다. 헤더 더보기 버튼으로 공통 `KebabMenu` small을 열고, 채팅방 나가기는 공통 `ConfirmModal`로 확인한다.
+
+- [x] `ChatRoomHeader/_internal/ChatRoomMenu`: 더보기 버튼, 메뉴(차단·신고하기, 채팅방 나가기), 바깥 클릭과 Esc로 닫기
+- [x] 채팅방 나가기 확인 모달: 아니요는 닫기, 나가기는 채팅방을 닫고 목록만 남기기
+- [x] 네임스페이스 정하기: `ChatRoomMenu` (`ChatRoomHeader.menu`는 옮긴다)
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [ ] 차단·신고하기: 신고 모달(`design/report-modal`)과 차단 모달이 들어오면 신고·차단 선택 시트를 연다 (후속 작업)
+- [ ] 채팅방 나가기 API 연결 (후속 작업)
