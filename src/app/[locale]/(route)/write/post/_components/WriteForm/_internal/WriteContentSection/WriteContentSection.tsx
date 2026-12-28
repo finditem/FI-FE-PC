@@ -33,7 +33,7 @@ const WriteContentSection = () => {
           aria-required="true"
           aria-describedby="write-content-guide"
           {...register("content")}
-          className="size-full resize-none rounded-[10px] bg-[transparent] px-6 py-5 text-h3-medium text-neutral-normal-enteredSelected outline-none"
+          className="size-full resize-none rounded-[10px] bg-[transparent] px-6 py-5 text-h3-medium text-neutral-normal-enteredSelected caret-flatGray-600 outline-none"
         />
         {/* 입력하면 가려도 DOM에 남겨 둔다. `aria-describedby`는 숨긴 요소의 글자도 읽어 작성 가이드를 계속 안내한다. */}
         <div

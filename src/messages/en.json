@@ -598,6 +598,7 @@
     "imageGuide": "You can attach up to 5 images, 10MB max each. (jpg, jpeg, png)",
     "categoryLabel": "Category",
     "categoryPlaceholder": "Select a category.",
+    "categoryPanelTitle": "Select a category",
     "category": {
       "ELECTRONICS": "Electronics",
       "WALLET": "Wallet",
@@ -617,5 +618,30 @@
     "locationLabel": "Location",
     "locationPlaceholder": "Register a location.",
     "submit": "Post"
+  },
+  "DatePickerModal": {
+    "monthTitle": "{month} {year}",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "weekdaysShort": ["S", "M", "T", "W", "T", "F", "S"],
+    "gridLabel": "Date picker calendar",
+    "dayLabel": "{month}/{day}/{year}",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "monthWheelLabel": "Select month",
+    "cancel": "Cancel",
+    "confirm": "Done"
   }
 }
