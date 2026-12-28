@@ -48,6 +48,7 @@ export const iconImports = {
   EmptyPostSearch: () => import("@/assets/empty-post-search.svg"),
   AlertBell: () => import("@/assets/alert-bell.svg"),
   ChatListEmpty: () => import("@/assets/chat-list-empty.svg"),
+  ChatSelectEmpty: () => import("@/assets/chat-select-empty.svg"),
   DetailPolice24: () => import("@/assets/detail-police24.svg"),
   Phone: () => import("@/assets/phone.svg"),
   LogoCharacterOutlined: () => import("@/assets/logo-character-outlined.svg"),

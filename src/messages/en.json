@@ -621,6 +621,31 @@
     "locationPlaceholder": "Register a location.",
     "submit": "Post"
   },
+  "ChatLayout": {
+    "title": "Chats",
+    "description": "Check your ongoing chats on finditem."
+  },
+  "ChatListPanel": {
+    "title": "Chats",
+    "region": "Select area",
+    "sort": "Sort",
+    "sortLatest": "Latest",
+    "type": "Found/Lost",
+    "listLabel": "Chat rooms"
+  },
+  "ChatListItem": {
+    "withdrawnUser": "Deleted user",
+    "imageMessage": "Photo",
+    "unreadLabel": "Unread messages",
+    "now": "Just now",
+    "minutesAgo": "{count}m ago",
+    "hoursAgo": "{count}h ago",
+    "daysAgo": "{count}d ago"
+  },
+  "ChatRoomEmpty": {
+    "title": "Select a chat to start",
+    "description": "Choose a chat from the list on the left\nto see the conversation."
+  },
   "DatePickerModal": {
     "monthTitle": "{month} {year}",
     "months": [
