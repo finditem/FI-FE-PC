@@ -385,16 +385,18 @@
     "foundWarningTitle": "Please check before writing a post!",
     "foundWarningContent": "Before posting a found item,\nplease report it to the police first."
   },
-  "ListFilterModal": {
-    "title": "Filter",
+  "FilterModal": {
     "close": "Close filter",
+    "region": "Region",
     "regionLabel": "Search region",
     "regionPlaceholder": "Enter a region name.",
     "removeRegion": "Remove the {region} region filter",
     "reset": "Reset filters",
-    "apply": "Apply",
+    "apply": "Apply"
+  },
+  "ListFilterModal": {
+    "title": "Filter",
     "field": {
-      "region": "Region",
       "category": "Category",
       "findStatus": "Found status",
       "sort": "Sort"
