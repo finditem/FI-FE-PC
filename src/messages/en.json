@@ -161,6 +161,16 @@
     "cancel": "Cancel",
     "confirm": "Confirm"
   },
+  "ContentShareModal": {
+    "title": "Share this post",
+    "close": "Close",
+    "copySuccess": "Link copied to clipboard.",
+    "copyError": "Couldn't copy the link.",
+    "kakaoWebViewButton": "View on web",
+    "kakaoLabel": "KakaoTalk",
+    "nativeLabel": "Share",
+    "copyLabel": "Copy link"
+  },
   "TermsAgreement": {
     "defaultTitle": "Sign up",
     "descriptionLine1": "Please review and agree to",
