@@ -171,6 +171,27 @@
     "nativeLabel": "공유하기",
     "copyLabel": "링크 복사"
   },
+  "ReportModal": {
+    "title": "신고하기",
+    "close": "닫기",
+    "reasonLabel": "신고 사유",
+    "reasonPlaceholder": "신고 사유를 선택해 주세요.",
+    "detailsLabel": "신고 내용 (선택)",
+    "detailsPlaceholder": "신고 사유를 입력해주세요.",
+    "cancel": "취소",
+    "submit": "차단 및 신고하기",
+    "submitSuccess": "신고가 접수되었어요",
+    "submitError": "신고에 실패했습니다."
+  },
+  "ReportReasons": {
+    "IRRELEVANT_CONTENT": "실제 분실/발견한 물건이 아닌 내용이에요.",
+    "DUPLICATE": "동일한 내용이 여러 번 올라왔어요.",
+    "SPAM": "분실물과 무관한 홍보성 게시글이에요.",
+    "OFFENSIVE_LANGUAGE": "채팅 또는 댓글에 모욕적 표현이 있어요.",
+    "EXTORTION": "물건 반환을 빌미로 금전 요구가 있어요.",
+    "FALSE_CLAIM": "실제 주인이 아닌 사람이 소유를 주장해요.",
+    "ETC": "위 항목 외의 다른 문제를 신고해요."
+  },
   "TermsAgreement": {
     "defaultTitle": "회원가입",
     "descriptionLine1": "서비스 이용을 위해",
