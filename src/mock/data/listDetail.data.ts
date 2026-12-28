@@ -33,9 +33,10 @@ export const MOCK_LIST_DETAIL_POST = {
 
 /**
  * 게시글 상세 화면을 보는 사용자의 mock 상태. 로그인 상태와 즐겨찾기 API를 옮기기 전까지 즐겨찾기 흐름을 확인하는 데 쓴다.
- * `isLoggedIn`을 `false`로 바꾸면 로그인 안내 모달이, `shouldFavoriteFail`을 `true`로 바꾸면 실패 토스트가 나온다.
+ * `isLoggedIn`을 `false`로 바꾸면 로그인 안내 모달이, `shouldFavoriteFail`, `shouldBlockFail`을 `true`로 바꾸면 즐겨찾기, 작성자 차단 실패 토스트가 나온다.
  */
 export const MOCK_LIST_DETAIL_VIEWER = {
   isLoggedIn: true,
   shouldFavoriteFail: false,
+  shouldBlockFail: false,
 };

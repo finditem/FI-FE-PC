@@ -531,7 +531,13 @@
     "favoriteRemoved": "Post removed from bookmarks",
     "favoriteFailed": "Couldn't save the bookmark",
     "reportAuthor": "Report author",
-    "blockAuthor": "Block author"
+    "blockAuthor": "Block author",
+    "blockConfirmTitle": "Block this user?",
+    "blockConfirmDescription": "You won't be able to see their posts or comments anymore.",
+    "blockConfirmCancel": "Cancel",
+    "blockConfirmSubmit": "Block",
+    "blockSuccess": "Blocked the author.",
+    "blockError": "Couldn't block the author."
   },
   "Badge": {
     "label": {

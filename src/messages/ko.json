@@ -531,7 +531,13 @@
     "favoriteRemoved": "게시글을 즐겨찾기 해제했어요",
     "favoriteFailed": "즐겨찾기 저장에 실패했어요",
     "reportAuthor": "작성자 신고하기",
-    "blockAuthor": "작성자 차단하기"
+    "blockAuthor": "작성자 차단하기",
+    "blockConfirmTitle": "해당 유저를 차단하시겠습니까?",
+    "blockConfirmDescription": "차단한 유저의 게시글과 댓글을 볼 수 없게 됩니다.",
+    "blockConfirmCancel": "취소",
+    "blockConfirmSubmit": "차단하기",
+    "blockSuccess": "작성자를 차단했어요",
+    "blockError": "작성자 차단에 실패했어요"
   },
   "Badge": {
     "label": {
