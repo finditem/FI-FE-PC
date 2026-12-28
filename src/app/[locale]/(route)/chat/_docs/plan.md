@@ -96,3 +96,16 @@ Figma `FNC-036_채팅_상대방이 나간 채팅방_PC` 두 장(21266:63456, 212
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [ ] 채팅방 API를 옮길 때 나감·탈퇴 여부를 응답 값으로 바꾼다 (후속 작업)
+
+## 사진 고르기 (PC)
+
+Figma `FNC-036_채팅_사진 전송 (OS 이미지 업로드)_PC`(21242:214537), `(선택중)_PC`(21242:215768)를 기준으로 한다. 첫 시안의 사진 보관함·사진 찍기·파일 선택 메뉴는 휴대폰 OS 메뉴라, PC에서는 브라우저 파일 선택 창을 연다.
+
+- [x] `_constants/CHAT_CONST`: 한 번에 고를 수 있는 사진 수(5장)
+- [x] `ChatInput/_internal/ChatImageTray`: '사진 N / 5', 모두 지우기, 100px 썸네일(번호 원으로 보낼 사진 표시), 사진 추가 칸
+- [x] `_components/ChatInput`: 사진 버튼으로 파일 선택 창을 열고, 고른 사진을 펼치고, 전송 버튼을 '사진 N장 전송'으로 바꾼다. 5장을 넘거나 사진이 아닌 파일은 붙이지 않고 경고 토스트를 띄운다
+- [x] 네임스페이스 정하기: `ChatImageTray`, 전송 문구와 경고는 `ChatInput`
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [ ] 사진 전송 API 연결 (후속 작업)

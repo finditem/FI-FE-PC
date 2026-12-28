@@ -710,7 +710,16 @@
     "messageLabel": "메시지 입력",
     "placeholder": "메세지 보내기",
     "placeholderWithdrawn": "탈퇴한 사용자에게 메시지를 보낼 수 없어요.",
-    "send": "보내기"
+    "send": "보내기",
+    "imageLimit": "사진은 최대 {max}장까지 보낼 수 있어요.",
+    "sendImages": "사진 {count}장 전송"
+  },
+  "ChatImageTray": {
+    "title": "사진",
+    "count": "{selected} / {max}",
+    "clearAll": "모두 지우기",
+    "imageLabel": "{index}번째 사진",
+    "add": "사진 추가"
   },
   "ChatMessageList": {
     "label": "메시지 목록",
