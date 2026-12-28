@@ -19,9 +19,9 @@ interface DatePickerModalProps {
   onClose: () => void;
 }
 
-/** 화살표를 감싸는 정사각 버튼 크기입니다. 아이콘보다 커서 누르는 영역을 넓힙니다. */
+/** 이전·다음 달 화살표 버튼. 켜져 있으면 초록, 더 갈 수 없으면 회색이다. */
 const ARROW_BUTTON_STYLE =
-  "size-9 text-brand-normal-default flex-center disabled:text-neutral-normal-placeholder";
+  "size-9 text-glassGreen-500 flex-center disabled:cursor-not-allowed disabled:text-layout-body-default";
 
 /**
  * 글쓰기 폼 날짜 선택칸을 누르면 열리는 달력 모달입니다. FI-FE `DatePickerModal`을 따릅니다.
@@ -31,7 +31,8 @@ const ARROW_BUTTON_STYLE =
  * - 오늘 이후의 날짜는 고를 수 없고, 하한은 `WRITE_DATE_MIN_YEAR`년 1월입니다.
  * - FI-FE는 날짜를 누르면 바로 닫지만, PC는 Figma `popup_cal(desktop)`대로 아래 취소·선택완료 버튼이 있습니다.
  *   고른 날짜는 선택완료를 누르기 전까지 모달 안에서만 바뀌고, 취소·배경 클릭·Esc 키로 닫으면 버립니다.
- * - PC는 Figma (11/23) 메모대로 연·월 제목이 FI-FE(18px)보다 큰 20px입니다.
+ * - 크기와 색은 PC Figma `popup_cal(desktop)` Variant2를 따릅니다. (11/23) 메모대로 연·월 제목은 20px입니다.
+ * - Figma 제목 옆에는 화살표가 없어 아이콘 없이 그리지만, FI-FE처럼 제목을 누르면 휠이 열립니다.
  * - `document.body`에 포털로 그립니다. 열릴 때만 그리도록 부모에서 조건부로 렌더링해, 서버 렌더링 중에 포털을 만들지 않습니다.
  *
  * @author suhyeon
@@ -73,9 +74,9 @@ const DatePickerModal = ({ selectedDate, onSelect, onClose }: DatePickerModalPro
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="flex w-fit flex-col gap-6 rounded-[12px] bg-white p-5"
+        className="flex w-[390px] flex-col gap-6 rounded-[12px] bg-white p-8"
       >
-        <div className={cn("flex w-[316px] flex-col", isWheelOpen ? "gap-[14px]" : "gap-1")}>
+        <div className={cn("flex flex-col", isWheelOpen ? "gap-[14px]" : "gap-1")}>
           <div className="flex items-center justify-between">
             <button
               id={titleId}
@@ -83,19 +84,12 @@ const DatePickerModal = ({ selectedDate, onSelect, onClose }: DatePickerModalPro
               onClick={() => setIsWheelOpen((prev) => !prev)}
               aria-expanded={isWheelOpen}
               className={cn(
-                "flex items-center text-[20px] font-semibold leading-[1.4]",
+                "text-[20px] font-semibold leading-6",
                 // 휠이 열리면 제목이 초록으로 바뀐다. (FI-FE 13385:146077의 [Fg]/Brand/Normal/Default #0aa874)
                 isWheelOpen ? "text-flatGreen-500" : "text-labelsVibrant-primary"
               )}
             >
               {t("monthTitle", { year: view.year, month: monthLabels[view.month - 1] })}
-              <span className="size-9 flex-center">
-                <Icon
-                  name={isWheelOpen ? "ArrowDown" : "ArrowRightSmall"}
-                  size={24}
-                  className="text-brand-normal-default"
-                />
-              </span>
             </button>
 
             {!isWheelOpen && (
@@ -107,7 +101,7 @@ const DatePickerModal = ({ selectedDate, onSelect, onClose }: DatePickerModalPro
                   aria-label={t("prevMonth")}
                   className={ARROW_BUTTON_STYLE}
                 >
-                  <Icon name="ArrowLeftSmall" size={32} />
+                  <Icon name="ChevronDown" size={32} className="rotate-90" />
                 </button>
                 <button
                   type="button"
@@ -116,7 +110,7 @@ const DatePickerModal = ({ selectedDate, onSelect, onClose }: DatePickerModalPro
                   aria-label={t("nextMonth")}
                   className={ARROW_BUTTON_STYLE}
                 >
-                  <Icon name="ArrowRightSmall" size={32} />
+                  <Icon name="ChevronDown" size={32} className="-rotate-90" />
                 </button>
               </span>
             )}

@@ -17,8 +17,8 @@ interface CalendarGridProps {
   onSelectDate: (date: Date) => void;
 }
 
-/** 요일 줄과 날짜 줄이 함께 쓰는 7열 그리드. PC는 칸 사이 간격이 FI-FE(4px)보다 넓은 6px이다. */
-const ROW_STYLE = "grid grid-cols-7 gap-1.5";
+/** 요일 줄과 날짜 줄이 함께 쓰는 7열 그리드. PC Figma는 326px 안에 칸 사이를 8px씩 띄운다. */
+const ROW_STYLE = "grid grid-cols-7 gap-x-2";
 
 const isSameDay = (a: Date, b: Date) =>
   a.getFullYear() === b.getFullYear() &&
@@ -30,7 +30,8 @@ const isSameDay = (a: Date, b: Date) =>
  *
  * @remarks
  * - 앞뒤 달의 날짜와 `maxDate` 이후의 날짜는 흐리게 표시하고 `disabled`로 클릭을 막습니다.
- * - PC는 Figma (11/23) 메모대로 날짜·요일 글자가 FI-FE(14px)보다 큰 16px이고, 칸 간격이 4px에서 6px로 넓습니다.
+ * - 크기와 색은 PC Figma `popup_cal(desktop)` Variant2를 따릅니다. (11/23) 메모대로 날짜·요일은 16px, 줄 간격은 6px입니다.
+ * - 그 달이 걸친 주만 그려 4~6줄이 됩니다. Figma가 5줄로 그려져 있어 FI-FE처럼 6줄로 고정하지 않습니다.
  *
  * @author suhyeon
  *
@@ -52,7 +53,7 @@ const CalendarGrid = ({ year, month, selectedDate, maxDate, onSelectDate }: Cale
             // 영어 요일 약자는 T, S가 겹쳐 순서로 key를 만든다.
             key={index}
             role="columnheader"
-            className="size-10 text-body1-semibold text-labelsVibrant-secondary flex-center"
+            className="h-10 text-body1-medium text-labelsVibrant-tertiary flex-center"
           >
             {weekday}
           </span>
@@ -79,13 +80,14 @@ const CalendarGrid = ({ year, month, selectedDate, maxDate, onSelectDate }: Cale
                   })}
                   onClick={() => onSelectDate(date)}
                   className={cn(
-                    "size-10 rounded-[10px] transition-colors flex-center",
-                    isDisabled && "cursor-not-allowed",
-                    isSelected
-                      ? "text-body1-semibold text-brand-strongUseThis-default bg-fill-brand-subtle-default"
+                    "h-10 w-full rounded-[10px] transition-colors flex-center",
+                    isDisabled
+                      ? "cursor-not-allowed text-body1-medium text-labelsVibrant-tertiary"
                       : cn(
-                          "text-body1-medium",
-                          isDisabled ? "text-labelsVibrant-secondary" : "text-layout-header-default"
+                          "text-body1-semibold",
+                          isSelected
+                            ? "text-brand-strongUseThis-default bg-fill-brand-subtle-default"
+                            : "text-layout-header-default"
                         )
                   )}
                 >

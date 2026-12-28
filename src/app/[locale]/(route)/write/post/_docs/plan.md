@@ -25,12 +25,12 @@
 - [x] 목록 밖 클릭과 Esc로 닫기
 - [x] 번역: `WriteForm.categoryPanelTitle`을 ko, en에 추가
 
-## 날짜 선택 달력 (FI-FE `DatePickerModal` 기준, PC는 Figma (11/23) 메모와 `popup_cal(desktop)` 버튼)
+## 날짜 선택 달력 (FI-FE `DatePickerModal` 구조, 크기와 색은 PC Figma `popup_cal(desktop)` Variant2)
 
-- [x] FI-FE와 같은 6주 그리드 `buildCalendarWeeks` 유틸 추가
-- [x] `CalendarGrid`: 날짜·요일 16px, 칸 간격 6px로 옮기기
+- [x] 그 달이 걸친 주만 돌려주는 `buildCalendarWeeks` 유틸 추가
+- [x] `CalendarGrid`: Figma대로 날짜·요일 16px, 줄 간격 6px, 칸 간격 8px
 - [x] `MonthWheel`: 공통 `DateWheel`로 연·월 휠 옮기기 (`DateWheel`은 `design/common-date-wheel` 브랜치)
-- [x] `DatePickerModal`: 제목 20px, 제목을 누르면 휠로 전환, 아래 취소·선택완료 버튼
+- [x] `DatePickerModal`: Figma대로 390px 카드, 제목 20px, 초록·회색 화살표, 아래 취소·선택완료 버튼, 제목을 누르면 휠로 전환
 - [x] 날짜 선택칸을 누르면 모달을 열고, 선택완료로 고른 날짜를 `date`에 넣기
 - [x] 번역: FI-FE와 같은 `DatePickerModal` 네임스페이스를 ko, en에 추가
 
