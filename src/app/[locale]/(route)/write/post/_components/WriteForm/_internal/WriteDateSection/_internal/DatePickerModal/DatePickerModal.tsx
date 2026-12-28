@@ -138,11 +138,11 @@ const DatePickerModal = ({ selectedDate, onSelect, onClose }: DatePickerModalPro
         {!isWheelOpen && (
           // 공통 Button의 좌우 padding이 flex 기준 너비에 더해지므로, 2열 grid로 두 버튼 너비를 똑같이 맞춘다.
           <div className="grid grid-cols-2 gap-2">
-            {/* TODO(수현): Figma 취소 버튼의 호버 변형(142:2175) 값을 확인하면 hover·active 색을 맞춘다. */}
+            {/* Figma 호버 변형(142:2175)은 바탕은 그대로 두고 글자만 검정으로 바꾼다. */}
             <Button
               ignoreBase
               onClick={onClose}
-              className="h-12 rounded-[10px] text-body1-semibold text-neutral-normal-default transition-colors duration-150 bg-fill-neutral-subtle-default flex-center hover:bg-fill-neutral-subtle-hover active:bg-fill-neutral-subtle-pressed"
+              className="h-12 rounded-[10px] text-body1-semibold text-neutral-normal-default transition-colors duration-150 bg-fill-neutral-subtle-default flex-center hover:text-neutral-normal-hover"
             >
               {t("cancel")}
             </Button>
