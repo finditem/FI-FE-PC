@@ -64,5 +64,21 @@ Figma `FNC-036_채팅_메시지, 상태, 시간 표시 영역 / 분실물_PC`(21
 - [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
-- [ ] 메시지 목록(말풍선, 날짜 구분, 보낸 시각, 번역 버튼) (다음 작업)
+- [x] 메시지 목록(말풍선, 날짜 구분, 보낸 시각, 번역 버튼) (아래 섹션에서 처리)
 - [ ] 더보기 메뉴(신고하기, 채팅방 나가기), 사진 전송, 메시지 전송 소켓 연결 (후속 작업)
+
+## 채팅방 메시지 목록 퍼블리싱 (PC)
+
+Figma `FNC-036_채팅_입력_PC`(21242:188426)를 기준으로 한다. 채팅방 틀(`design/chat-room-layout`)의 메시지 영역에 날짜 구분과 말풍선 목록을 그린다. 메시지 API가 없어 mock으로 그리고, 메시지가 없는 채팅방은 지금처럼 안내를 보여 준다. 구조와 색은 FI-FE `ChatRoomMain`(`ChatBox`, `ChatDateDivider`, `ExpandableMessageBubble`)을 따른다.
+
+- [x] `_types/ChatMessage`: FI-FE `ChatMessage`에서 글 메시지에 필요한 값을 옮긴다
+- [x] `src/mock/data/chat.data.ts`: 내 사용자 id와 시안의 메시지 7개(1번 채팅방)
+- [x] `_utils/getChatDateParts`, `_utils/formatChatTime`: 날짜 구분(`2025. 10. 07 화요일`)과 보낸 시각(`10:10`)
+- [x] `_components/ChatMessageList`: 날이 바뀔 때마다 날짜 구분을 넣고, 메시지 사이 16px 간격으로 쌓는다. 처음에 가장 아래 메시지가 보이도록 아래부터 쌓는다
+- [x] `ChatMessageList/_internal/ChatMessageItem`: 내 메시지는 오른쪽 초록, 상대 메시지는 왼쪽 흰색 말풍선(최대 360px)과 번역 버튼, 보낸 시각
+- [x] `_components/ChatRoomPanel`, `page.tsx`: 메시지가 있으면 목록을, 없으면 안내를 그린다
+- [x] 네임스페이스 정하기: `ChatMessageList`
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [ ] 메시지 번역, 사진 메시지, 이전 메시지 무한 스크롤, 긴 메시지 접기 (후속 작업)

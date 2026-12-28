@@ -106,3 +106,59 @@ export const MOCK_CHAT_ROOMS = [
     unreadCount: 3,
   },
 ];
+
+/** 채팅방 mock에서 나로 보는 사용자 id. 이 id가 보낸 메시지는 오른쪽 초록 말풍선으로 그린다. */
+export const MOCK_MY_USER_ID = 100;
+
+/**
+ * 채팅방별 메시지 mock 데이터. 메시지 API를 연결하기 전까지 채팅방 화면을 그리는 데 쓴다.
+ * 1번 채팅방은 Figma `FNC-036_채팅_입력_PC` 시안의 메시지 7개를 따르고, 나머지 채팅방은 메시지가 없을 때의 안내를 보여 주도록 비워 둔다.
+ * 시각은 시간대 표기 없이 적어 서버와 브라우저 모두 같은 현지 시각으로 읽는다.
+ */
+export const MOCK_CHAT_MESSAGES: Record<
+  number,
+  { messageId: number; senderId: number; content: string; createdAt: string }[]
+> = {
+  1: [
+    {
+      messageId: 1,
+      senderId: MOCK_MY_USER_ID,
+      content:
+        "안녕하세요! 혹시 올리신 검정색 카드지갑이 오늘 서울 회현동 근처에서 주우신 거 맞을까요?",
+      createdAt: "2025-10-07T10:10:00",
+    },
+    { messageId: 2, senderId: 1, content: "안녕하세요!", createdAt: "2025-10-07T10:11:00" },
+    {
+      messageId: 3,
+      senderId: 1,
+      content:
+        "명동 거리 쪽에서 주웠어요. 안에 카드 여러 장 들어 있고, 앞면에 로고 음각된 거 맞나요?",
+      createdAt: "2025-10-07T10:11:00",
+    },
+    {
+      messageId: 4,
+      senderId: 1,
+      content: "브랜드는 모르겠어요.",
+      createdAt: "2025-10-07T10:11:00",
+    },
+    {
+      messageId: 5,
+      senderId: MOCK_MY_USER_ID,
+      content: "헐 맞아요…! 저는 회현동에서 잃어버린 줄 알고 계속 거기서 찾고 있었어요",
+      createdAt: "2025-10-07T10:10:00",
+    },
+    {
+      messageId: 6,
+      senderId: 1,
+      content:
+        "다행이에요 ㅎㅎ 지갑 안에 신분증이 있어서 경찰서 분실물센터에 맡겨놨어요. 명동파출소로 가시면 찾으실 수 있을 거예요!",
+      createdAt: "2025-10-07T10:11:00",
+    },
+    {
+      messageId: 7,
+      senderId: MOCK_MY_USER_ID,
+      content: "정말 감사드려요.\n덕분에 큰 걱정 덜었어요! 추석 잘 보내시고 복 많이 받으세요 :)",
+      createdAt: "2025-10-07T10:10:00",
+    },
+  ],
+};
