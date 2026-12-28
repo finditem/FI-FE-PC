@@ -27,6 +27,7 @@ export const MOCK_LIST_DETAIL_POST = {
   createdAt: "2026-12-22T10:00:00+09:00",
   viewCount: 24,
   favoriteCount: 12,
+  commentCount: 6,
   isFavorite: false,
 };
 

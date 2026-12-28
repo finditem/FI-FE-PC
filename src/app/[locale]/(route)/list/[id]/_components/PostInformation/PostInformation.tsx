@@ -61,7 +61,7 @@ const PostInformation = ({ post }: { post: ListDetailPost }) => {
                     </span>
                   ))}
                 </div>
-                <PostActions isFavorite={post.isFavorite} />
+                <PostActions post={post} />
               </div>
               <h1 className="text-h1-bold text-layout-header-default">{title}</h1>
             </div>
