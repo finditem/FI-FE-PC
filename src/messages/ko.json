@@ -619,6 +619,14 @@
     "dateLabel": "날짜 선택",
     "locationLabel": "위치 등록",
     "locationPlaceholder": "위치를 등록해 주세요.",
+    "locationPanelTitle": "위치 등록",
+    "locationPanelClose": "위치 등록 창 닫기",
+    "locationSearchLabel": "지역명 검색",
+    "locationSearchPlaceholder": "지역명을 입력해 주세요.",
+    "locationSearchGuide": "동/도로명을 검색해 보세요.",
+    "locationSearchExample": "예) 아차산로 100, 서울 성동구 성수동1가",
+    "locationSearchEmpty": "검색 결과가 없습니다.",
+    "locationResultsLabel": "검색 결과",
     "submit": "작성 완료"
   },
   "ChatLayout": {
