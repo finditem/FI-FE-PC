@@ -722,5 +722,15 @@
     "monthWheelLabel": "월 선택",
     "cancel": "취소",
     "confirm": "선택완료"
+  },
+  "CommentList": {
+    "title": "댓글",
+    "replyCount": "답글 {count}개",
+    "likeCount": "좋아요 {count}",
+    "likeAriaLabel": "댓글 좋아요",
+    "unlikeAriaLabel": "댓글 좋아요 취소",
+    "profileAlt": "{nickname} 프로필 사진",
+    "menuAriaLabel": "댓글 메뉴",
+    "writeReply": "답글 작성"
   }
 }

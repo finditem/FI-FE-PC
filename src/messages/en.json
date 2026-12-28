@@ -722,5 +722,15 @@
     "monthWheelLabel": "Select month",
     "cancel": "Cancel",
     "confirm": "Done"
+  },
+  "CommentList": {
+    "title": "Comments",
+    "replyCount": "{count, plural, one {# reply} other {# replies}}",
+    "likeCount": "Likes {count}",
+    "likeAriaLabel": "Like comment",
+    "unlikeAriaLabel": "Unlike comment",
+    "profileAlt": "{nickname}'s profile picture",
+    "menuAriaLabel": "Comment menu",
+    "writeReply": "Reply"
   }
 }
