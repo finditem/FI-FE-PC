@@ -700,11 +700,16 @@
     "LOST": "Did you find this item?\nReach out to the owner first.",
     "FOUND": "Check whether this is your item.\nSend a message to the finder."
   },
+  "ChatRoomPanel": {
+    "leftNotice": "The other user has left this chat.",
+    "withdrawnNotice": "The other user has deleted their account.",
+    "withdrawnToast": "This user is unknown or has deleted their account."
+  },
   "ChatInput": {
     "attachImage": "Attach photo",
     "messageLabel": "Message",
     "placeholder": "Send a message",
-    "placeholderWithdrawn": "This user has left the service.",
+    "placeholderWithdrawn": "You can't send messages to a deleted user.",
     "send": "Send"
   },
   "ChatMessageList": {
