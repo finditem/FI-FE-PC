@@ -702,7 +702,12 @@
     "leaveTitle": "채팅방을 나가시겠어요?",
     "leaveContent": "나가면 대화 내용이 모두 삭제되고 복구할 수 없어요.",
     "leaveCancel": "아니요",
-    "leaveConfirm": "나가기"
+    "leaveConfirm": "나가기",
+    "markFound": "분실물 찾기 완료",
+    "reviewTitle": "고마운 마음을 후기로 남겨볼까요?",
+    "reviewContent": "물건을 찾는 데 도움을 준 상대방에게 고마웠던 마음을 후기로 남겨주세요.",
+    "reviewLater": "나중에",
+    "reviewWrite": "후기 남기기"
   },
   "ChatRoomIntro": {
     "LOST": "이 분실물을 주우셨나요?\n주인에게 먼저 연락해보세요.",
