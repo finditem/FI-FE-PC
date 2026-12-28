@@ -1,9 +1,10 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Button, Icon } from "@/components/common";
+import { Icon } from "@/components/common";
 import { CHIP_TYPE_STYLE } from "@/components/common/Chip/ChipTypes";
 import { cn } from "@/utils";
 import PostActions from "./_internal/PostActions/PostActions";
+import PostChatButton from "./_internal/PostChatButton/PostChatButton";
 import PostItemDetails from "./_internal/PostItemDetails/PostItemDetails";
 import type { ListDetailPost } from "../../_types/ListDetailPost";
 
@@ -21,7 +22,7 @@ const formatCount = (count: number) =>
  * @remarks
  * - 너비는 560px이고, 위에서부터 칩과 버튼, 제목, 작성자, 본문, 등록 시각과 조회·즐겨찾기 수, 장소·날짜 칸을 둡니다.
  * - 버튼 위 467px 안에서만 세로로 스크롤되고, 아래 끝은 흰색으로 흐려 다음 내용이 있음을 보여 줍니다.
- * - 맨 아래에 채팅하러 가기 버튼을 고정해 둡니다.
+ * - 맨 아래에 채팅하러 가기 버튼을 고정해 둡니다. 누르면 로그인 안내 모달이 열립니다.
  *
  * @param post - 보여 줄 게시글
  *
@@ -118,10 +119,7 @@ const PostInformation = ({ post }: { post: ListDetailPost }) => {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[52px] bg-gradient-to-b from-white/0 to-white opacity-90" />
       </div>
 
-      {/* TODO(수현): 채팅 API를 옮길 때 이 게시글의 채팅방으로 이동하게 한다. */}
-      <Button size="big" className="w-full">
-        {t("startChat")}
-      </Button>
+      <PostChatButton />
     </div>
   );
 };

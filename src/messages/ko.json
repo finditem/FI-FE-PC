@@ -491,7 +491,11 @@
     "foundLocation": "습득장소",
     "lostDate": "분실일",
     "foundDate": "습득일",
-    "startChat": "채팅하러 가기"
+    "startChat": "채팅하러 가기",
+    "loginRequiredTitle": "로그인이 필요한 서비스입니다.",
+    "loginRequiredDescription": "해당 서비스는 로그인 후 이용해 주세요.",
+    "loginRequiredClose": "닫기",
+    "loginRequiredConfirm": "로그인"
   },
   "Badge": {
     "label": {
