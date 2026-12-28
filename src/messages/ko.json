@@ -582,10 +582,6 @@
     "title": "채팅",
     "region": "지역 선택",
     "sort": "정렬",
-<<<<<<< HEAD
-=======
-    "sortLatest": "최신순",
->>>>>>> design/chat-list
     "type": "발견/분실",
     "listLabel": "채팅방 목록"
   },
@@ -601,7 +597,6 @@
   "ChatRoomEmpty": {
     "title": "대화할 채팅을 선택해 주세요",
     "description": "왼쪽 목록에서 채팅을 선택하면\n대화 내용을 확인할 수 있어요."
-<<<<<<< HEAD
   },
   "ChatFilterModal": {
     "title": "필터",
@@ -620,7 +615,5 @@
       "FOUND": "발견",
       "LOST": "분실"
     }
-=======
->>>>>>> design/chat-list
   }
 }
