@@ -103,11 +103,7 @@ const FilterModal = ({
           >
             <Icon name="ArrowRotateRight" size={24} />
           </button>
-          <Button
-            size="big"
-            onClick={onApply}
-            className="flex-1 shadow-[0_0_1px_rgba(0,0,0,0.05),0_4px_4px_rgba(0,0,0,0.08)]"
-          >
+          <Button size="big" onClick={onApply} className="flex-1">
             {t("apply")}
           </Button>
         </div>

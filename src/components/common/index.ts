@@ -44,3 +44,4 @@ export type {
   RecentSearch,
   PlaceSearchResult,
 } from "./PlaceSearchDropdown/PlaceSearchDropdownTypes";
+export { default as DateWheel } from "./DateWheel/DateWheel";

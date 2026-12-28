@@ -456,6 +456,52 @@
     "next": "Next page",
     "page": "Page {page}"
   },
+  "ListDetailLayout": {
+    "title": "Post details"
+  },
+  "PostImageCarousel": {
+    "label": "Post photos",
+    "imageAlt": "Post photo {index} of {total}",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "goTo": "View photo {index}"
+  },
+  "PostInformation": {
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "favoriteAriaLabel": "Bookmark post",
+    "shareAriaLabel": "Share post",
+    "menuAriaLabel": "Post menu",
+    "profileAlt": "{nickname}'s profile photo",
+    "postCount": "{count} posts",
+    "chatCount": "{count} active chats",
+    "registered": "Registered",
+    "viewCount": "{count} views",
+    "favoriteCount": "{count} bookmarks",
+    "lostLocation": "Lost location",
+    "foundLocation": "Found location",
+    "lostDate": "Date lost",
+    "foundDate": "Date found",
+    "startChat": "Start chatting",
+    "loginRequiredTitle": "Login required",
+    "loginRequiredDescription": "Please log in to use this service.",
+    "loginRequiredClose": "Close",
+    "loginRequiredConfirm": "Log in",
+    "favoriteAdded": "Post bookmarked",
+    "favoriteRemoved": "Post removed from bookmarks",
+    "favoriteFailed": "Couldn't save the bookmark"
+  },
   "Badge": {
     "label": {
       "new": "New post",
@@ -554,6 +600,7 @@
     "imageGuide": "You can attach up to 5 images, 10MB max each. (jpg, jpeg, png)",
     "categoryLabel": "Category",
     "categoryPlaceholder": "Select a category.",
+    "categoryPanelTitle": "Select a category",
     "category": {
       "ELECTRONICS": "Electronics",
       "WALLET": "Wallet",
@@ -615,5 +662,30 @@
       "FOUND": "Found",
       "LOST": "Lost"
     }
+  },
+  "DatePickerModal": {
+    "monthTitle": "{month} {year}",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "weekdaysShort": ["S", "M", "T", "W", "T", "F", "S"],
+    "gridLabel": "Date picker calendar",
+    "dayLabel": "{month}/{day}/{year}",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "monthWheelLabel": "Select month",
+    "cancel": "Cancel",
+    "confirm": "Done"
   }
 }
