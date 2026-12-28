@@ -630,7 +630,8 @@
     "region": "Select area",
     "sort": "Sort",
     "type": "Found/Lost",
-    "listLabel": "Chat rooms"
+    "listLabel": "Chat rooms",
+    "loadFailed": "Couldn't load your chats"
   },
   "ChatListItem": {
     "withdrawnUser": "Deleted user",
@@ -640,6 +641,11 @@
     "minutesAgo": "{count}m ago",
     "hoursAgo": "{count}h ago",
     "daysAgo": "{count}d ago"
+  },
+  "ChatListState": {
+    "emptyTitle": "No chats yet",
+    "emptyDescription": "Your chats will appear here once you start one.",
+    "loading": "Loading chats..."
   },
   "ChatRoomEmpty": {
     "title": "Select a chat to start",
