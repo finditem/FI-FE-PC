@@ -582,6 +582,10 @@
     "title": "Chats",
     "region": "Select area",
     "sort": "Sort",
+<<<<<<< HEAD
+=======
+    "sortLatest": "Latest",
+>>>>>>> design/chat-list
     "type": "Found/Lost",
     "listLabel": "Chat rooms"
   },
@@ -597,6 +601,7 @@
   "ChatRoomEmpty": {
     "title": "Select a chat to start",
     "description": "Choose a chat from the list on the left\nto see the conversation."
+<<<<<<< HEAD
   },
   "ChatFilterModal": {
     "title": "Filter",
@@ -615,5 +620,7 @@
       "FOUND": "Found",
       "LOST": "Lost"
     }
+=======
+>>>>>>> design/chat-list
   }
 }
