@@ -240,6 +240,12 @@
       "ETC": "기타"
     }
   },
+  "GuestLoginModal": {
+    "title": "로그인이 필요한 서비스입니다.",
+    "description": "해당 서비스는 로그인 후 이용해 주세요.",
+    "close": "닫기",
+    "login": "로그인"
+  },
   "HomeItemCard": {
     "thumbnailAlt": "{title} 사진",
     "postType": {
