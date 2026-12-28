@@ -78,7 +78,8 @@ const ReportReasonSelect = ({ value, onChange }: ReportReasonSelectProps) => {
                   setIsOpen(false);
                 }}
                 labelClassName={cn(
-                  "h-[60px] w-full gap-3 rounded-[10px] px-[18px] text-body1-medium text-neutral-strong-default",
+                  // 시안의 첫 사유가 칸에 꼭 맞아(261px) 오른쪽 여백을 왼쪽(18px)보다 줄여야 한 줄에 들어간다.
+                  "h-[60px] w-full gap-3 rounded-[10px] pl-[18px] pr-3 text-body1-medium text-neutral-strong-default",
                   value === reason && "bg-fill-neutral-subtle-default"
                 )}
               />
