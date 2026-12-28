@@ -44,7 +44,21 @@ Figma `FNC-029_게시글_상세조회_타인 더보기_PC`를 기준으로 한�
 - [x] 비로그인이면 메뉴를 고른 뒤 로그인 안내 모달(`FNC-063_공통_로그인안내_신고_PC`)
 - [x] 신고 모달(`FNC-046_신고차단_신고`·`신고 사유`·`신고 접수`) 연결 (공통 `ReportModal`, design/report-modal 브랜치)
 - [x] 차단 확인 모달(`FNC-047_신고차단_차단`·`차단성공`·`차단실패`) 연결 (`BlockAuthorModal`, mock 요청)
-- [ ] 내 게시글 더보기 메뉴(수정·삭제·찾음 상태 변경)
+- [x] 내 게시글 더보기 메뉴(수정·삭제·찾음 상태 변경) - 아래 항목으로 나눔
+
+## 내 게시글 더보기 메뉴 (mock)
+
+Figma `FNC-026_게시글_수정_내페이지 더보기_PC`, `FNC-027_게시글_삭제_더보기·삭제·삭제_완료·삭제_실패_PC`, `FNC-028_게시글_찾음상태변경_더보기·완료_PC`를 기준으로 한다. 수정 화면과 수정 횟수 제한(`FNC-026_게시글_수정 횟수 제한_PC`)은 글쓰기 라우트 작업이라 여기서는 메뉴까지만 둔다. 내 글 여부는 `MOCK_LIST_DETAIL_VIEWER.isMine`으로 나눈다.
+
+- [x] `PostMoreMenu`가 메뉴 항목을 받도록 바꿔 타인·내 게시글 메뉴에서 함께 사용
+- [x] 게시글 타입과 mock에 `postStatus`, `isMine`, `shouldDeleteFail`, `shouldStatusChangeFail` 추가
+- [x] 내 게시글이면 게시글 수정하기·삭제하기·찾았음(분실·발견) 상태로 변경 메뉴
+- [x] 삭제 확인 모달(`DeletePostModal`): 성공하면 목록으로 이동해 완료 토스트, 실패하면 실패 토스트
+- [x] 찾음 상태 변경 `useChangePostStatus` 훅: mock 요청 후 성공·실패 토스트, 성공하면 칩을 `되찾음`으로 바꾸고 메뉴 문구 전환
+- [x] 네임스페이스는 기존 `PostInformation`에 키 추가
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 로컬 실행해 통과 확인
+- [ ] 게시글 수정하기를 누르면 수정 화면으로 이동 (글쓰기 라우트에 수정 화면이 생긴 뒤)
 
 ### 후속 작업
 

@@ -539,7 +539,22 @@
     "blockConfirmCancel": "Cancel",
     "blockConfirmSubmit": "Block",
     "blockSuccess": "Blocked the author.",
-    "blockError": "Couldn't block the author."
+    "blockError": "Couldn't block the author.",
+    "foundStatus": "Recovered",
+    "editPost": "Edit post",
+    "deletePost": "Delete post",
+    "changeToFound": "Mark as found",
+    "changeToSearching": "Mark as searching",
+    "changeToFoundSuccess": "Changed the post's status to Found.",
+    "changeToSearchingSuccess": "Marked as searching.",
+    "changeToFoundError": "Couldn't change the post's status to Found.",
+    "changeToSearchingError": "Couldn't change the post's status to Searching.",
+    "deleteConfirmTitle": "Are you sure you want to delete this?",
+    "deleteConfirmDescription": "This can't be undone once the post is deleted.",
+    "deleteConfirmCancel": "Cancel",
+    "deleteConfirmSubmit": "Delete",
+    "deleteSuccess": "Post deleted.",
+    "deleteError": "Couldn't delete the post."
   },
   "Badge": {
     "label": {

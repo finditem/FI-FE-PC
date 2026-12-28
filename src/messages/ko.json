@@ -539,7 +539,22 @@
     "blockConfirmCancel": "취소",
     "blockConfirmSubmit": "차단하기",
     "blockSuccess": "작성자를 차단했어요",
-    "blockError": "작성자 차단에 실패했어요"
+    "blockError": "작성자 차단에 실패했어요",
+    "foundStatus": "되찾음",
+    "editPost": "게시글 수정하기",
+    "deletePost": "게시글 삭제하기",
+    "changeToFound": "찾았음 상태로 변경",
+    "changeToSearching": "{postType, select, LOST {분실} other {발견}} 상태로 변경",
+    "changeToFoundSuccess": "게시글을 찾았어요 상태로 변경했어요",
+    "changeToSearchingSuccess": "게시글을 찾아요 상태로 변경했어요",
+    "changeToFoundError": "게시글을 찾았어요 상태로 변경하지 못했어요",
+    "changeToSearchingError": "게시글을 찾아요 상태로 변경하지 못했어요",
+    "deleteConfirmTitle": "정말로 삭제하시겠습니까?",
+    "deleteConfirmDescription": "게시글 삭제 후에는 취소가 불가능합니다.",
+    "deleteConfirmCancel": "취소",
+    "deleteConfirmSubmit": "삭제하기",
+    "deleteSuccess": "게시글 삭제가 완료되었어요",
+    "deleteError": "게시글 삭제에 실패했어요"
   },
   "Badge": {
     "label": {
