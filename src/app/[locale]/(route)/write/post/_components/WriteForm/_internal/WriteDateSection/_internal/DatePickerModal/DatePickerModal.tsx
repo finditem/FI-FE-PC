@@ -146,11 +146,7 @@ const DatePickerModal = ({ selectedDate, onSelect, onClose }: DatePickerModalPro
             >
               {t("cancel")}
             </Button>
-            <Button
-              size="big"
-              onClick={() => onSelect(selected)}
-              className="shadow-[0_0_1px_rgba(0,0,0,0.05),0_4px_4px_rgba(0,0,0,0.08)]"
-            >
+            <Button size="big" onClick={() => onSelect(selected)}>
               {t("confirm")}
             </Button>
           </div>
