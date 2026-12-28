@@ -132,7 +132,7 @@ const ReportModal = ({ isOpen, onClose, targetType, targetId }: ReportModalProps
             />
           </div>
 
-          <div className="flex gap-[15px] px-7 pb-6 pt-4">
+          <div className="flex gap-[15px] px-7 pb-6 pt-8">
             {/* 시안의 취소 버튼은 테두리 없는 회색 바탕이라 공통 Button 변형에 없어 ConfirmModal과 같은 클래스로 그린다. */}
             <Button
               ignoreBase
