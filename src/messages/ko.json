@@ -495,7 +495,10 @@
     "loginRequiredTitle": "로그인이 필요한 서비스입니다.",
     "loginRequiredDescription": "해당 서비스는 로그인 후 이용해 주세요.",
     "loginRequiredClose": "닫기",
-    "loginRequiredConfirm": "로그인"
+    "loginRequiredConfirm": "로그인",
+    "favoriteAdded": "게시글을 즐겨찾기했어요",
+    "favoriteRemoved": "게시글을 즐겨찾기 해제했어요",
+    "favoriteFailed": "즐겨찾기 저장에 실패했어요"
   },
   "Badge": {
     "label": {

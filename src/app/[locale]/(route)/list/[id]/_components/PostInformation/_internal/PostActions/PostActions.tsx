@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Bookmark, Icon, KebabMenuButton } from "@/components/common";
+import { useToggleFavorite } from "../../../../_hooks/useToggleFavorite/useToggleFavorite";
+import LoginRequiredModal from "../LoginRequiredModal/LoginRequiredModal";
 
 const ACTION_BUTTON_STYLE = "flex size-[50px] items-center justify-center";
 
@@ -11,7 +13,8 @@ const ACTION_BUTTON_STYLE = "flex size-[50px] items-center justify-center";
  *
  * @remarks
  * - 버튼은 Figma대로 50px 칸 가운데에 24px 아이콘을 두고 2px 간격으로 놓습니다.
- * - 즐겨찾기는 화면 안에서만 켜고 끕니다. 공유와 더보기는 아직 모양만 있습니다.
+ * - 즐겨찾기는 `useToggleFavorite`로 켜고 끄며 결과를 토스트로 알립니다. 로그인하지 않았으면 `LoginRequiredModal`을 띄웁니다.
+ * - 공유와 더보기는 아직 모양만 있습니다.
  *
  * @param isFavorite - 처음 즐겨찾기 상태
  *
@@ -22,17 +25,21 @@ const ACTION_BUTTON_STYLE = "flex size-[50px] items-center justify-center";
  * <PostActions isFavorite={post.isFavorite} />
  * ```
  */
-const PostActions = ({ isFavorite }: { isFavorite: boolean }) => {
+const PostActions = ({ isFavorite: initialIsFavorite }: { isFavorite: boolean }) => {
   const t = useTranslations("PostInformation");
-  // TODO(수현): 게시글 즐겨찾기 API를 옮길 때 서버 상태로 바꾼다.
-  const [isBookmarked, setIsBookmarked] = useState(isFavorite);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const { isFavorite, isPending, toggleFavorite } = useToggleFavorite({
+    initialIsFavorite,
+    onLoginRequired: () => setIsLoginModalOpen(true),
+  });
 
   return (
     <div className="flex gap-0.5">
       <Bookmark
-        isActive={isBookmarked}
+        isActive={isFavorite}
         ariaLabel={t("favoriteAriaLabel")}
-        onClick={() => setIsBookmarked((prev) => !prev)}
+        disabled={isPending}
+        onClick={toggleFavorite}
         className={ACTION_BUTTON_STYLE}
       />
       {/* TODO(수현): 공유하기와 더보기 메뉴(수정·삭제·신고)를 옮길 때 동작을 붙인다. */}
@@ -40,6 +47,8 @@ const PostActions = ({ isFavorite }: { isFavorite: boolean }) => {
         <Icon name="Share" size={24} />
       </button>
       <KebabMenuButton ariaLabel={t("menuAriaLabel")} className={ACTION_BUTTON_STYLE} />
+
+      <LoginRequiredModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
     </div>
   );
 };
