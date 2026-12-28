@@ -101,7 +101,7 @@ const ChatInput = ({ isDisabled = false }: { isDisabled?: boolean }) => {
         className={cn(
           ROUND_BUTTON_CLASS_NAME,
           "transition-colors enabled:hover:bg-fill-brand-normal-hover enabled:active:bg-fill-brand-normal-pressed",
-          isDisabled ? "bg-flatGreen-200/90" : "bg-fill-brand-normal-default"
+          isDisabled ? "bg-fill-brand-normal-disabled" : "bg-fill-brand-normal-default"
         )}
       >
         <Icon name="SendArrow" size={20} className="text-white" />
