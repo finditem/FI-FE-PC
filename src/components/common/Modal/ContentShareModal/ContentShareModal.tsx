@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 import { useToast } from "@/context/ToastContext";
 import { MetaDataItemWithLink, ObjectType, ShareId } from "@/types/MetaDataType";
 import { executeShare } from "@/utils";
-import Button from "../Buttons/Button/Button";
-import ModalLayout from "./_internal/ModalLayout/ModalLayout";
+import Button from "../../Buttons/Button/Button";
+import ModalLayout from "../_internal/ModalLayout/ModalLayout";
 
 /** 공유 방식 버튼. 라벨은 `ContentShareModal` 번역 네임스페이스의 `{id}Label` 키다. */
 const SHARE_OPTIONS = [
@@ -20,7 +20,7 @@ const SHARE_OPTIONS = [
  * 게시글·공지를 카카오톡, 기기 공유, 링크 복사로 공유하는 모달입니다. Figma 게시글 상세 공유 시안(`FNC-029_게시글_상세조회_공유_PC`)과 FI-FE `ContentShareModal`을 따릅니다.
  *
  * @remarks
- * - 어두운 배경 위 390px 카드에 제목, 60px 원형 공유 버튼 세 개, 닫기 버튼을 둡니다.
+ * - 어두운 배경 위 모서리 10px, 너비 390px 카드에 제목, 60px 원형 공유 버튼 세 개, 닫기 버튼을 둡니다.
  * - 공유 버튼을 누르면 공유를 실행하고 모달을 닫습니다. 링크 복사 결과 토스트가 어두운 배경에 가리지 않게 하기 위함이며, Figma 공유 성공·실패 시안도 모달이 닫힌 화면입니다.
  * - 카카오톡 공유는 `[locale]/layout.tsx`에서 불러오는 카카오 SDK를 씁니다.
  * - ESC 키와 배경 클릭, 닫기 버튼은 `onClose`를 호출합니다.
@@ -74,6 +74,7 @@ const ContentShareModal = ({ isOpen, onClose, metaData, objectType }: ContentSha
       isOpen={isOpen}
       onClose={onClose}
       labelledBy={titleId}
+      roundedClassName="rounded-[10px]"
       className="w-[390px] gap-12 px-7 py-10"
     >
       <h2 id={titleId} className="text-center text-h3-semibold text-layout-header-default">

@@ -12,6 +12,7 @@ import { useModalBackdrop, useModalLockAndEsc } from "@/hooks";
  * - `document.body`에 포털로 그리며, 서버 렌더링 중에는 `document`가 없으므로 클라이언트에 마운트된 뒤에만 그립니다.
  * - 열려 있는 동안 페이지 스크롤을 막고 ESC 키와 배경 클릭으로 `onClose`를 호출합니다.
  * - 접근성 이름은 `labelledBy`, 설명은 `describedBy`에 각각 제목과 내용 요소의 id를 넘겨 연결합니다.
+ * - 카드 모서리는 기본 8px이고, 시안이 다르면 `roundedClassName`으로 바꿉니다. `cn`이 겹치는 클래스를 정리하지 않으므로 모서리는 `className` 대신 이 prop으로 넘깁니다.
  *
  * @author suhyeon
  */
@@ -25,6 +26,8 @@ interface ModalLayoutProps {
   children: ReactNode;
   /** 모달 카드에 적용할 클래스 */
   className?: string;
+  /** 모달 카드 모서리 클래스 (default: 'rounded-lg') */
+  roundedClassName?: string;
   /** 모달 제목 요소의 id (`aria-labelledby`) */
   labelledBy?: string;
   /** 모달 내용 요소의 id (`aria-describedby`) */
@@ -45,6 +48,7 @@ const ModalLayout = ({
   onClose,
   children,
   className,
+  roundedClassName = "rounded-lg",
   labelledBy,
   describedBy,
 }: ModalLayoutProps) => {
@@ -66,7 +70,7 @@ const ModalLayout = ({
         aria-modal="true"
         aria-labelledby={labelledBy}
         aria-describedby={describedBy}
-        className={cn("flex flex-col overflow-hidden rounded-lg bg-white", className)}
+        className={cn("flex flex-col overflow-hidden bg-white", roundedClassName, className)}
       >
         {children}
       </div>
