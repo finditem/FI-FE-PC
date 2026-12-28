@@ -495,7 +495,10 @@
     "loginRequiredTitle": "Login required",
     "loginRequiredDescription": "Please log in to use this service.",
     "loginRequiredClose": "Close",
-    "loginRequiredConfirm": "Log in"
+    "loginRequiredConfirm": "Log in",
+    "favoriteAdded": "Post bookmarked",
+    "favoriteRemoved": "Post removed from bookmarks",
+    "favoriteFailed": "Couldn't save the bookmark"
   },
   "Badge": {
     "label": {

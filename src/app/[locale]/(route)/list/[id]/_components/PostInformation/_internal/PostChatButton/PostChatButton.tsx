@@ -2,15 +2,14 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Button, ConfirmModal } from "@/components/common";
-import { useRouter } from "@/i18n/navigation";
+import { Button } from "@/components/common";
+import LoginRequiredModal from "../LoginRequiredModal/LoginRequiredModal";
 
 /**
  * 게시글 정보 맨 아래의 채팅하러 가기 버튼입니다.
  *
  * @remarks
- * - 누르면 Figma `FNC-063_공통_로그인안내` 시안대로 로그인이 필요하다는 `ConfirmModal`을 띄웁니다.
- * - 모달의 로그인 버튼은 로그인 화면으로 이동하고, 닫기·배경 클릭·Esc는 모달만 닫습니다.
+ * - 누르면 로그인이 필요하다는 `LoginRequiredModal`을 띄웁니다.
  *
  * @author suhyeon
  *
@@ -21,10 +20,7 @@ import { useRouter } from "@/i18n/navigation";
  */
 const PostChatButton = () => {
   const t = useTranslations("PostInformation");
-  const router = useRouter();
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-
-  const close = () => setIsLoginModalOpen(false);
 
   return (
     <>
@@ -33,16 +29,7 @@ const PostChatButton = () => {
         {t("startChat")}
       </Button>
 
-      <ConfirmModal
-        title={t("loginRequiredTitle")}
-        content={t("loginRequiredDescription")}
-        isOpen={isLoginModalOpen}
-        onClose={close}
-        onCancel={close}
-        onConfirm={() => router.push("/login")}
-        cancelLabel={t("loginRequiredClose")}
-        confirmLabel={t("loginRequiredConfirm")}
-      />
+      <LoginRequiredModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
     </>
   );
 };
