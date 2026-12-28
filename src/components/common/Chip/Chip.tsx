@@ -7,7 +7,7 @@ import type { ChipProps } from "./ChipTypes";
  *
  * @remarks
  * - `type`에 따라 배경색과 글자색이 달라지며, 색 종류는 `ChipType` 주석에 정리되어 있습니다.
- * - `size`는 Medium(높이 24px)과 Small(높이 22px) 두 가지입니다.
+ * - `size`는 Large(높이 28px), Medium(높이 24px), Small(높이 22px) 세 가지입니다. Large는 게시글 상세처럼 글자 14px 칩이 필요한 화면에서 씁니다.
  * - `keyword`는 흰 배경에 테두리가 있는 높이 32px 칩으로, `size`를 무시합니다.
  * - 클릭 동작이 없는 표시용 요소라 `span`으로 그립니다. 버튼이 필요하면 감싸는 쪽에서 처리합니다.
  *
@@ -18,6 +18,7 @@ import type { ChipProps } from "./ChipTypes";
  * @example
  * ```tsx
  * <Chip label="찾는중" type="brandSubtle" />
+ * <Chip label="분실" type="brandSubtle" size="large" />
  * <Chip label="분실" type="lost" size="small" />
  * <Chip label="전자기기" type="neutralStrong" />
  * <Chip label="지갑" type="keyword" />
