@@ -648,6 +648,14 @@
     "dateLabel": "Date",
     "locationLabel": "Location",
     "locationPlaceholder": "Register a location.",
+    "locationPanelTitle": "Register location",
+    "locationPanelClose": "Close location registration",
+    "locationSearchLabel": "Search area",
+    "locationSearchPlaceholder": "Enter an area name.",
+    "locationSearchGuide": "Try searching by neighborhood or street name.",
+    "locationSearchExample": "e.g. 100 Achasan-ro, Seongsu-dong 1-ga, Seongdong-gu, Seoul",
+    "locationSearchEmpty": "No results found.",
+    "locationResultsLabel": "Search results",
     "submit": "Post"
   },
   "ChatLayout": {
