@@ -18,7 +18,7 @@ Figma `FNC-036_채팅_채팅리스트_PC`(21242:185442)를 기준으로 한다. 
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [x] 필터 칩을 누르면 필터 모달(`FNC-036_채팅_필터_PC`)을 연다 (아래 섹션에서 처리)
-- [ ] 채팅 목록 빈 화면, 로딩 중, 불러오기 실패 토스트 (다음 작업)
+- [x] 채팅 목록 빈 화면, 로딩 중, 불러오기 실패 토스트 (아래 섹션에서 처리)
 - [ ] 채팅방을 고르면 오른쪽에 채팅방을 연다 (다음 작업)
 
 ## 지역 필터/정렬 퍼블리싱 (PC)
@@ -35,3 +35,17 @@ Figma `FNC-036_채팅_필터_PC`(21432:179401)의 필터 모달과, 필터를 �
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [ ] 채팅 API를 옮길 때 필터 값을 요청 쿼리로 넘기고, 즐겨찾기·조회 수 정렬을 연결한다
+
+## 채팅 목록 빈 화면, 로딩 중, 불러오기 실패 (PC)
+
+Figma `FNC-036_채팅_채팅목록_빈 화면_PC`(19624:191624), `FNC-036_채팅_채팅목록_로딩중_PC`(21222:55957), `FNC-036_채팅_채팅목록_토스트메시지_PC`(21222:56069)를 기준으로 한다. 세 화면 모두 제목과 필터 칩은 그대로 두고 목록 자리에만 안내를 그리며, 오른쪽은 안내 없이 회색 배경만 둔다. 불러오기에 실패하면 빈 화면과 함께 공통 토스트(error)를 띄운다. API가 없어 `?mock=empty|loading|error` 쿼리로 상태를 바꿔 본다.
+
+- [x] `_components/ChatListState`: 목록 자리의 빈 화면(아이콘, 제목, 설명)과 로딩 중(스피너, 문구). 두 안내 모두 패널 위에서 410px 높이에 가운데가 오도록 같은 틀에 그린다
+- [x] `_components/ChatListPanel`: `isLoading`, `isError`를 받아 목록 대신 안내를 그리고, 실패하면 토스트를 한 번 띄운다
+- [x] `_components/ChatRoomEmpty`: 채팅방이 없거나 불러오는 중이면 안내 없이 회색 배경만 그린다
+- [x] `page.tsx`: `mock` 쿼리로 빈 목록, 로딩 중, 실패 상태를 고른다
+- [x] 네임스페이스 정하기: `ChatListState`, 토스트 문구는 `ChatListPanel.loadFailed`
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [ ] 채팅 목록 API(`useChatList`)를 옮길 때 `mock` 쿼리를 지우고 응답의 로딩·실패 상태를 넘긴다
