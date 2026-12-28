@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Filter } from "@/components";
+import Filter from "../../../Buttons/Filter/Filter";
 import { cn } from "@/utils";
 
 interface FilterOptionGroupProps<T extends string> {
@@ -15,7 +15,7 @@ interface FilterOptionGroupProps<T extends string> {
 }
 
 /**
- * 필터 모달의 한 섹션(카테고리·찾음 여부·정렬)입니다. 제목 아래에 회색 칩을 늘어놓고 하나만 고르게 합니다.
+ * 공통 `FilterModal` 안에 넣는 선택지 섹션(카테고리, 찾음 여부, 정렬 등)입니다. 제목 아래에 회색 칩을 늘어놓고 하나만 고르게 합니다.
  *
  * @remarks
  * - 칩은 공통 `Filter`의 `variant="filled"`, `size="small"`을 씁니다. 고른 칩은 짙은 회색 바탕에 흰 글씨입니다.
