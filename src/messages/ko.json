@@ -385,16 +385,18 @@
     "foundWarningTitle": "게시글 작성 전 확인해 주세요!",
     "foundWarningContent": "발견했어요 게시글 작성 시에는 경찰청에 우선\n신고해 주시고 작성해 주시기 바랍니다."
   },
-  "ListFilterModal": {
-    "title": "필터",
+  "FilterModal": {
     "close": "필터 닫기",
+    "region": "지역",
     "regionLabel": "지역 검색",
     "regionPlaceholder": "지역명을 입력해 주세요.",
     "removeRegion": "{region} 지역 필터 지우기",
     "reset": "필터 초기화",
-    "apply": "적용하기",
+    "apply": "적용하기"
+  },
+  "ListFilterModal": {
+    "title": "필터",
     "field": {
-      "region": "지역",
       "category": "카테고리",
       "findStatus": "찾음 여부",
       "sort": "정렬"
