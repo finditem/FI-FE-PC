@@ -656,7 +656,11 @@
     "locationSearchExample": "e.g. 100 Achasan-ro, Seongsu-dong 1-ga, Seongdong-gu, Seoul",
     "locationSearchEmpty": "No results found.",
     "locationResultsLabel": "Search results",
-    "submit": "Post"
+    "submit": "Post",
+    "noImageConfirmTitle": "Post without\nadding photos?",
+    "noImageConfirmContent": "Adding photos makes it easier to find the item.",
+    "noImageConfirmCancel": "No",
+    "noImageConfirmSubmit": "Post without images"
   },
   "ChatLayout": {
     "title": "Chats",

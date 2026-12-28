@@ -60,9 +60,14 @@
 - [x] 번역: `WriteForm` 네임스페이스에 위치 등록 창 키를 ko, en 동시 추가
 - [x] 번역: `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 
+## 작성 완료 확인 모달과 버튼 테두리 (Figma `FNC-024_게시글_이미지첨부_확인모달_PC`)
+
+- [x] 이미지 없이 작성 완료를 누르면 공통 `ConfirmModal`로 확인 모달 띄우기. "이미지 없이 등록"을 눌러야 등록하고, 아니요·배경 클릭·Esc는 모달만 닫기
+- [x] 작성 완료 버튼에 공통 Button solid와 같은 흰 그라데이션 테두리(`gradient-stroke`)와 shadow2 그림자 넣기
+- [x] 번역: `WriteForm` 네임스페이스에 확인 모달 키를 ko, en 동시 추가
+- [x] 번역: `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+
 ## 후속 작업
 
 - [ ] 위치 검색 API(VWorld) 연동
-- [ ] 이미지 없이 작성 완료를 누르면 확인 모달 띄우기(`FNC-024_게시글_이미지첨부_확인모달_PC`, 게시글 작성 API 연동과 함께)
-- [ ] 작성 완료 버튼 그림자와 테두리 그라데이션 값 확인
 - [ ] 게시글 작성 API 연동
