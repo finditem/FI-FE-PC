@@ -598,6 +598,13 @@
   "WriteForm": {
     "imageButtonLabel": "Attach images ({count}/{max})",
     "imageGuide": "You can attach up to 5 images, 10MB max each. (jpg, jpeg, png)",
+    "imageListLabel": "Attached images",
+    "imageAlt": "Attached image {number}",
+    "imagePrimaryBadge": "Main",
+    "imageDelete": "Delete attached image {number}",
+    "imageUploadSucceeded": "Images added",
+    "imageUploadFailed": "Failed to add images",
+    "imageMaxCountWarning": "You can attach up to {max} images.",
     "categoryLabel": "Category",
     "categoryPlaceholder": "Select a category.",
     "categoryPanelTitle": "Select a category",

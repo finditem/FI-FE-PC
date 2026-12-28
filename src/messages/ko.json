@@ -598,6 +598,13 @@
   "WriteForm": {
     "imageButtonLabel": "이미지 첨부 ({count}/{max})",
     "imageGuide": "최대 10MB, 총 5장의 이미지를 첨부할 수 있습니다. (jpg, jpeg, png)",
+    "imageListLabel": "첨부 이미지 목록",
+    "imageAlt": "첨부 이미지 {number}",
+    "imagePrimaryBadge": "대표",
+    "imageDelete": "첨부 이미지 {number} 삭제",
+    "imageUploadSucceeded": "이미지를 등록했어요",
+    "imageUploadFailed": "이미지 등록에 실패했어요",
+    "imageMaxCountWarning": "이미지는 최대 {max}장만 첨부할 수 있어요.",
     "categoryLabel": "카테고리",
     "categoryPlaceholder": "카테고리를 선택해 주세요.",
     "categoryPanelTitle": "카테고리 선택",
