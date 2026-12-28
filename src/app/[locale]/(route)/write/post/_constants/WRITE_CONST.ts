@@ -1,4 +1,5 @@
 import type { PostType } from "@/components";
+import type { CategoryType } from "@/types/CategoryTypes";
 import type { PostWriteFormValues } from "../_types/PostWriteFormValues";
 
 /**
@@ -33,3 +34,20 @@ export const WRITE_FIELD_BOX_STYLE =
 /** 입력칸 글자색. 값이 있으면 검정, 없으면 안내 문구 회색이다. */
 export const WRITE_VALUE_TEXT_STYLE = "text-neutral-normal-enteredSelected";
 export const WRITE_PLACEHOLDER_TEXT_STYLE = "text-labelsVibrant-secondary";
+
+/**
+ * 카테고리 펼침 목록의 항목 순서와 아이콘. Figma `카테고리 선택` 목록을 따른다.
+ * 아이콘 크기가 Figma에서 32px과 30px로 섞여 있어 항목마다 함께 적는다.
+ */
+export const WRITE_CATEGORY_OPTIONS = [
+  { value: "ELECTRONICS", icon: "CategoryElectronics", iconSize: 32 },
+  { value: "WALLET", icon: "CategoryWallet", iconSize: 30 },
+  { value: "ID_CARD", icon: "CategoryIdCard", iconSize: 32 },
+  { value: "JEWELRY", icon: "CategoryJewelry", iconSize: 30 },
+  { value: "BAG", icon: "CategoryBag", iconSize: 30 },
+  { value: "CARD", icon: "CategoryCard", iconSize: 32 },
+  { value: "ETC", icon: "CategoryEtc", iconSize: 32 },
+] as const satisfies readonly { value: CategoryType; icon: string; iconSize: number }[];
+
+/** 달력에서 고를 수 있는 첫 연도. FI-FE `DatePickerModal`의 `MIN_YEAR`(서비스 오픈 연도)와 같다. */
+export const WRITE_DATE_MIN_YEAR = 2025;

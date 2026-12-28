@@ -1,10 +1,13 @@
+"use client";
+
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { useTranslations } from "next-intl";
-import { Icon, InputSearch } from "@/components";
+import Icon from "../../../Icon/Icon";
+import InputSearch from "../../../Input/InputSearch/InputSearch";
 import { MOCK_LIST_REGION_SUGGESTIONS } from "@/mock/data";
 
 /**
- * 필터 모달의 지역 섹션입니다. 지역명을 입력하면 검색창 아래에 추천 지역이 뜨고, 고른 지역은 검색창 아래 칩으로 보여 줍니다.
+ * 공통 `FilterModal` 안에 넣는 지역 섹션입니다. 지역명을 입력하면 검색창 아래에 추천 지역이 뜨고, 고른 지역은 검색창 아래 칩으로 보여 줍니다.
  *
  * @remarks
  * - 추천 지역 목록은 다음 섹션 위에 겹쳐 뜨고, 지역을 고르면 검색어를 비우고 목록을 닫습니다.
@@ -28,7 +31,7 @@ const FilterRegionSearch = ({
   region: string;
   onChange: (region: string) => void;
 }) => {
-  const t = useTranslations("ListFilterModal");
+  const t = useTranslations("FilterModal");
   const methods = useForm({ defaultValues: { regionKeyword: "" }, mode: "onChange" });
   const keyword = useWatch({ control: methods.control, name: "regionKeyword" });
 
@@ -46,7 +49,7 @@ const FilterRegionSearch = ({
   return (
     <>
       <section className="flex flex-col gap-3">
-        <h3 className="text-body1-semibold text-layout-body-default">{t("field.region")}</h3>
+        <h3 className="text-body1-semibold text-layout-body-default">{t("region")}</h3>
         <div className="relative">
           <FormProvider {...methods}>
             <InputSearch

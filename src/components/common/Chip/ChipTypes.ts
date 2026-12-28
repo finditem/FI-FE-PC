@@ -20,7 +20,7 @@ export type ChipType =
   | "neutralDisabled"
   | "keyword";
 
-export type ChipSize = "medium" | "small";
+export type ChipSize = "large" | "medium" | "small";
 
 export interface ChipProps {
   /** 칩에 표시할 텍스트 */
@@ -48,6 +48,7 @@ export const CHIP_TYPE_STYLE: Record<ChipType, string> = {
 
 // TODO(수현): 확인 필요 - Small 글꼴(11px/600/14px)은 대응하는 타이포 토큰(caption1.5-semibold 등)이 없어 값을 그대로 쓴다.
 export const CHIP_SIZE_STYLE: Record<ChipSize, string> = {
+  large: "h-7 px-3 text-body2-semibold",
   medium: "h-6 px-3 text-caption1-semibold",
   small: "h-[22px] px-2.5 text-[11px] font-semibold leading-[14px]",
 };

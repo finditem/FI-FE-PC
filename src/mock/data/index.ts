@@ -2,4 +2,5 @@
 export * from "./chat.data";
 export * from "./home.data";
 export * from "./list.data";
+export * from "./listDetail.data";
 export * from "./search.data";

@@ -385,16 +385,18 @@
     "foundWarningTitle": "Please check before writing a post!",
     "foundWarningContent": "Before posting a found item,\nplease report it to the police first."
   },
-  "ListFilterModal": {
-    "title": "Filter",
+  "FilterModal": {
     "close": "Close filter",
+    "region": "Region",
     "regionLabel": "Search region",
     "regionPlaceholder": "Enter a region name.",
     "removeRegion": "Remove the {region} region filter",
     "reset": "Reset filters",
-    "apply": "Apply",
+    "apply": "Apply"
+  },
+  "ListFilterModal": {
+    "title": "Filter",
     "field": {
-      "region": "Region",
       "category": "Category",
       "findStatus": "Found status",
       "sort": "Sort"
@@ -453,6 +455,52 @@
     "prev": "Previous page",
     "next": "Next page",
     "page": "Page {page}"
+  },
+  "ListDetailLayout": {
+    "title": "Post details"
+  },
+  "PostImageCarousel": {
+    "label": "Post photos",
+    "imageAlt": "Post photo {index} of {total}",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "goTo": "View photo {index}"
+  },
+  "PostInformation": {
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "favoriteAriaLabel": "Bookmark post",
+    "shareAriaLabel": "Share post",
+    "menuAriaLabel": "Post menu",
+    "profileAlt": "{nickname}'s profile photo",
+    "postCount": "{count} posts",
+    "chatCount": "{count} active chats",
+    "registered": "Registered",
+    "viewCount": "{count} views",
+    "favoriteCount": "{count} bookmarks",
+    "lostLocation": "Lost location",
+    "foundLocation": "Found location",
+    "lostDate": "Date lost",
+    "foundDate": "Date found",
+    "startChat": "Start chatting",
+    "loginRequiredTitle": "Login required",
+    "loginRequiredDescription": "Please log in to use this service.",
+    "loginRequiredClose": "Close",
+    "loginRequiredConfirm": "Log in",
+    "favoriteAdded": "Post bookmarked",
+    "favoriteRemoved": "Post removed from bookmarks",
+    "favoriteFailed": "Couldn't save the bookmark"
   },
   "Badge": {
     "label": {
@@ -552,6 +600,7 @@
     "imageGuide": "You can attach up to 5 images, 10MB max each. (jpg, jpeg, png)",
     "categoryLabel": "Category",
     "categoryPlaceholder": "Select a category.",
+    "categoryPanelTitle": "Select a category",
     "category": {
       "ELECTRONICS": "Electronics",
       "WALLET": "Wallet",
@@ -596,5 +645,30 @@
   "ChatRoomEmpty": {
     "title": "Select a chat to start",
     "description": "Choose a chat from the list on the left\nto see the conversation."
+  },
+  "DatePickerModal": {
+    "monthTitle": "{month} {year}",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "weekdaysShort": ["S", "M", "T", "W", "T", "F", "S"],
+    "gridLabel": "Date picker calendar",
+    "dayLabel": "{month}/{day}/{year}",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "monthWheelLabel": "Select month",
+    "cancel": "Cancel",
+    "confirm": "Done"
   }
 }

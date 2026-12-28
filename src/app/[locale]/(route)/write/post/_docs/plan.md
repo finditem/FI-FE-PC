@@ -18,10 +18,31 @@
 - [x] 번역: `ko.json`, `en.json`에 키 동시 추가
 - [x] 번역: `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 
+## 카테고리 펼침 목록 (Figma `State=Pressed`)
+
+- [x] 항목 순서와 아이콘을 `WRITE_CATEGORY_OPTIONS`로 분리
+- [x] 선택칸을 누르면 아래에 목록을 열고, 고르면 `category`에 넣은 뒤 닫기
+- [x] 목록 밖 클릭과 Esc로 닫기
+- [x] 번역: `WriteForm.categoryPanelTitle`을 ko, en에 추가
+
+## 날짜 선택 달력 (FI-FE `DatePickerModal` 구조, 크기와 색은 PC Figma `popup_cal(desktop)` Variant2)
+
+- [x] 그 달이 걸친 주만 돌려주는 `buildCalendarWeeks` 유틸 추가
+- [x] `CalendarGrid`: Figma대로 날짜·요일 16px, 줄 간격 6px, 칸 간격 8px
+- [x] `MonthWheel`: 공통 `DateWheel`로 연·월 휠 옮기기 (`DateWheel`은 `design/common-date-wheel` 브랜치)
+- [x] `DatePickerModal`: Figma대로 390px 카드, 제목 20px, 초록·회색 화살표, 아래 취소·선택완료 버튼, 제목을 누르면 휠로 전환
+- [x] 날짜 선택칸을 누르면 모달을 열고, 선택완료로 고른 날짜를 `date`에 넣기
+- [x] 번역: FI-FE와 같은 `DatePickerModal` 네임스페이스를 ko, en에 추가
+
+## Figma 상태 변형 점검 (글쓰기, 상세페이지 컴포넌트)
+
+- [x] Hover 변형은 Default와 픽셀이 같아 호버 스타일 없음 확인 (카테고리, 제목, 날짜, 위치)
+- [x] 제목 지우기 버튼을 입력 중(포커스)에만 보이기 (`Focused (Typing)`에 있고 `Pressed`에 없음)
+- [x] 제목·내용 입력 커서 색을 Figma `입력 커서`(#5d5d5d)로 맞추기
+- [x] 달력 취소 버튼 호버(142:2175) 글자색 반영
+
 ## 후속 작업
 
-- [ ] 카테고리 펼침 목록 (Figma `State=Pressed`)
-- [ ] 날짜 선택 달력
 - [ ] 위치 등록 창과 검색 결과 목록
 - [ ] 이미지 첨부와 썸네일 목록
 - [ ] 작성 완료 버튼 그림자와 테두리 그라데이션 값 확인

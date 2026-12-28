@@ -1,3 +1,4 @@
+import { cn } from "@/utils";
 import type { IconName } from "../../Icon/Icon";
 
 type Size = "big" | "medium" | "small";
@@ -51,14 +52,21 @@ export const ICON_SIZE: Record<Size, number> = {
   small: 16,
 };
 
+/** Figma solid 버튼의 그림자(shadow2). 그림자 토큰이 없어 임의 값으로 쓰고, normal·subtle 모두 같다. */
+const SOLID_SHADOW = "shadow-[0_0_2px_rgba(0,0,0,0.05),0_4px_8px_rgba(0,0,0,0.08)]";
+
 export const VARIANT_STYLES = {
   solid: {
-    normal:
-      "gradient-stroke text-brand-subtle-default bg-fill-brand-strong-default hover:bg-fill-brand-strong-hover active:bg-fill-brand-strong-pressed disabled:bg-fill-brand-strong-disabled disabled:text-brand-subtle-disabled",
+    normal: cn(
+      SOLID_SHADOW,
+      "gradient-stroke text-brand-subtle-default bg-fill-brand-strong-default hover:bg-fill-brand-strong-hover active:bg-fill-brand-strong-pressed disabled:bg-fill-brand-strong-disabled disabled:text-brand-subtle-disabled"
+    ),
     // TODO(수현): 리포의 strongUseThis 토큰 값이 Figma와 반대여서(Figma default #00b76e, enteredSelected #009e53) 색 기준으로 매칭해 두었다.
     // 디자인 시스템 개편으로 토큰이 Figma와 맞춰지면 기본 글자를 strongUseThis-default, hover·pressed 글자를 Figma 토큰 이름대로 바꾼다.
-    subtle:
-      "gradient-stroke text-brand-strongUseThis-enteredSelected bg-fill-brand-subtle-default hover:bg-fill-brand-subtle-hover hover:text-brand-strongUseThis-default active:bg-fill-brand-subtle-pressed active:text-brand-strongUseThis-pressed disabled:bg-fill-brand-subtle-disabled disabled:text-brand-normal-disabled",
+    subtle: cn(
+      SOLID_SHADOW,
+      "gradient-stroke text-brand-strongUseThis-enteredSelected bg-fill-brand-subtle-default hover:bg-fill-brand-subtle-hover hover:text-brand-strongUseThis-default active:bg-fill-brand-subtle-pressed active:text-brand-strongUseThis-pressed disabled:bg-fill-brand-subtle-disabled disabled:text-brand-normal-disabled"
+    ),
   },
   outlined: {
     base: "border text-neutral-normal-default border-neutral-normal-default bg-fill-neutral-normal-default hover:text-neutral-normal-hover hover:border-neutral-normal-hover active:bg-fill-neutral-normal-pressed active:text-neutral-normal-pressed active:border-neutral-normal-pressed disabled:bg-fill-neutral-normal-disabled disabled:text-neutral-normal-disabled disabled:border-neutral-normal-disabled",
