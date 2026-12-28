@@ -240,6 +240,12 @@
       "ETC": "Other"
     }
   },
+  "GuestLoginModal": {
+    "title": "Login required",
+    "description": "Please log in to use this service.",
+    "close": "Close",
+    "login": "Log in"
+  },
   "HomeItemCard": {
     "thumbnailAlt": "Photo of {title}",
     "postType": {
