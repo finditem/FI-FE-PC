@@ -534,5 +534,42 @@
       }
     },
     "searchScope": "검색 범위 · 성수동"
+  },
+  "PostWritePage": {
+    "defaultTitle": "게시글 작성",
+    "defaultDescription": "분실하거나 발견한 물건을 게시글로 등록해 주세요.",
+    "LOST": {
+      "title": "분실했어요 글쓰기",
+      "description": "잃어버린 물건을 게시글로 등록하고 주인을 찾아보세요."
+    },
+    "FOUND": {
+      "title": "발견했어요 글쓰기",
+      "description": "발견한 물건을 게시글로 등록하고 주인에게 돌려주세요."
+    }
+  },
+  "WriteForm": {
+    "imageButtonLabel": "이미지 첨부 ({count}/{max})",
+    "imageGuide": "최대 10MB, 총 5장의 이미지를 첨부할 수 있습니다. (jpg, jpeg, png)",
+    "categoryLabel": "카테고리",
+    "categoryPlaceholder": "카테고리를 선택해 주세요.",
+    "category": {
+      "ELECTRONICS": "전자기기",
+      "WALLET": "지갑",
+      "ID_CARD": "신분증",
+      "JEWELRY": "귀금속",
+      "BAG": "가방",
+      "CARD": "카드",
+      "ETC": "기타"
+    },
+    "titleLabel": "제목",
+    "titlePlaceholder": "제목을 입력해 주세요.",
+    "titleClear": "제목 지우기",
+    "contentLabel": "내용",
+    "contentPlaceholder": "내용을 입력해 주세요.",
+    "contentGuide": "분실/발견 날짜, 물건 종류, 물건의 특징 등 유실물 찾기에 도움이 되는 내용을 작성해 주세요.\n저작권과 관련된 내용은 반드시 출처를 표기해야 하며, 의심스러운 글을 작성할 경우 제재 조치를 받을 수 있습니다.",
+    "dateLabel": "날짜 선택",
+    "locationLabel": "위치 등록",
+    "locationPlaceholder": "위치를 등록해 주세요.",
+    "submit": "작성 완료"
   }
 }
