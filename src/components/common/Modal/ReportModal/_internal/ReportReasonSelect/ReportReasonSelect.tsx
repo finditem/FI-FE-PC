@@ -78,7 +78,7 @@ const ReportReasonSelect = ({ value, onChange }: ReportReasonSelectProps) => {
                   setIsOpen(false);
                 }}
                 labelClassName={cn(
-                  "h-[60px] gap-3 rounded-[10px] px-[18px] text-body1-medium text-neutral-strong-default",
+                  "h-[60px] w-full gap-3 rounded-[10px] px-[18px] text-body1-medium text-neutral-strong-default",
                   value === reason && "bg-fill-neutral-subtle-default"
                 )}
               />
