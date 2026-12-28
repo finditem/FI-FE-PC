@@ -733,7 +733,13 @@
       "THU": "Thursday",
       "FRI": "Friday",
       "SAT": "Saturday"
-    }
+    },
+    "sendFailed": "Failed"
+  },
+  "ChatImageGroup": {
+    "imageAlt": "Photo {index}",
+    "retry": "Resend photos",
+    "sending": "Sending photos"
   },
   "ChatFilterModal": {
     "title": "Filter",

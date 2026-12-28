@@ -733,7 +733,13 @@
       "THU": "목요일",
       "FRI": "금요일",
       "SAT": "토요일"
-    }
+    },
+    "sendFailed": "전송실패"
+  },
+  "ChatImageGroup": {
+    "imageAlt": "{index}번째 사진",
+    "retry": "사진 다시 보내기",
+    "sending": "사진을 보내는 중"
   },
   "ChatFilterModal": {
     "title": "필터",
