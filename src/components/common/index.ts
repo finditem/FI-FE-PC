@@ -17,6 +17,7 @@ export { default as ToggleButton } from "./Buttons/ToggleButton/ToggleButton";
 export { default as Filter } from "./Buttons/Filter/Filter";
 export { default as PostFilter } from "./Buttons/PostFilter/PostFilter";
 export { default as ConfirmModal } from "./Modal/ConfirmModal";
+export { default as ContentShareModal } from "./Modal/ContentShareModal";
 export { default as KebabMenu } from "./Buttons/KebabMenu/KebabMenu";
 export type { KebabMenuItem } from "./Buttons/KebabMenu/KebabMenu";
 export { default as SearchBar } from "./SearchBar/SearchBar";

@@ -5,3 +5,4 @@ export type { LoginProvider } from "./lastLoginProvider/lastLoginProvider";
 export { textareaAutoResize } from "./textareaAutoResize/textareaAutoResize";
 export { fileInputHandler } from "./fileInputHandler/fileInputHandler";
 export { textareaSubmitKeyHandler } from "./textareaSubmitKeyHandler/textareaSubmitKeyHandler";
+export { executeShare } from "./executeShare/executeShare";
