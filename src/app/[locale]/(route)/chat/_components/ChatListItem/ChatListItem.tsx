@@ -53,13 +53,16 @@ const ChatListItem = ({ room }: { room: ChatRoom }) => {
         className="flex items-center gap-3 px-10 py-5 outline-none transition-colors hover:bg-flatGray-25 focus-visible:bg-flatGray-25"
       >
         <span className="relative size-[58px] shrink-0" aria-hidden="true">
-          <ListItemImage
-            src={postInfo.thumbnailUrl}
-            alt=""
-            category={postInfo.category}
-            size={50}
-            className="absolute bottom-0 right-0 !rounded"
-          />
+          {/* ListItemImage가 자체 `relative`를 가져 `absolute`를 덮으므로, 감싸는 span으로 오른쪽 아래에 붙인다. */}
+          <span className="absolute bottom-0 right-0">
+            <ListItemImage
+              src={postInfo.thumbnailUrl}
+              alt=""
+              category={postInfo.category}
+              size={50}
+              className="!rounded"
+            />
+          </span>
           <span className="absolute left-0 top-0 size-[26px] overflow-hidden rounded-full outline outline-[1.5px] -outline-offset-[1.5px] outline-white">
             {contactUser.profileImageUrl ? (
               <Image
