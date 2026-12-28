@@ -19,6 +19,8 @@ export interface ChatRoom {
   };
   postInfo: {
     postId: number;
+    /** 채팅방이 걸린 게시글이 분실물인지 발견물인지. 발견/분실 필터에 씁니다. */
+    postType: "LOST" | "FOUND";
     category: CategoryType;
     address: string;
     /** 비어 있으면 카테고리 타일을 보여 줍니다. */

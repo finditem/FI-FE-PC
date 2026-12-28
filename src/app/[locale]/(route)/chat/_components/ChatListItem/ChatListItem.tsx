@@ -91,8 +91,10 @@ const ChatListItem = ({ room }: { room: ChatRoom }) => {
           <span className="flex min-w-0 text-caption1-medium text-layout-body-default">
             <span className="truncate">{postInfo.address}</span>
             {sentAt && lastMessageSentAt && (
+              // 상대 시각은 서버에서 그린 시점과 브라우저에서 다시 그린 시점이 달라 문구가 어긋날 수 있다.
               <time
                 dateTime={lastMessageSentAt}
+                suppressHydrationWarning
                 className="shrink-0 before:mx-1 before:content-['·']"
               >
                 {sentAt.key === "date" ? sentAt.value : t(sentAt.key, sentAt)}
