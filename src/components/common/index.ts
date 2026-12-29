@@ -19,6 +19,9 @@ export { default as PostFilter } from "./Buttons/PostFilter/PostFilter";
 export { default as ConfirmModal } from "./Modal/ConfirmModal";
 export { default as ContentShareModal } from "./Modal/ContentShareModal/ContentShareModal";
 export { default as ReportModal } from "./Modal/ReportModal/ReportModal";
+export { default as FilterModal } from "./Modal/FilterModal/FilterModal";
+export { default as FilterRegionSearch } from "./Modal/FilterModal/FilterRegionSearch/FilterRegionSearch";
+export { default as FilterOptionGroup } from "./Modal/FilterModal/FilterOptionGroup/FilterOptionGroup";
 export { default as KebabMenu } from "./Buttons/KebabMenu/KebabMenu";
 export type { KebabMenuItem } from "./Buttons/KebabMenu/KebabMenu";
 export { default as SearchBar } from "./SearchBar/SearchBar";
@@ -43,3 +46,4 @@ export type {
   RecentSearch,
   PlaceSearchResult,
 } from "./PlaceSearchDropdown/PlaceSearchDropdownTypes";
+export { default as DateWheel } from "./DateWheel/DateWheel";

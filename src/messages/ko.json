@@ -108,7 +108,7 @@
     "submitAriaLabel": "검색"
   },
   "ViewMoreReply": {
-    "writeReply": "답글 쓰기"
+    "writeReply": "답글 작성"
   },
   "SignUpLayout": {
     "title": "회원가입",
@@ -271,6 +271,12 @@
       "ETC": "기타"
     }
   },
+  "GuestLoginModal": {
+    "title": "로그인이 필요한 서비스입니다.",
+    "description": "해당 서비스는 로그인 후 이용해 주세요.",
+    "close": "닫기",
+    "login": "로그인"
+  },
   "HomeItemCard": {
     "thumbnailAlt": "{title} 사진",
     "postType": {
@@ -416,16 +422,18 @@
     "foundWarningTitle": "게시글 작성 전 확인해 주세요!",
     "foundWarningContent": "발견했어요 게시글 작성 시에는 경찰청에 우선\n신고해 주시고 작성해 주시기 바랍니다."
   },
-  "ListFilterModal": {
-    "title": "필터",
+  "FilterModal": {
     "close": "필터 닫기",
+    "region": "지역",
     "regionLabel": "지역 검색",
     "regionPlaceholder": "지역명을 입력해 주세요.",
     "removeRegion": "{region} 지역 필터 지우기",
     "reset": "필터 초기화",
-    "apply": "적용하기",
+    "apply": "적용하기"
+  },
+  "ListFilterModal": {
+    "title": "필터",
     "field": {
-      "region": "지역",
       "category": "카테고리",
       "findStatus": "찾음 여부",
       "sort": "정렬"
@@ -484,6 +492,48 @@
     "prev": "이전 페이지",
     "next": "다음 페이지",
     "page": "{page}페이지"
+  },
+  "ListDetailLayout": {
+    "title": "게시글 상세"
+  },
+  "PostImageCarousel": {
+    "label": "게시글 사진",
+    "imageAlt": "게시글 사진 {index}/{total}",
+    "previous": "이전 사진",
+    "next": "다음 사진",
+    "goTo": "{index}번째 사진 보기"
+  },
+  "PostInformation": {
+    "postType": {
+      "LOST": "분실",
+      "FOUND": "발견"
+    },
+    "category": {
+      "ELECTRONICS": "전자기기",
+      "WALLET": "지갑",
+      "ID_CARD": "신분증",
+      "JEWELRY": "귀금속",
+      "BAG": "가방",
+      "CARD": "카드",
+      "ETC": "기타"
+    },
+    "favoriteAriaLabel": "게시글 즐겨찾기",
+    "shareAriaLabel": "게시글 공유",
+    "menuAriaLabel": "게시글 메뉴",
+    "profileAlt": "{nickname} 프로필 사진",
+    "postCount": "작성글 {count}",
+    "chatCount": "현재 채팅 {count}",
+    "registered": "등록",
+    "viewCount": "조회 {count}",
+    "favoriteCount": "즐겨찾기 {count}",
+    "lostLocation": "분실장소",
+    "foundLocation": "습득장소",
+    "lostDate": "분실일",
+    "foundDate": "습득일",
+    "startChat": "채팅하러 가기",
+    "favoriteAdded": "게시글을 즐겨찾기했어요",
+    "favoriteRemoved": "게시글을 즐겨찾기 해제했어요",
+    "favoriteFailed": "즐겨찾기 저장에 실패했어요"
   },
   "Badge": {
     "label": {
@@ -581,8 +631,22 @@
   "WriteForm": {
     "imageButtonLabel": "이미지 첨부 ({count}/{max})",
     "imageGuide": "최대 10MB, 총 5장의 이미지를 첨부할 수 있습니다. (jpg, jpeg, png)",
+    "imageListLabel": "첨부 이미지 목록",
+    "imageAlt": "첨부 이미지 {number}",
+    "imagePrimaryBadge": "대표",
+    "imageDelete": "첨부 이미지 {number} 삭제",
+    "imageReorder": "첨부 이미지 {number}, 끌어서 순서 바꾸기",
+    "imageReorderInstructions": "Space나 Enter를 눌러 이미지를 들고, 왼쪽이나 오른쪽 방향키로 옮긴 뒤 다시 Space나 Enter를 눌러 놓으세요. Esc를 누르면 취소합니다. 첫 자리의 이미지가 대표 이미지가 됩니다.",
+    "imageReorderStart": "{number}번째 이미지를 들었어요.",
+    "imageReorderOver": "{number}번째 자리로 옮기는 중이에요.",
+    "imageReorderEnd": "{number}번째 자리에 놓았어요.",
+    "imageReorderCancel": "이미지 순서 바꾸기를 취소했어요.",
+    "imageUploadSucceeded": "이미지를 등록했어요",
+    "imageUploadFailed": "이미지 등록에 실패했어요",
+    "imageMaxCountWarning": "이미지는 최대 {max}장만 첨부할 수 있어요.",
     "categoryLabel": "카테고리",
     "categoryPlaceholder": "카테고리를 선택해 주세요.",
+    "categoryPanelTitle": "카테고리 선택",
     "category": {
       "ELECTRONICS": "전자기기",
       "WALLET": "지갑",
@@ -601,6 +665,120 @@
     "dateLabel": "날짜 선택",
     "locationLabel": "위치 등록",
     "locationPlaceholder": "위치를 등록해 주세요.",
-    "submit": "작성 완료"
+    "locationPanelTitle": "위치 등록",
+    "locationPanelClose": "위치 등록 창 닫기",
+    "locationSearchLabel": "지역명 검색",
+    "locationSearchPlaceholder": "지역명을 입력해 주세요.",
+    "locationSearchGuide": "동/도로명을 검색해 보세요.",
+    "locationSearchExample": "예) 아차산로 100, 서울 성동구 성수동1가",
+    "locationSearchEmpty": "검색 결과가 없습니다.",
+    "locationResultsLabel": "검색 결과",
+    "submit": "작성 완료",
+    "noImageConfirmTitle": "사진을 첨부하지 않고\n등록하시겠습니까?",
+    "noImageConfirmContent": "사진을 첨부하시면 유실물을 찾는데 더 도움이 돼요.",
+    "noImageConfirmCancel": "아니요",
+    "noImageConfirmSubmit": "이미지 없이 등록"
+  },
+  "ChatLayout": {
+    "title": "채팅 목록",
+    "description": "찾길에서 진행 중인 채팅을 확인해보세요."
+  },
+  "ChatListPanel": {
+    "title": "채팅",
+    "region": "지역 선택",
+    "sort": "정렬",
+    "type": "발견/분실",
+    "listLabel": "채팅방 목록",
+    "loadFailed": "채팅 목록을 불러오지 못했어요"
+  },
+  "ChatListItem": {
+    "withdrawnUser": "탈퇴한 회원",
+    "imageMessage": "사진",
+    "unreadLabel": "읽지 않은 메시지",
+    "now": "방금 전",
+    "minutesAgo": "{count}분 전",
+    "hoursAgo": "{count}시간 전",
+    "daysAgo": "{count}일 전"
+  },
+  "ChatListState": {
+    "emptyTitle": "아직 채팅 내역이 없어요",
+    "emptyDescription": "채팅이 시작되면 여기에 채팅 목록이 표기돼요.",
+    "loading": "채팅 목록 불러오는 중..."
+  },
+  "ChatRoomEmpty": {
+    "title": "대화할 채팅을 선택해 주세요",
+    "description": "왼쪽 목록에서 채팅을 선택하면\n대화 내용을 확인할 수 있어요."
+  },
+  "ChatRoomHeader": {
+    "withdrawnUser": "탈퇴한 회원",
+    "menu": "채팅방 메뉴",
+    "postType": {
+      "LOST": "분실",
+      "FOUND": "발견"
+    }
+  },
+  "ChatRoomIntro": {
+    "LOST": "이 분실물을 주우셨나요?\n주인에게 먼저 연락해보세요.",
+    "FOUND": "내 물건이 맞는지 확인해보세요.\n습득자에게 메시지를 보내세요."
+  },
+  "ChatInput": {
+    "attachImage": "사진 첨부",
+    "messageLabel": "메시지 입력",
+    "placeholder": "메세지 보내기",
+    "placeholderWithdrawn": "상대방이 탈퇴한 회원입니다.",
+    "send": "보내기"
+  },
+  "ChatFilterModal": {
+    "title": "필터",
+    "field": {
+      "sort": "정렬",
+      "type": "발견/분실"
+    },
+    "sort": {
+      "LATEST": "최신순",
+      "OLDEST": "오래된 순",
+      "MOST_FAVORITED": "즐겨찾기 많은 순",
+      "MOST_VIEWED": "조회 많은 순"
+    },
+    "type": {
+      "ALL": "전체",
+      "FOUND": "발견",
+      "LOST": "분실"
+    }
+  },
+  "DatePickerModal": {
+    "monthTitle": "{year}년 {month}",
+    "months": [
+      "1월",
+      "2월",
+      "3월",
+      "4월",
+      "5월",
+      "6월",
+      "7월",
+      "8월",
+      "9월",
+      "10월",
+      "11월",
+      "12월"
+    ],
+    "weekdaysShort": ["일", "월", "화", "수", "목", "금", "토"],
+    "gridLabel": "날짜 선택 달력",
+    "dayLabel": "{year}년 {month}월 {day}일",
+    "prevMonth": "이전 달",
+    "nextMonth": "다음 달",
+    "monthWheelLabel": "월 선택",
+    "cancel": "취소",
+    "confirm": "선택완료"
+  },
+  "CommentList": {
+    "title": "댓글",
+    "replyCount": "답글 {count}개",
+    "likeCount": "좋아요 {count}",
+    "likeAriaLabel": "댓글 좋아요",
+    "unlikeAriaLabel": "댓글 좋아요 취소",
+    "profileAlt": "{nickname} 프로필 사진",
+    "menuAriaLabel": "댓글 메뉴",
+    "writeReply": "답글 작성"
   }
 }

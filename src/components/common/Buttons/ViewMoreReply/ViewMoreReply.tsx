@@ -10,8 +10,10 @@ import Icon from "../../Icon/Icon";
  *
  * @remarks
  * - 첫 버튼은 내부 `isOpen`만 토글하고, 펼쳤을 때만 `replyComponent`를 아래에 그립니다. 답글 조회 API는 부모에서 `replyComponent`와 상위 상태로 연결합니다.
- * - 첫 버튼은 초록 글자와 화살표이며 열리면 화살표가 위를 향합니다. 둘째 버튼 문구는 항상 `답글 쓰기`이고 클릭 시 `onWriteReply`를 호출합니다.
- * - 두 버튼은 각각 호버·누름 색이 바뀌고, `disabled`는 두 버튼에 함께 적용됩니다.
+ * - 첫 버튼은 닫혀 있으면 검정 글자와 아래 화살표, 열리면 초록 글자와 위 화살표입니다. Figma 게시글 상세 시안(`FNC-029_게시글_상세조회_PC`)을 따릅니다.
+ * - 둘째 버튼 문구는 항상 `답글 작성`이고 클릭 시 `onWriteReply`를 호출합니다.
+ * - 첫 버튼은 열렸을 때, 둘째 버튼은 항상 호버·누름 색이 바뀝니다. 시안에 닫힌 첫 버튼의 호버·누름 색이 없어 넣지 않았습니다.
+ * - `disabled`는 두 버튼에 함께 적용됩니다.
  * - Figma Selected 상태에 함께 그려진 댓글 카드는 이 컴포넌트에 포함하지 않습니다.
  *
  * @author suhyeon
@@ -56,7 +58,12 @@ const ViewMoreReply = ({
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
           disabled={disabled}
-          className="flex items-center gap-1 text-brand-normal-default hover:text-brand-normal-hover active:text-brand-normal-pressed disabled:text-brand-normal-disabled"
+          className={cn(
+            "flex items-center gap-1",
+            isOpen
+              ? "text-brand-normal-default hover:text-brand-normal-hover active:text-brand-normal-pressed disabled:text-brand-normal-disabled"
+              : "text-layout-header-default disabled:text-neutral-strong-disabled"
+          )}
         >
           <span>{text}</span>
           <Icon name="ChevronDown" size={24} className={cn(isOpen && "rotate-180")} />
