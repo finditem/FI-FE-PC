@@ -19,7 +19,8 @@ const ROUND_BUTTON_CLASS_NAME = "size-11 shrink-0 rounded-full flex-center";
  * - 왼쪽부터 사진 버튼, 입력칸, 전송 버튼을 8px 간격으로 둡니다. 세 요소는 아래에 맞춰, 입력칸이 늘어나도 버튼은 아래에 남습니다.
  * - 입력칸은 내용에 맞춰 최대 120px까지 늘어나고, 넘으면 안에서 스크롤됩니다.
  * - Enter로 보내고 Shift+Enter로 줄을 바꿉니다. 한글을 조합하는 중에 누른 Enter는 보내지 않습니다.
- * - 내용이 공백뿐이면 전송 버튼을 끕니다. 상대가 탈퇴했으면 입력칸과 버튼을 모두 끄고 안내 문구를 보여 줍니다.
+ * - 내용이 공백뿐이면 전송 버튼을 끕니다. 이때 Figma처럼 버튼 색은 그대로 둡니다.
+ * - 상대가 탈퇴해 `isDisabled`면 입력칸과 버튼을 모두 끄고, Figma처럼 안내 문구를 연한 회색(#9d9d9d)으로, 전송 버튼을 연한 초록(#98e3bd, 90%)으로 그립니다.
  *
  * @param isDisabled - 메시지를 보낼 수 없는 채팅방인지 여부 (default: false)
  *
@@ -91,7 +92,7 @@ const ChatInput = ({ isDisabled = false }: { isDisabled?: boolean }) => {
         disabled={isDisabled}
         aria-label={t("messageLabel")}
         placeholder={isDisabled ? t("placeholderWithdrawn") : t("placeholder")}
-        className="max-h-[120px] min-h-11 min-w-0 flex-1 resize-none rounded-[24px] bg-flatGray-25 px-4 py-2.5 text-body1-medium text-layout-header-default caret-flatGray-600 outline-none pc-scrollbar placeholder:text-neutral-normal-placeholder"
+        className="max-h-[120px] min-h-11 min-w-0 flex-1 resize-none rounded-[24px] bg-flatGray-25 px-4 py-2.5 text-body1-medium text-layout-header-default caret-flatGray-600 outline-none pc-scrollbar placeholder:text-neutral-normal-placeholder disabled:placeholder:text-neutral-normal-disabled"
       />
       <button
         type="submit"
@@ -99,7 +100,8 @@ const ChatInput = ({ isDisabled = false }: { isDisabled?: boolean }) => {
         disabled={isDisabled || !message.trim()}
         className={cn(
           ROUND_BUTTON_CLASS_NAME,
-          "transition-colors bg-fill-brand-normal-default enabled:hover:bg-fill-brand-normal-hover enabled:active:bg-fill-brand-normal-pressed"
+          "transition-colors enabled:hover:bg-fill-brand-normal-hover enabled:active:bg-fill-brand-normal-pressed",
+          isDisabled ? "bg-fill-brand-normal-disabled" : "bg-fill-brand-normal-default"
         )}
       >
         <Icon name="SendArrow" size={20} className="text-white" />

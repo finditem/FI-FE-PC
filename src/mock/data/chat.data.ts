@@ -8,7 +8,13 @@ const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60 * 100
 export const MOCK_CHAT_ROOMS = [
   {
     roomId: 1,
-    contactUser: { userId: 1, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
+    contactUser: {
+      userId: 1,
+      nickname: "사용자 닉네임",
+      profileImageUrl: null,
+      withdrawn: false,
+      hasLeft: false,
+    },
     postInfo: {
       postId: 1,
       title: "명동에서 검정색 카드 지갑 주웠어요",
@@ -25,7 +31,13 @@ export const MOCK_CHAT_ROOMS = [
   },
   {
     roomId: 2,
-    contactUser: { userId: 2, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
+    contactUser: {
+      userId: 2,
+      nickname: "사용자 닉네임",
+      profileImageUrl: null,
+      withdrawn: false,
+      hasLeft: false,
+    },
     postInfo: {
       postId: 2,
       title: "합정역 근처에서 신분증 지갑 잃어버렸어요",
@@ -41,7 +53,13 @@ export const MOCK_CHAT_ROOMS = [
   },
   {
     roomId: 3,
-    contactUser: { userId: 3, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
+    contactUser: {
+      userId: 3,
+      nickname: "사용자 닉네임",
+      profileImageUrl: null,
+      withdrawn: false,
+      hasLeft: true,
+    },
     postInfo: {
       postId: 3,
       title: "신사동 카페에서 갈색 반지갑 발견했어요",
@@ -58,7 +76,13 @@ export const MOCK_CHAT_ROOMS = [
   },
   {
     roomId: 4,
-    contactUser: { userId: 4, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
+    contactUser: {
+      userId: 4,
+      nickname: "사용자 닉네임",
+      profileImageUrl: null,
+      withdrawn: true,
+      hasLeft: false,
+    },
     postInfo: {
       postId: 4,
       title: "회현동 버스 정류장에서 우산 주웠어요",
@@ -74,7 +98,13 @@ export const MOCK_CHAT_ROOMS = [
   },
   {
     roomId: 5,
-    contactUser: { userId: 5, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
+    contactUser: {
+      userId: 5,
+      nickname: "사용자 닉네임",
+      profileImageUrl: null,
+      withdrawn: false,
+      hasLeft: false,
+    },
     postInfo: {
       postId: 5,
       title: "성수역에서 무선 이어폰 잃어버렸어요",
@@ -90,7 +120,13 @@ export const MOCK_CHAT_ROOMS = [
   },
   {
     roomId: 6,
-    contactUser: { userId: 6, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
+    contactUser: {
+      userId: 6,
+      nickname: "사용자 닉네임",
+      profileImageUrl: null,
+      withdrawn: false,
+      hasLeft: false,
+    },
     postInfo: {
       postId: 6,
       title: "한남동 공원에서 열쇠 꾸러미 잃어버렸어요",
@@ -112,7 +148,8 @@ export const MOCK_MY_USER_ID = 100;
 
 /**
  * 채팅방별 메시지 mock 데이터. 메시지 API를 연결하기 전까지 채팅방 화면을 그리는 데 쓴다.
- * 1번 채팅방은 Figma `FNC-036_채팅_입력_PC` 시안의 메시지 7개를 따르고, 나머지 채팅방은 메시지가 없을 때의 안내를 보여 주도록 비워 둔다.
+ * 1번 채팅방은 Figma `FNC-036_채팅_입력_PC` 시안의 메시지 7개를 따른다. 3번은 상대가 나간 채팅방, 4번은 상대가 탈퇴한 채팅방(`FNC-036_채팅_상대방이 나간 채팅방_PC`)이고,
+ * 나머지 채팅방은 메시지가 없을 때의 안내를 보여 주도록 비워 둔다.
  * 시각은 시간대 표기 없이 적어 서버와 브라우저 모두 같은 현지 시각으로 읽는다.
  */
 export const MOCK_CHAT_MESSAGES: Record<
@@ -159,6 +196,34 @@ export const MOCK_CHAT_MESSAGES: Record<
       senderId: MOCK_MY_USER_ID,
       content: "정말 감사드려요.\n덕분에 큰 걱정 덜었어요! 추석 잘 보내시고 복 많이 받으세요 :)",
       createdAt: "2025-10-07T10:10:00",
+    },
+  ],
+  3: [
+    {
+      messageId: 11,
+      senderId: MOCK_MY_USER_ID,
+      content: "안녕하세요! 신사동 카페에서 주우신 지갑 제 것 같아요.",
+      createdAt: "2025-10-07T10:12:00",
+    },
+    {
+      messageId: 12,
+      senderId: MOCK_MY_USER_ID,
+      content: "사진 한 장만 더 보내 주실 수 있을까요?",
+      createdAt: "2025-10-07T10:13:00",
+    },
+  ],
+  4: [
+    {
+      messageId: 21,
+      senderId: MOCK_MY_USER_ID,
+      content: "혹시 아직 우산 가지고 계신가요?",
+      createdAt: "2025-10-07T10:12:00",
+    },
+    {
+      messageId: 22,
+      senderId: MOCK_MY_USER_ID,
+      content: "사진 한 장만 더 보내 주실 수 있을까요?",
+      createdAt: "2025-10-07T10:13:00",
     },
   ],
 };

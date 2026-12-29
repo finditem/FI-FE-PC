@@ -82,3 +82,17 @@ Figma `FNC-036_채팅_입력_PC`(21242:188426)를 기준으로 한다. 채팅방
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [ ] 메시지 번역, 사진 메시지, 이전 메시지 무한 스크롤, 긴 메시지 접기 (후속 작업)
+
+## 상대방이 나간 채팅방, 탈퇴한 회원 (PC)
+
+Figma `FNC-036_채팅_상대방이 나간 채팅방_PC` 두 장(21266:63456, 21266:63967)을 기준으로 한다. 메시지 목록 아래에 상태 안내를 띄우고, 탈퇴한 회원이면 입력 줄을 끈다.
+
+- [x] `_types/ChatRoom`, mock: 상대가 나갔는지(`hasLeft`)를 더하고, 3번(나감)과 4번(탈퇴) 채팅방에 메시지를 넣는다
+- [x] `_components/ChatMessageList`: 마지막 메시지 아래에 안내(`endNotice`)를 띄운다
+- [x] `_components/ChatRoomPanel`: 나감이면 '상대방이 채팅방을 나갔습니다.', 탈퇴면 '상대방이 탈퇴한 회원입니다.'를 넘기고, 탈퇴면 들어올 때 경고 토스트를 띄운다
+- [x] `_components/ChatInput`: 탈퇴한 회원이면 Figma대로 안내 문구와 전송 버튼을 연한 색으로 그린다
+- [x] 네임스페이스 정하기: `ChatRoomPanel`, 입력 안내는 `ChatInput.placeholderWithdrawn`을 Figma 문구로 바꾼다
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [ ] 채팅방 API를 옮길 때 나감·탈퇴 여부를 응답 값으로 바꾼다 (후속 작업)

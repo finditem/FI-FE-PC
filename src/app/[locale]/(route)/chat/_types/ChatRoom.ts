@@ -16,6 +16,8 @@ export interface ChatRoom {
     profileImageUrl: string | null;
     /** 탈퇴한 회원이면 닉네임 대신 '탈퇴한 회원'을 보여 줍니다. */
     withdrawn: boolean;
+    /** 상대가 채팅방을 나갔으면 메시지 아래에 '상대방이 채팅방을 나갔습니다.'를 보여 줍니다. */
+    hasLeft: boolean;
   };
   postInfo: {
     postId: number;
