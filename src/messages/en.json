@@ -690,22 +690,69 @@
   },
   "ChatRoomHeader": {
     "withdrawnUser": "Deleted user",
-    "menu": "Chat room menu",
     "postType": {
       "LOST": "Lost",
       "FOUND": "Found"
     }
   },
+  "ChatRoomMenu": {
+    "open": "Chat room menu",
+    "reportBlock": "Block or report",
+    "leave": "Leave chat",
+    "leaveTitle": "Leave this chat?",
+    "leaveContent": "Leaving deletes the whole conversation, and it can't be restored.",
+    "leaveCancel": "No",
+    "leaveConfirm": "Leave",
+    "markFound": "Mark as found",
+    "reviewTitle": "Leave a thank-you review?",
+    "reviewContent": "Share your thanks with the person who helped you find your item.",
+    "reviewLater": "Later",
+    "reviewWrite": "Write a review"
+  },
   "ChatRoomIntro": {
     "LOST": "Did you find this item?\nReach out to the owner first.",
     "FOUND": "Check whether this is your item.\nSend a message to the finder."
+  },
+  "ChatRoomPanel": {
+    "leftNotice": "The other user has left this chat.",
+    "withdrawnNotice": "The other user has deleted their account.",
+    "withdrawnToast": "This user is unknown or has deleted their account."
   },
   "ChatInput": {
     "attachImage": "Attach photo",
     "messageLabel": "Message",
     "placeholder": "Send a message",
-    "placeholderWithdrawn": "This user has left the service.",
-    "send": "Send"
+    "placeholderWithdrawn": "You can't send messages to a deleted user.",
+    "send": "Send",
+    "imageLimit": "You can send up to {max} photos.",
+    "sendImages": "Send {count, plural, one {# photo} other {# photos}}"
+  },
+  "ChatImageTray": {
+    "title": "Photos",
+    "count": "{selected} / {max}",
+    "clearAll": "Clear all",
+    "imageLabel": "Photo {index}",
+    "add": "Add photos"
+  },
+  "ChatMessageList": {
+    "label": "Messages",
+    "translate": "Translate message",
+    "date": "{weekday}, {month}/{day}/{year}",
+    "weekday": {
+      "SUN": "Sunday",
+      "MON": "Monday",
+      "TUE": "Tuesday",
+      "WED": "Wednesday",
+      "THU": "Thursday",
+      "FRI": "Friday",
+      "SAT": "Saturday"
+    },
+    "sendFailed": "Failed"
+  },
+  "ChatImageGroup": {
+    "imageAlt": "Photo {index}",
+    "retry": "Resend photos",
+    "sending": "Sending photos"
   },
   "ChatFilterModal": {
     "title": "Filter",
