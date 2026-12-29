@@ -4,6 +4,7 @@ import { Icon, ListItemImage } from "@/components";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/utils";
 import type { ChatRoom } from "../../_types/ChatRoom";
+import ChatRoomMenu from "./_internal/ChatRoomMenu/ChatRoomMenu";
 
 /** 게시글 종류 칩의 배경과 글자색. Figma 분실(주황)과 발견(파랑) 칩을 따른다. */
 const POST_TYPE_CHIP_CLASS_NAME = {
@@ -15,10 +16,9 @@ const POST_TYPE_CHIP_CLASS_NAME = {
  * 채팅방 맨 위의 상대 프로필 줄과 게시글 정보 줄입니다. Figma `채팅 상대 프로필 헤더` 두 칸을 따릅니다.
  *
  * @remarks
- * - 위 줄(72px)에는 상대 프로필(40px)과 닉네임, 오른쪽 끝에 더보기 버튼을 둡니다. 프로필 사진이 없으면 회색 원 안에 기본 프로필 아이콘을 그립니다.
+ * - 위 줄(72px)에는 상대 프로필(40px)과 닉네임, 오른쪽 끝에 더보기 메뉴(`ChatRoomMenu`)를 둡니다. 프로필 사진이 없으면 회색 원 안에 기본 프로필 아이콘을 그립니다.
  * - 상대가 탈퇴했으면 닉네임 대신 '탈퇴한 회원'을 보여 줍니다.
  * - 아래 줄(65px)에는 게시글 썸네일(40px), 분실/발견 칩, 제목, 주소를 두고, 누르면 게시글 상세로 이동합니다.
- * - Figma 느낌표 아이콘(24px 틀)과 원 크기가 같도록 18px 원본인 `Information` 아이콘을 22px로 그립니다.
  *
  * @param room - 열려 있는 채팅방 값
  *
@@ -54,14 +54,7 @@ const ChatRoomHeader = ({ room }: { room: ChatRoom }) => {
             {contactUser.withdrawn ? t("withdrawnUser") : contactUser.nickname}
           </h2>
         </div>
-        {/* TODO(수현): 신고하기, 채팅방 나가기 시안을 옮길 때 이 버튼에 더보기 메뉴를 연결한다. */}
-        <button
-          type="button"
-          aria-label={t("menu")}
-          className="size-10 shrink-0 rounded-full flex-center"
-        >
-          <Icon name="Information" size={22} />
-        </button>
+        <ChatRoomMenu canMarkFound={postInfo.isMine} />
       </div>
 
       <Link
