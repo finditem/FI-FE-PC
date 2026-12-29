@@ -710,7 +710,16 @@
     "messageLabel": "Message",
     "placeholder": "Send a message",
     "placeholderWithdrawn": "You can't send messages to a deleted user.",
-    "send": "Send"
+    "send": "Send",
+    "imageLimit": "You can send up to {max} photos.",
+    "sendImages": "Send {count, plural, one {# photo} other {# photos}}"
+  },
+  "ChatImageTray": {
+    "title": "Photos",
+    "count": "{selected} / {max}",
+    "clearAll": "Clear all",
+    "imageLabel": "Photo {index}",
+    "add": "Add photos"
   },
   "ChatMessageList": {
     "label": "Messages",
