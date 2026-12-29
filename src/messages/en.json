@@ -857,6 +857,11 @@
     "unlikeAriaLabel": "Unlike comment",
     "profileAlt": "{nickname}'s profile picture",
     "menuAriaLabel": "Comment menu",
-    "writeReply": "Reply"
+    "writeReply": "Reply",
+    "replyPlaceholder": "Reply to @{nickname}",
+    "replyInputAriaLabel": "Reply input",
+    "cancelReply": "Cancel",
+    "attachAriaLabel": "Attach image",
+    "submitReply": "Post reply"
   }
 }

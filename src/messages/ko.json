@@ -857,6 +857,11 @@
     "unlikeAriaLabel": "댓글 좋아요 취소",
     "profileAlt": "{nickname} 프로필 사진",
     "menuAriaLabel": "댓글 메뉴",
-    "writeReply": "답글 작성"
+    "writeReply": "답글 작성",
+    "replyPlaceholder": "@{nickname} 답글 내용",
+    "replyInputAriaLabel": "답글 입력",
+    "cancelReply": "취소",
+    "attachAriaLabel": "이미지 첨부",
+    "submitReply": "답글 등록"
   }
 }
