@@ -122,4 +122,5 @@ Figma `FNC-036_채팅_사진 전송 (전송)_PC`(21242:216117, 21242:216492), `(
 - [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
+- [x] 시안 대조 수정: 사진 옆 시각과 '전송실패'를 사진에서 8px 띄우고, 다시 보내기 아이콘을 Figma `arrow-rotate-left-02` SVG(`ArrowRotateLeft`)로, 로딩 아이콘을 회색 `LoadingGray`로 바꾼다
 - [ ] 사진을 누르면 크게 보는 창(FI-FE `ImageViewerModal`), 다시 보내기 연결 (후속 작업)
