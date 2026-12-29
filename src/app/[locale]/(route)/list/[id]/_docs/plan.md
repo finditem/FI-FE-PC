@@ -26,6 +26,7 @@ Figma `FNC-063_공통_로그인안내_즐겨찾기_PC`, `FNC-030_게시글_즐�
 - [x] `useToggleFavorite` 훅: 비로그인이면 모달, 로그인이면 mock 요청 후 성공·해제·실패 토스트
 - [x] 요청 중 즐겨찾기 버튼 비활성화
 - [x] 토스트 문구 ko/en 추가 (시안의 "해체"는 "해제"로 고침)
+- [x] 라우트 전용 `LoginRequiredModal`을 지우고 공통 `GuestLoginModal`(`src/components/domain`)로 교체
 
 ## 공유하기
 
