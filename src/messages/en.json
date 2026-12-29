@@ -171,6 +171,27 @@
     "nativeLabel": "Share",
     "copyLabel": "Copy link"
   },
+  "ReportModal": {
+    "title": "Report",
+    "close": "Close",
+    "reasonLabel": "Reason for report",
+    "reasonPlaceholder": "Choose a reason",
+    "detailsLabel": "Details (optional)",
+    "detailsPlaceholder": "Tell us more about the issue.",
+    "cancel": "Cancel",
+    "submit": "Block and report",
+    "submitSuccess": "Your report has been submitted.",
+    "submitError": "Failed to submit your report."
+  },
+  "ReportReasons": {
+    "IRRELEVANT_CONTENT": "This isn't actually a lost or found item.",
+    "DUPLICATE": "This was posted multiple times.",
+    "SPAM": "This is unrelated promotional content.",
+    "OFFENSIVE_LANGUAGE": "This contains offensive language.",
+    "EXTORTION": "Someone is demanding money for the item's return.",
+    "FALSE_CLAIM": "Someone other than the owner is claiming this item.",
+    "ETC": "Something else is wrong."
+  },
   "TermsAgreement": {
     "defaultTitle": "Sign up",
     "descriptionLine1": "Please review and agree to",
@@ -512,7 +533,30 @@
     "startChat": "Start chatting",
     "favoriteAdded": "Post bookmarked",
     "favoriteRemoved": "Post removed from bookmarks",
-    "favoriteFailed": "Couldn't save the bookmark"
+    "favoriteFailed": "Couldn't save the bookmark",
+    "reportAuthor": "Report author",
+    "blockAuthor": "Block author",
+    "blockConfirmTitle": "Block this user?",
+    "blockConfirmDescription": "You won't be able to see their posts or comments anymore.",
+    "blockConfirmCancel": "Cancel",
+    "blockConfirmSubmit": "Block",
+    "blockSuccess": "Blocked the author.",
+    "blockError": "Couldn't block the author.",
+    "foundStatus": "Recovered",
+    "editPost": "Edit post",
+    "deletePost": "Delete post",
+    "changeToFound": "Mark as found",
+    "changeToSearching": "Mark as searching",
+    "changeToFoundSuccess": "Changed the post's status to Found.",
+    "changeToSearchingSuccess": "Marked as searching.",
+    "changeToFoundError": "Couldn't change the post's status to Found.",
+    "changeToSearchingError": "Couldn't change the post's status to Searching.",
+    "deleteConfirmTitle": "Are you sure you want to delete this?",
+    "deleteConfirmDescription": "This can't be undone once the post is deleted.",
+    "deleteConfirmCancel": "Cancel",
+    "deleteConfirmSubmit": "Delete",
+    "deleteSuccess": "Post deleted.",
+    "deleteError": "Couldn't delete the post."
   },
   "Badge": {
     "label": {
@@ -690,22 +734,69 @@
   },
   "ChatRoomHeader": {
     "withdrawnUser": "Deleted user",
-    "menu": "Chat room menu",
     "postType": {
       "LOST": "Lost",
       "FOUND": "Found"
     }
   },
+  "ChatRoomMenu": {
+    "open": "Chat room menu",
+    "reportBlock": "Block or report",
+    "leave": "Leave chat",
+    "leaveTitle": "Leave this chat?",
+    "leaveContent": "Leaving deletes the whole conversation, and it can't be restored.",
+    "leaveCancel": "No",
+    "leaveConfirm": "Leave",
+    "markFound": "Mark as found",
+    "reviewTitle": "Leave a thank-you review?",
+    "reviewContent": "Share your thanks with the person who helped you find your item.",
+    "reviewLater": "Later",
+    "reviewWrite": "Write a review"
+  },
   "ChatRoomIntro": {
     "LOST": "Did you find this item?\nReach out to the owner first.",
     "FOUND": "Check whether this is your item.\nSend a message to the finder."
+  },
+  "ChatRoomPanel": {
+    "leftNotice": "The other user has left this chat.",
+    "withdrawnNotice": "The other user has deleted their account.",
+    "withdrawnToast": "This user is unknown or has deleted their account."
   },
   "ChatInput": {
     "attachImage": "Attach photo",
     "messageLabel": "Message",
     "placeholder": "Send a message",
-    "placeholderWithdrawn": "This user has left the service.",
-    "send": "Send"
+    "placeholderWithdrawn": "You can't send messages to a deleted user.",
+    "send": "Send",
+    "imageLimit": "You can send up to {max} photos.",
+    "sendImages": "Send {count, plural, one {# photo} other {# photos}}"
+  },
+  "ChatImageTray": {
+    "title": "Photos",
+    "count": "{selected} / {max}",
+    "clearAll": "Clear all",
+    "imageLabel": "Photo {index}",
+    "add": "Add photos"
+  },
+  "ChatMessageList": {
+    "label": "Messages",
+    "translate": "Translate message",
+    "date": "{weekday}, {month}/{day}/{year}",
+    "weekday": {
+      "SUN": "Sunday",
+      "MON": "Monday",
+      "TUE": "Tuesday",
+      "WED": "Wednesday",
+      "THU": "Thursday",
+      "FRI": "Friday",
+      "SAT": "Saturday"
+    },
+    "sendFailed": "Failed"
+  },
+  "ChatImageGroup": {
+    "imageAlt": "Photo {index}",
+    "retry": "Resend photos",
+    "sending": "Sending photos"
   },
   "ChatFilterModal": {
     "title": "Filter",
