@@ -20,10 +20,10 @@ interface BlockAuthorModalProps {
 }
 
 /**
- * 게시글 작성자를 차단할지 묻는 모달입니다. Figma `FNC-047_신고차단_차단·차단성공·차단실패_PC`를 따릅니다.
+ * 게시글이나 댓글 작성자를 차단할지 묻는 모달입니다. Figma `FNC-047_신고차단_차단·차단성공·차단실패_PC`를 따릅니다.
  *
  * @remarks
- * - 공통 `ConfirmModal`에 시안 문구를 넣어 그립니다.
+ * - 공통 `ConfirmModal`에 시안 문구를 넣어 그립니다. 게시글 더보기 메뉴와 댓글 메뉴에서 함께 씁니다.
  * - 차단하기를 누르면 모달을 닫고, 결과를 성공·실패 토스트로 알립니다.
  * - 지금은 `MOCK_LIST_DETAIL_VIEWER.shouldBlockFail`로 실패를 흉내 냅니다.
  *

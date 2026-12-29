@@ -8,7 +8,7 @@ import { GuestLoginModal } from "@/components/domain";
 import { MOCK_LIST_DETAIL_VIEWER } from "@/mock/data";
 import { useToggleFavorite } from "../../../../_hooks/useToggleFavorite/useToggleFavorite";
 import type { ListDetailPost } from "../../../../_types/ListDetailPost";
-import BlockAuthorModal from "../BlockAuthorModal/BlockAuthorModal";
+import BlockAuthorModal from "../../../BlockAuthorModal/BlockAuthorModal";
 import DeletePostModal from "../DeletePostModal/DeletePostModal";
 import PostMoreMenu from "../PostMoreMenu/PostMoreMenu";
 

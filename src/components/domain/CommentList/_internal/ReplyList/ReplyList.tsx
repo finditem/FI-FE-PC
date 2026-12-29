@@ -1,6 +1,8 @@
 "use client";
 
 import { ViewMoreComment } from "@/components/common";
+import type { KebabMenuItem } from "@/components/common";
+import type { CommentItemType } from "@/types/CommentItemType";
 import type { UseFetchReplies } from "../../CommentListTypes";
 import CommentItem from "../CommentItem/CommentItem";
 
@@ -11,6 +13,8 @@ interface ReplyListProps {
   useFetchReplies: UseFetchReplies;
   /** 답글 좋아요 버튼을 눌렀을 때 호출합니다. */
   onFavoriteComment?: (commentId: number, isLike: boolean) => void;
+  /** 답글 하나의 케밥 메뉴 항목을 돌려줍니다. */
+  getMenuItems?: (reply: CommentItemType) => KebabMenuItem[];
 }
 
 /**
@@ -28,7 +32,12 @@ interface ReplyListProps {
  * <ReplyList commentId={comment.id} useFetchReplies={useGetReplies} />
  * ```
  */
-const ReplyList = ({ commentId, useFetchReplies, onFavoriteComment }: ReplyListProps) => {
+const ReplyList = ({
+  commentId,
+  useFetchReplies,
+  onFavoriteComment,
+  getMenuItems,
+}: ReplyListProps) => {
   const { data, fetchNextPage } = useFetchReplies({ commentId, enabled: true });
 
   if (!data || data.comments.length === 0) return null;
@@ -37,7 +46,13 @@ const ReplyList = ({ commentId, useFetchReplies, onFavoriteComment }: ReplyListP
     <div className="-mr-9 flex flex-col gap-5 rounded-[10px] bg-layout_2depth py-5 pl-[22px] pr-4">
       <ul className="flex flex-col gap-5">
         {data.comments.map((reply) => (
-          <CommentItem key={reply.id} data={reply} isReply onFavoriteComment={onFavoriteComment} />
+          <CommentItem
+            key={reply.id}
+            data={reply}
+            isReply
+            onFavoriteComment={onFavoriteComment}
+            menuItems={getMenuItems?.(reply)}
+          />
         ))}
       </ul>
 

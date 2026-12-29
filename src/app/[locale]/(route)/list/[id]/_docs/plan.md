@@ -75,7 +75,10 @@ Figma `FNC-029_게시글_상세조회_PC`의 `Comments Section`을 기준으로 
 - [ ] 댓글 이미지 첨부와 미리 보기(FNC-033 이미지첨부 시안)
 - [x] 답글 작성(FNC-033): 공통 `CommentList`의 답글 작성 칸에 `useSubmitComment`를 연결해 mock 답글을 그 댓글의 답글 칸에 붙이기
 - [ ] 답글의 답글 작성
-- [ ] 댓글 메뉴(FNC-034), 댓글 좋아요 요청
+- [x] 댓글 메뉴(FNC-034): 공통 `CommentList`에 `getMenuItems`와 `CommentMenu`를 추가하고, 다른 사람의 댓글은 작성자 신고하기·차단하기, 내 댓글은 댓글 삭제하기(`trash-01` 아이콘 등록)를 연결
+- [x] `useDeleteComment`: mock 삭제 후 목록과 전체 수에서 빼고 완료·실패 토스트
+- [x] 네임스페이스 `PostComments` 문구 ko/en 추가
+- [ ] 댓글 좋아요 요청
 
 ### 후속 작업
 
