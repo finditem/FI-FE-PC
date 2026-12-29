@@ -64,9 +64,67 @@ Figma `FNC-036_채팅_메시지, 상태, 시간 표시 영역 / 분실물_PC`(21
 - [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
-- [ ] 메시지 목록(말풍선, 날짜 구분, 보낸 시각, 번역 버튼) (다음 작업)
+- [x] 메시지 목록(말풍선, 날짜 구분, 보낸 시각, 번역 버튼) (아래 섹션에서 처리)
 - [x] 더보기 메뉴(신고하기, 채팅방 나가기) (아래 섹션에서 처리)
 - [ ] 사진 전송, 메시지 전송 소켓 연결 (후속 작업)
+
+## 채팅방 메시지 목록 퍼블리싱 (PC)
+
+Figma `FNC-036_채팅_입력_PC`(21242:188426)를 기준으로 한다. 채팅방 틀(`design/chat-room-layout`)의 메시지 영역에 날짜 구분과 말풍선 목록을 그린다. 메시지 API가 없어 mock으로 그리고, 메시지가 없는 채팅방은 지금처럼 안내를 보여 준다. 구조와 색은 FI-FE `ChatRoomMain`(`ChatBox`, `ChatDateDivider`, `ExpandableMessageBubble`)을 따른다.
+
+- [x] `_types/ChatMessage`: FI-FE `ChatMessage`에서 글 메시지에 필요한 값을 옮긴다
+- [x] `src/mock/data/chat.data.ts`: 내 사용자 id와 시안의 메시지 7개(1번 채팅방)
+- [x] `_utils/getChatDateParts`, `_utils/formatChatTime`: 날짜 구분(`2025. 10. 07 화요일`)과 보낸 시각(`10:10`)
+- [x] `_components/ChatMessageList`: 날이 바뀔 때마다 날짜 구분을 넣고, 메시지 사이 16px 간격으로 쌓는다. 처음에 가장 아래 메시지가 보이도록 아래부터 쌓는다
+- [x] `ChatMessageList/_internal/ChatMessageItem`: 내 메시지는 오른쪽 초록, 상대 메시지는 왼쪽 흰색 말풍선(최대 360px)과 번역 버튼, 보낸 시각
+- [x] `_components/ChatRoomPanel`, `page.tsx`: 메시지가 있으면 목록을, 없으면 안내를 그린다
+- [x] 네임스페이스 정하기: `ChatMessageList`
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [ ] 메시지 번역, 사진 메시지, 이전 메시지 무한 스크롤, 긴 메시지 접기 (후속 작업)
+
+## 상대방이 나간 채팅방, 탈퇴한 회원 (PC)
+
+Figma `FNC-036_채팅_상대방이 나간 채팅방_PC` 두 장(21266:63456, 21266:63967)을 기준으로 한다. 메시지 목록 아래에 상태 안내를 띄우고, 탈퇴한 회원이면 입력 줄을 끈다.
+
+- [x] `_types/ChatRoom`, mock: 상대가 나갔는지(`hasLeft`)를 더하고, 3번(나감)과 4번(탈퇴) 채팅방에 메시지를 넣는다
+- [x] `_components/ChatMessageList`: 마지막 메시지 아래에 안내(`endNotice`)를 띄운다
+- [x] `_components/ChatRoomPanel`: 나감이면 '상대방이 채팅방을 나갔습니다.', 탈퇴면 '상대방이 탈퇴한 회원입니다.'를 넘기고, 탈퇴면 들어올 때 경고 토스트를 띄운다
+- [x] `_components/ChatInput`: 탈퇴한 회원이면 Figma대로 안내 문구와 전송 버튼을 연한 색으로 그린다
+- [x] 네임스페이스 정하기: `ChatRoomPanel`, 입력 안내는 `ChatInput.placeholderWithdrawn`을 Figma 문구로 바꾼다
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [ ] 채팅방 API를 옮길 때 나감·탈퇴 여부를 응답 값으로 바꾼다 (후속 작업)
+
+## 사진 고르기 (PC)
+
+Figma `FNC-036_채팅_사진 전송 (OS 이미지 업로드)_PC`(21242:214537), `(선택중)_PC`(21242:215768)를 기준으로 한다. 첫 시안의 사진 보관함·사진 찍기·파일 선택 메뉴는 휴대폰 OS 메뉴라, PC에서는 브라우저 파일 선택 창을 연다.
+
+- [x] `_constants/CHAT_CONST`: 한 번에 고를 수 있는 사진 수(5장)
+- [x] `ChatInput/_internal/ChatImageTray`: '사진 N / 5', 모두 지우기, 100px 썸네일(번호 원으로 보낼 사진 표시), 사진 추가 칸
+- [x] `_components/ChatInput`: 사진 버튼으로 파일 선택 창을 열고, 고른 사진을 펼치고, 전송 버튼을 '사진 N장 전송'으로 바꾼다. 5장을 넘거나 사진이 아닌 파일은 붙이지 않고 경고 토스트를 띄운다
+- [x] 네임스페이스 정하기: `ChatImageTray`, 전송 문구와 경고는 `ChatInput`
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [ ] 사진 전송 API 연결 (후속 작업)
+
+## 사진 메시지 (PC)
+
+Figma `FNC-036_채팅_사진 전송 (전송)_PC`(21242:216117, 21242:216492), `(전송실패)_PC`(21242:216744)를 기준으로 한다.
+
+- [x] `_types/ChatMessage`: 메시지 종류(`messageType`), 사진 주소(`imageUrls`), 화면 전송 상태(`status`)를 더한다
+- [x] mock: 1번 채팅방에 보낸 사진 5장, 5번 채팅방에 실패한 사진과 보내는 중인 사진
+- [x] `ChatMessageList/_internal/ChatImageGroup`: 360px 안에 줄마다 나눈 사진(5장은 2장과 3장), 보내는 중이면 흐린 사진과 로딩, 실패면 흐린 사진과 다시 보내기 버튼
+- [x] `ChatMessageList/_internal/ChatMessageItem`: 사진 메시지는 번역 버튼 없이 시각만 두고, 실패하면 시각 자리에 '전송실패'
+- [x] 네임스페이스 정하기: `ChatImageGroup`, '전송실패'는 `ChatMessageList.sendFailed`
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 시안 대조 수정: 사진 옆 시각과 '전송실패'를 사진에서 8px 띄우고, 다시 보내기 아이콘을 Figma `arrow-rotate-left-02` SVG(`ArrowRotateLeft`)로, 로딩 아이콘을 회색 `LoadingGray`로 바꾼다
+- [ ] 사진을 누르면 크게 보는 창(FI-FE `ImageViewerModal`), 다시 보내기 연결 (후속 작업)
 
 ## 채팅방 더보기 메뉴와 나가기 (PC)
 

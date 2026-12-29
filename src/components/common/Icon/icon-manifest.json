@@ -165,5 +165,6 @@
   "AlertCircle": "alert-circle",
   "ArrowRotateRight": "arrow-rotate-right",
   "CaretDown": "caret-down",
-  "ChatProfileDefault": "chat-profile-default"
+  "ChatProfileDefault": "chat-profile-default",
+  "ArrowRotateLeft": "arrow-rotate-left"
 }
