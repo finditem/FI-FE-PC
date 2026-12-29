@@ -16,6 +16,8 @@ export interface ChatRoom {
     profileImageUrl: string | null;
     /** 탈퇴한 회원이면 닉네임 대신 '탈퇴한 회원'을 보여 줍니다. */
     withdrawn: boolean;
+    /** 상대가 채팅방을 나갔으면 메시지 아래에 '상대방이 채팅방을 나갔습니다.'를 보여 줍니다. */
+    hasLeft: boolean;
   };
   postInfo: {
     postId: number;
@@ -27,6 +29,8 @@ export interface ChatRoom {
     address: string;
     /** 비어 있으면 카테고리 타일을 보여 줍니다. */
     thumbnailUrl: string | null;
+    /** 내가 쓴 게시글이면 채팅방 메뉴에 '분실물 찾기 완료'를 보여 줍니다. */
+    isMine: boolean;
   };
   messageType: ChatMessageType | null;
   lastMessage: string | null;
