@@ -509,7 +509,8 @@
     "profileAlt": "내 프로필 사진",
     "attachAriaLabel": "이미지 첨부",
     "submit": "댓글 등록",
-    "submitError": "댓글을 등록하지 못했어요. 잠시 후 다시 시도해 주세요."
+    "submitError": "댓글을 등록하지 못했어요. 잠시 후 다시 시도해 주세요.",
+    "replySubmitError": "답글을 등록하지 못했어요. 잠시 후 다시 시도해 주세요."
   },
   "PostInformation": {
     "postType": {
