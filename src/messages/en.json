@@ -509,6 +509,9 @@
     "next": "Next photo",
     "goTo": "View photo {index}"
   },
+  "ListDetail": {
+    "postUnavailable": "This post has been changed or deleted."
+  },
   "PostCommentInput": {
     "placeholder": "Write a comment",
     "inputAriaLabel": "Comment input",
