@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { CommentPage } from "@/components/domain";
+import type { CommentItemType } from "@/types/CommentItemType";
 import { MOCK_LIST_DETAIL_COMMENTS } from "@/mock/data";
 
 // Figma 시안대로 댓글을 한 번에 6개씩 보여 준다.
@@ -12,8 +13,9 @@ const COMMENT_PAGE_SIZE = 6;
  * @remarks
  * - 처음에는 6개를 보여 주고, `loadMore`를 부를 때마다 6개씩 더 보여 줍니다.
  * - 지금은 `MOCK_LIST_DETAIL_COMMENTS`를 잘라서 돌려주므로 요청 중 상태와 실패가 없습니다.
+ * - `addComment`로 등록한 댓글은 바로 보이도록 목록 맨 앞에 붙이고 전체 수에 더합니다.
  *
- * @returns 지금까지 불러온 댓글 페이지 `comments`, 전체 댓글 수 `totalCount`, 다음 페이지를 불러오는 `loadMore`
+ * @returns 지금까지 불러온 댓글 페이지 `comments`, 전체 댓글 수 `totalCount`, 다음 페이지를 불러오는 `loadMore`, 등록한 댓글을 붙이는 `addComment`
  *
  * @author suhyeon
  *
@@ -26,15 +28,19 @@ const COMMENT_PAGE_SIZE = 6;
  */
 export const usePostComments = () => {
   const [visibleCount, setVisibleCount] = useState(COMMENT_PAGE_SIZE);
-  const totalCount = MOCK_LIST_DETAIL_COMMENTS.length;
+  const [addedComments, setAddedComments] = useState<CommentItemType[]>([]);
+  const allComments = [...addedComments, ...MOCK_LIST_DETAIL_COMMENTS];
+  const totalCount = allComments.length;
 
   const comments: CommentPage = {
-    comments: MOCK_LIST_DETAIL_COMMENTS.slice(0, visibleCount),
-    hasNext: visibleCount < totalCount,
-    remainingCount: Math.max(totalCount - visibleCount, 0),
+    comments: allComments.slice(0, visibleCount + addedComments.length),
+    hasNext: visibleCount < MOCK_LIST_DETAIL_COMMENTS.length,
+    remainingCount: Math.max(MOCK_LIST_DETAIL_COMMENTS.length - visibleCount, 0),
   };
 
   const loadMore = () => setVisibleCount((count) => count + COMMENT_PAGE_SIZE);
 
-  return { comments, totalCount, loadMore };
+  const addComment = (comment: CommentItemType) => setAddedComments((prev) => [comment, ...prev]);
+
+  return { comments, totalCount, loadMore, addComment };
 };

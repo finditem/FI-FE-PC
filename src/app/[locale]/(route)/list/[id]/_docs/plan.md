@@ -36,7 +36,10 @@ Figma `FNC-029_게시글_상세조회_PC`의 `Comments Section`을 기준으로 
 - [x] `usePostComments`: 댓글을 6개씩 보여 주고 더 보기로 이어 붙이기
 - [x] `usePostReplies`: 답글 칸을 펼치면 답글을 2개씩 보여 주고 더 보기로 이어 붙이기
 - [x] `PostComments`로 `CommentList`를 게시글 정보 아래 64px 간격에 배치
-- [ ] 댓글 입력 칸(`Comment Composer`)
+- [x] 댓글 입력 칸(`Comment Composer`): `PostCommentInput`에 공통 `InputField`, 이미지 첨부 버튼, 댓글 등록 버튼 배치
+- [x] `useSubmitComment`: 비로그인이면 로그인 안내 모달, 로그인이면 mock 등록 후 목록 맨 앞에 붙이고 실패하면 토스트
+- [x] 네임스페이스 `PostCommentInput` 문구 ko/en 추가
+- [ ] 댓글 이미지 첨부와 미리 보기(FNC-033 이미지첨부 시안)
 - [ ] 답글 작성, 댓글 메뉴(FNC-034), 댓글 좋아요 요청
 
 ### 후속 작업

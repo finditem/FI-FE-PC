@@ -482,6 +482,14 @@
     "next": "다음 사진",
     "goTo": "{index}번째 사진 보기"
   },
+  "PostCommentInput": {
+    "placeholder": "댓글을 작성해 보세요",
+    "inputAriaLabel": "댓글 입력",
+    "profileAlt": "내 프로필 사진",
+    "attachAriaLabel": "이미지 첨부",
+    "submit": "댓글 등록",
+    "submitError": "댓글을 등록하지 못했어요. 잠시 후 다시 시도해 주세요."
+  },
   "PostInformation": {
     "postType": {
       "LOST": "분실",

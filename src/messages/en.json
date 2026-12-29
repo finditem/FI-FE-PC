@@ -482,6 +482,14 @@
     "next": "Next photo",
     "goTo": "View photo {index}"
   },
+  "PostCommentInput": {
+    "placeholder": "Write a comment",
+    "inputAriaLabel": "Comment input",
+    "profileAlt": "My profile photo",
+    "attachAriaLabel": "Attach image",
+    "submit": "Post comment",
+    "submitError": "Couldn't post your comment. Please try again later."
+  },
   "PostInformation": {
     "postType": {
       "LOST": "Lost",
