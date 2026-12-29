@@ -13,7 +13,7 @@ import { useRouter } from "@/i18n/navigation";
  * - 버튼을 누르면 버튼 오른쪽 끝에 맞춰 바로 아래에 공통 `KebabMenu` small(행 52px, 글자 16px)을 엽니다. 다시 누르거나 바깥을 누르거나 Esc를 누르면 닫힙니다.
  * - '채팅방 나가기'는 `ConfirmModal`로 한 번 더 묻고, 나가기를 누르면 채팅방을 닫고 채팅 목록만 남깁니다.
  * - '채팅방 나가기' 글자색은 Figma `Accents/Red`(#ff383c)입니다. 공통 `danger`(#ff4242)와 달라 값을 그대로 씁니다.
- * - Figma 느낌표 아이콘(24px 틀)과 원 크기가 같도록 18px 원본인 `Information` 아이콘을 22px로 그립니다.
+ * - 더보기 버튼 아이콘은 Figma `icon/alert-circle`(24px)을 내려받은 `AlertCircle`입니다.
  *
  * @author suhyeon
  *
@@ -68,7 +68,7 @@ const ChatRoomMenu = () => {
           onClick={() => setIsOpen((prev) => !prev)}
           className="size-10 rounded-full flex-center"
         >
-          <Icon name="Information" size={22} />
+          <Icon name="AlertCircle" size={24} />
         </button>
       </div>
 

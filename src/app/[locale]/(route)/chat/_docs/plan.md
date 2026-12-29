@@ -79,4 +79,5 @@ Figma `FNC-036_채팅_신고하기_PC`(21242:218674), `FNC-036_채팅_채팅방�
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [ ] 차단·신고하기: 신고 모달(`design/report-modal`)과 차단 모달이 들어오면 신고·차단 선택 시트를 연다 (후속 작업)
+- [x] 시안 대조 수정: 더보기 버튼 아이콘을 18px `Information`을 키워 쓰던 것에서 Figma `icon/alert-circle` SVG(`AlertCircle`, 24px)로 바꾼다
 - [ ] 채팅방 나가기 API 연결 (후속 작업)
