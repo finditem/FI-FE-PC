@@ -161,6 +161,12 @@
     "cancel": "Cancel",
     "confirm": "Confirm"
   },
+  "ManualModal": {
+    "title": "Have a lost item?\nOur guide can help.",
+    "content": "Find helpful information for\nlost items in our guide.",
+    "goManual": "View the guide",
+    "later": "Maybe later"
+  },
   "ContentShareModal": {
     "title": "Share this post",
     "close": "Close",

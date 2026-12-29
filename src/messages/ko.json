@@ -161,6 +161,12 @@
     "cancel": "취소",
     "confirm": "확인"
   },
+  "ManualModal": {
+    "title": "분실물이 있나요?\n매뉴얼을 보면 더 도움이 돼요!",
+    "content": "분실물 발생 시 도움이 되는 정보를\n매뉴얼에서 확인해 보세요.",
+    "goManual": "매뉴얼 보러가기",
+    "later": "다음에 볼게요"
+  },
   "ContentShareModal": {
     "title": "게시글 공유하기",
     "close": "닫기",
