@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { ViewMoreComment } from "@/components/common";
+import type { KebabMenuItem } from "@/components/common";
+import type { CommentItemType } from "@/types/CommentItemType";
 import CommentItem from "./_internal/CommentItem/CommentItem";
 import ReplyList from "./_internal/ReplyList/ReplyList";
 import type { CommentPage, UseFetchReplies } from "./CommentListTypes";
@@ -20,6 +22,8 @@ interface CommentListProps {
   onFavoriteComment?: (commentId: number, isLike: boolean) => void;
   /** 답글 등록 버튼을 눌렀을 때 내용, 답글을 다는 댓글 ID와 함께 호출합니다. 등록에 성공하면 `true`를 돌려주고, 로그인 안내처럼 등록하지 않았으면 `false`를 돌려줍니다. 넘기지 않으면 답글 작성 칸을 열지 않습니다. */
   onSubmitReply?: (content: string, parentId: number) => Promise<boolean>;
+  /** 댓글·답글 하나의 케밥 메뉴 항목을 돌려줍니다. 내 댓글이면 삭제, 다른 사람 댓글이면 신고·차단처럼 화면에서 정합니다. 넘기지 않으면 케밥 버튼만 그립니다. */
+  getMenuItems?: (comment: CommentItemType) => KebabMenuItem[];
 }
 
 /**
@@ -30,7 +34,8 @@ interface CommentListProps {
  * - 답글 n개 버튼을 누르면 그 댓글 아래 회색 칸에 답글을 불러와 보여 줍니다.
  * - 더 불러올 댓글이 있으면 맨 아래에 댓글 n개 더 보기 버튼을 둡니다.
  * - 댓글의 답글 작성 버튼을 누르면 그 댓글 아래에 답글 작성 칸을 엽니다. 작성 칸은 한 번에 하나만 열고, 등록에 성공하면 닫습니다.
- * - 댓글 입력, 댓글 메뉴는 아직 연결하지 않았습니다. PC 시안에 댓글이 없을 때의 화면이 없어 빈 목록이면 제목만 그립니다.
+ * - 댓글·답글의 케밥 버튼을 누르면 `getMenuItems`가 돌려준 항목으로 메뉴를 엽니다.
+ * - PC 시안에 댓글이 없을 때의 화면이 없어 빈 목록이면 제목만 그립니다.
  *
  * @author suhyeon
  *
@@ -43,6 +48,7 @@ interface CommentListProps {
  *   useFetchReplies={useGetReplies}
  *   onFavoriteComment={toggleCommentLike}
  *   onSubmitReply={submitReply}
+ *   getMenuItems={getCommentMenuItems}
  * />
  * ```
  */
@@ -53,6 +59,7 @@ const CommentList = ({
   useFetchReplies,
   onFavoriteComment,
   onSubmitReply,
+  getMenuItems,
 }: CommentListProps) => {
   const t = useTranslations("CommentList");
   const [replyFormCommentId, setReplyFormCommentId] = useState<number | null>(null);
@@ -70,6 +77,7 @@ const CommentList = ({
             key={comment.id}
             data={comment}
             onFavoriteComment={onFavoriteComment}
+            menuItems={getMenuItems?.(comment)}
             isReplyFormOpen={replyFormCommentId === comment.id}
             onToggleReplyForm={() =>
               setReplyFormCommentId((id) => (id === comment.id ? null : comment.id))
@@ -87,6 +95,7 @@ const CommentList = ({
                 commentId={comment.id}
                 useFetchReplies={useFetchReplies}
                 onFavoriteComment={onFavoriteComment}
+                getMenuItems={getMenuItems}
               />
             }
           />

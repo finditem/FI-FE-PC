@@ -509,6 +509,11 @@
     "next": "다음 사진",
     "goTo": "{index}번째 사진 보기"
   },
+  "PostComments": {
+    "deleteComment": "댓글 삭제하기",
+    "deleteSuccess": "댓글 삭제가 완료되었어요",
+    "deleteError": "댓글 삭제에 실패했어요"
+  },
   "PostCommentInput": {
     "placeholder": "댓글을 작성해 보세요",
     "inputAriaLabel": "댓글 입력",

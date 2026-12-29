@@ -27,7 +27,10 @@ const createMockComment = (
  * 값은 Figma 게시글 상세 시안(FNC-029)의 예시를 따르고, 더 보기를 확인할 수 있게 한 번에 보여 주는 6개보다 많이 둔다.
  */
 export const MOCK_LIST_DETAIL_COMMENTS: CommentItemType[] = [
+  // Figma 내 댓글 메뉴 시안처럼 첫 댓글은 내가 쓴 댓글로 두어 삭제 메뉴를 확인한다.
   createMockComment(1, {
+    canEdit: true,
+    canDelete: true,
     authorResponse: {
       userId: 1,
       nickName: "글자확인용임시닉네임",
@@ -63,11 +66,12 @@ export const MOCK_LIST_DETAIL_REPLIES: Record<number, CommentItemType[]> = Objec
 
 /**
  * 게시글 상세 화면에서 댓글을 쓰는 사용자의 mock 상태. 댓글 등록 API를 옮기기 전까지 입력 칸과 등록 흐름을 확인하는 데 쓴다.
- * `shouldSubmitFail`을 `true`로 바꾸면 등록 실패 토스트가 나온다. 로그인 여부는 `MOCK_LIST_DETAIL_VIEWER.isLoggedIn`을 따른다.
+ * `shouldSubmitFail`, `shouldDeleteFail`을 `true`로 바꾸면 등록, 삭제 실패 토스트가 나온다. 로그인 여부는 `MOCK_LIST_DETAIL_VIEWER.isLoggedIn`을 따른다.
  */
 export const MOCK_COMMENT_WRITER = {
   userId: 999,
   nickName: "글자확인용임시닉네임",
   profileImage: "/mock/list-detail-avatar.webp",
   shouldSubmitFail: false,
+  shouldDeleteFail: false,
 };

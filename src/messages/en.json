@@ -509,6 +509,11 @@
     "next": "Next photo",
     "goTo": "View photo {index}"
   },
+  "PostComments": {
+    "deleteComment": "Delete comment",
+    "deleteSuccess": "Your comment has been deleted.",
+    "deleteError": "Failed to delete your comment."
+  },
   "PostCommentInput": {
     "placeholder": "Write a comment",
     "inputAriaLabel": "Comment input",
