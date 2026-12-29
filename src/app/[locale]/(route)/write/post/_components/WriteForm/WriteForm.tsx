@@ -69,7 +69,7 @@ const WriteForm = () => {
         <WriteDateSection />
         <WriteLocationSection />
 
-        {/* Figma `Brand -Solid (PC)`는 공통 Button solid normal과 색, 테두리, 그림자가 같고 높이(54px)와 글자(18px)만 크다.
+        {/* Figma `Brand -Solid (PC)`는 공통 Button solid normal과 색, 테두리, 그림자가 같고 높이(56px)와 글자(18px)만 크다.
             공통 크기에 없는 값이라 높이와 글자만 적고, 나머지는 공통 Button 스타일 상수를 그대로 가져온다. */}
         <button
           type="submit"
@@ -77,7 +77,7 @@ const WriteForm = () => {
           className={cn(
             BASE_STYLES,
             VARIANT_STYLES.solid.normal,
-            "mt-10 h-[54px] w-full text-h3-semibold"
+            "mt-10 h-14 w-full text-h3-semibold"
           )}
         >
           {t("submit")}
