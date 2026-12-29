@@ -109,3 +109,18 @@ Figma `FNC-036_채팅_사진 전송 (OS 이미지 업로드)_PC`(21242:214537), 
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [ ] 사진 전송 API 연결 (후속 작업)
+
+## 사진 메시지 (PC)
+
+Figma `FNC-036_채팅_사진 전송 (전송)_PC`(21242:216117, 21242:216492), `(전송실패)_PC`(21242:216744)를 기준으로 한다.
+
+- [x] `_types/ChatMessage`: 메시지 종류(`messageType`), 사진 주소(`imageUrls`), 화면 전송 상태(`status`)를 더한다
+- [x] mock: 1번 채팅방에 보낸 사진 5장, 5번 채팅방에 실패한 사진과 보내는 중인 사진
+- [x] `ChatMessageList/_internal/ChatImageGroup`: 360px 안에 줄마다 나눈 사진(5장은 2장과 3장), 보내는 중이면 흐린 사진과 로딩, 실패면 흐린 사진과 다시 보내기 버튼
+- [x] `ChatMessageList/_internal/ChatMessageItem`: 사진 메시지는 번역 버튼 없이 시각만 두고, 실패하면 시각 자리에 '전송실패'
+- [x] 네임스페이스 정하기: `ChatImageGroup`, '전송실패'는 `ChatMessageList.sendFailed`
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 시안 대조 수정: 사진 옆 시각과 '전송실패'를 사진에서 8px 띄우고, 다시 보내기 아이콘을 Figma `arrow-rotate-left-02` SVG(`ArrowRotateLeft`)로, 로딩 아이콘을 회색 `LoadingGray`로 바꾼다
+- [ ] 사진을 누르면 크게 보는 창(FI-FE `ImageViewerModal`), 다시 보내기 연결 (후속 작업)
