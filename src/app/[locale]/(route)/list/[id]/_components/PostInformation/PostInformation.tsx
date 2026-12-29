@@ -1,17 +1,12 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Icon } from "@/components/common";
-import { CHIP_TYPE_STYLE } from "@/components/common/Chip/ChipTypes";
-import { cn } from "@/utils";
+import { Chip, Icon } from "@/components/common";
 import PostActions from "./_internal/PostActions/PostActions";
 import PostChatButton from "./_internal/PostChatButton/PostChatButton";
 import PostItemDetails from "./_internal/PostItemDetails/PostItemDetails";
 import type { ListDetailPost } from "../../_types/ListDetailPost";
 
 const MAX_DISPLAY_COUNT = 9999;
-
-// TODO(수현): 확인 필요 - 시안 칩은 높이 28px·글자 14px인데 공통 `Chip`에는 이 크기가 없어 색만 가져와 그린다.
-const CHIP_STYLE = "inline-flex h-7 items-center rounded-full px-3 text-body2-semibold";
 
 const formatCount = (count: number) =>
   count > MAX_DISPLAY_COUNT ? `${MAX_DISPLAY_COUNT.toLocaleString()}+` : count.toLocaleString();
@@ -56,9 +51,7 @@ const PostInformation = ({ post }: { post: ListDetailPost }) => {
               <div className="flex items-center justify-between">
                 <div className="flex gap-2">
                   {chips.map(({ label, type }) => (
-                    <span key={type} className={cn(CHIP_STYLE, CHIP_TYPE_STYLE[type])}>
-                      {label}
-                    </span>
+                    <Chip key={type} label={label} type={type} size="large" />
                   ))}
                 </div>
                 <PostActions post={post} />
