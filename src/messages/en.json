@@ -509,6 +509,15 @@
     "next": "Next photo",
     "goTo": "View photo {index}"
   },
+  "PostCommentInput": {
+    "placeholder": "Write a comment",
+    "inputAriaLabel": "Comment input",
+    "profileAlt": "My profile photo",
+    "attachAriaLabel": "Attach image",
+    "submit": "Post comment",
+    "submitError": "Couldn't post your comment. Please try again later.",
+    "replySubmitError": "Couldn't post your reply. Please try again later."
+  },
   "PostInformation": {
     "postType": {
       "LOST": "Lost",
@@ -547,7 +556,22 @@
     "blockConfirmCancel": "Cancel",
     "blockConfirmSubmit": "Block",
     "blockSuccess": "Blocked the author.",
-    "blockError": "Couldn't block the author."
+    "blockError": "Couldn't block the author.",
+    "foundStatus": "Recovered",
+    "editPost": "Edit post",
+    "deletePost": "Delete post",
+    "changeToFound": "Mark as found",
+    "changeToSearching": "Mark as searching",
+    "changeToFoundSuccess": "Changed the post's status to Found.",
+    "changeToSearchingSuccess": "Marked as searching.",
+    "changeToFoundError": "Couldn't change the post's status to Found.",
+    "changeToSearchingError": "Couldn't change the post's status to Searching.",
+    "deleteConfirmTitle": "Are you sure you want to delete this?",
+    "deleteConfirmDescription": "This can't be undone once the post is deleted.",
+    "deleteConfirmCancel": "Cancel",
+    "deleteConfirmSubmit": "Delete",
+    "deleteSuccess": "Post deleted.",
+    "deleteError": "Couldn't delete the post."
   },
   "Badge": {
     "label": {
@@ -840,6 +864,11 @@
     "unlikeAriaLabel": "Unlike comment",
     "profileAlt": "{nickname}'s profile picture",
     "menuAriaLabel": "Comment menu",
-    "writeReply": "Reply"
+    "writeReply": "Reply",
+    "replyPlaceholder": "Reply to @{nickname}",
+    "replyInputAriaLabel": "Reply input",
+    "cancelReply": "Cancel",
+    "attachAriaLabel": "Attach image",
+    "submitReply": "Post reply"
   }
 }

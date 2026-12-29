@@ -1,6 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Chip, Icon } from "@/components/common";
+import type { ChipType } from "@/components/common";
+import { useChangePostStatus } from "../../_hooks/useChangePostStatus/useChangePostStatus";
 import PostActions from "./_internal/PostActions/PostActions";
 import PostChatButton from "./_internal/PostChatButton/PostChatButton";
 import PostItemDetails from "./_internal/PostItemDetails/PostItemDetails";
@@ -16,6 +20,7 @@ const formatCount = (count: number) =>
  *
  * @remarks
  * - 너비는 560px이고, 위에서부터 칩과 버튼, 제목, 작성자, 본문, 등록 시각과 조회·즐겨찾기 수, 장소·날짜 칸을 둡니다.
+ * - 첫 칩은 찾는 중이면 분실·발견을, 찾았음 상태면 되찾음을 보여 줍니다. 내 게시글 메뉴에서 상태를 바꾸면 칩도 함께 바뀝니다.
  * - 버튼 위 467px 안에서만 세로로 스크롤되고, 아래 끝은 흰색으로 흐려 다음 내용이 있음을 보여 줍니다.
  * - 맨 아래에 채팅하러 가기 버튼을 고정해 둡니다. 누르면 로그인 안내 모달이 열립니다.
  *
@@ -31,11 +36,14 @@ const formatCount = (count: number) =>
 const PostInformation = ({ post }: { post: ListDetailPost }) => {
   const t = useTranslations("PostInformation");
   const { postType, category, title, content, author, createdAt, viewCount, favoriteCount } = post;
+  const { postStatus, isPending, togglePostStatus } = useChangePostStatus(post.postStatus);
 
-  const chips = [
-    { label: t(`postType.${postType}`), type: "brandSubtle" },
+  const chips: { label: string; type: ChipType }[] = [
+    postStatus === "FOUND"
+      ? { label: t("foundStatus"), type: "toast" }
+      : { label: t(`postType.${postType}`), type: "brandSubtle" },
     { label: t(`category.${category}`), type: "neutralStrong" },
-  ] as const;
+  ];
 
   const counts = [
     { icon: "Eye", label: t("viewCount", { count: viewCount }) },
@@ -54,7 +62,12 @@ const PostInformation = ({ post }: { post: ListDetailPost }) => {
                     <Chip key={type} label={label} type={type} size="large" />
                   ))}
                 </div>
-                <PostActions post={post} />
+                <PostActions
+                  post={post}
+                  postStatus={postStatus}
+                  isStatusPending={isPending}
+                  onToggleStatus={togglePostStatus}
+                />
               </div>
               <h1 className="text-h1-bold text-layout-header-default">{title}</h1>
             </div>
