@@ -171,6 +171,27 @@
     "nativeLabel": "Share",
     "copyLabel": "Copy link"
   },
+  "ReportModal": {
+    "title": "Report",
+    "close": "Close",
+    "reasonLabel": "Reason for report",
+    "reasonPlaceholder": "Choose a reason",
+    "detailsLabel": "Details (optional)",
+    "detailsPlaceholder": "Tell us more about the issue.",
+    "cancel": "Cancel",
+    "submit": "Block and report",
+    "submitSuccess": "Your report has been submitted.",
+    "submitError": "Failed to submit your report."
+  },
+  "ReportReasons": {
+    "IRRELEVANT_CONTENT": "This isn't actually a lost or found item.",
+    "DUPLICATE": "This was posted multiple times.",
+    "SPAM": "This is unrelated promotional content.",
+    "OFFENSIVE_LANGUAGE": "This contains offensive language.",
+    "EXTORTION": "Someone is demanding money for the item's return.",
+    "FALSE_CLAIM": "Someone other than the owner is claiming this item.",
+    "ETC": "Something else is wrong."
+  },
   "TermsAgreement": {
     "defaultTitle": "Sign up",
     "descriptionLine1": "Please review and agree to",
