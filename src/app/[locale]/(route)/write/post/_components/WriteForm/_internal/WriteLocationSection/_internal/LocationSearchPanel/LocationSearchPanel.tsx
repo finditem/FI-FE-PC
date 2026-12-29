@@ -52,7 +52,7 @@ const LocationSearchPanel = ({ panelRef, onSelect, onClose }: LocationSearchPane
       id="write-location-panel"
       role="dialog"
       aria-labelledby="write-location-panel-title"
-      className="mt-2.5 flex flex-col gap-[18px] rounded-[10px] p-8 shadow-[0_4px_12px_rgba(0,0,0,0.12)] bg-fill-neutral-normal-default"
+      className="mt-1 flex flex-col gap-[18px] rounded-[10px] p-8 shadow-[0_4px_12px_rgba(0,0,0,0.12)] bg-fill-neutral-normal-default"
     >
       <div className="flex items-center justify-between px-1">
         <p
