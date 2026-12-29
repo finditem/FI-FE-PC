@@ -502,6 +502,10 @@
   "ListDetailLayout": {
     "title": "게시글 상세"
   },
+  "ListDetailSkeleton": {
+    "loadingAriaLabel": "게시글을 불러오는 중",
+    "loadError": "게시글 불러오기에 실패했어요"
+  },
   "PostImageCarousel": {
     "label": "게시글 사진",
     "imageAlt": "게시글 사진 {index}/{total}",
