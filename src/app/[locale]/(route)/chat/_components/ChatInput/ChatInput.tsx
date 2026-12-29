@@ -91,7 +91,7 @@ const ChatInput = ({ isDisabled = false }: { isDisabled?: boolean }) => {
         disabled={isDisabled}
         aria-label={t("messageLabel")}
         placeholder={isDisabled ? t("placeholderWithdrawn") : t("placeholder")}
-        className="caret-neutral-strong-default max-h-[120px] min-h-11 min-w-0 flex-1 resize-none rounded-[24px] bg-flatGray-25 px-4 py-2.5 text-body1-medium text-layout-header-default outline-none pc-scrollbar placeholder:text-neutral-normal-placeholder"
+        className="max-h-[120px] min-h-11 min-w-0 flex-1 resize-none rounded-[24px] bg-flatGray-25 px-4 py-2.5 text-body1-medium text-layout-header-default caret-flatGray-600 outline-none pc-scrollbar placeholder:text-neutral-normal-placeholder"
       />
       <button
         type="submit"

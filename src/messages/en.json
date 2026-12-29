@@ -707,6 +707,20 @@
     "placeholderWithdrawn": "This user has left the service.",
     "send": "Send"
   },
+  "ChatMessageList": {
+    "label": "Messages",
+    "translate": "Translate message",
+    "date": "{weekday}, {month}/{day}/{year}",
+    "weekday": {
+      "SUN": "Sunday",
+      "MON": "Monday",
+      "TUE": "Tuesday",
+      "WED": "Wednesday",
+      "THU": "Thursday",
+      "FRI": "Friday",
+      "SAT": "Saturday"
+    }
+  },
   "ChatFilterModal": {
     "title": "Filter",
     "field": {

@@ -707,6 +707,20 @@
     "placeholderWithdrawn": "상대방이 탈퇴한 회원입니다.",
     "send": "보내기"
   },
+  "ChatMessageList": {
+    "label": "메시지 목록",
+    "translate": "메시지 번역",
+    "date": "{year}. {month}. {day} {weekday}",
+    "weekday": {
+      "SUN": "일요일",
+      "MON": "월요일",
+      "TUE": "화요일",
+      "WED": "수요일",
+      "THU": "목요일",
+      "FRI": "금요일",
+      "SAT": "토요일"
+    }
+  },
   "ChatFilterModal": {
     "title": "필터",
     "field": {
