@@ -17,7 +17,7 @@ import { useRouter } from "@/i18n/navigation";
  * - '분실물 찾기 완료'를 누르면 후기를 남길지 묻는 모달을 열고, 메뉴에서 그 항목을 뺍니다. 모달의 48px 그림은 공통 `ConfirmModal` 아이콘(20px 원형)과 달라 제목 위에 직접 그립니다.
  * - '채팅방 나가기'는 `ConfirmModal`로 한 번 더 묻고, 나가기를 누르면 채팅방을 닫고 채팅 목록만 남깁니다.
  * - '채팅방 나가기' 글자색은 Figma `Accents/Red`(#ff383c)입니다. 공통 `danger`(#ff4242)와 달라 값을 그대로 씁니다.
- * - Figma 느낌표 아이콘(24px 틀)과 원 크기가 같도록 18px 원본인 `Information` 아이콘을 22px로 그립니다.
+ * - 더보기 버튼 아이콘은 Figma `icon/alert-circle`(24px)을 내려받은 `AlertCircle`입니다.
  *
  * @param canMarkFound - 내 게시글이라 찾기 완료로 바꿀 수 있는지 여부 (default: false)
  *
@@ -115,7 +115,7 @@ const ChatRoomMenu = ({ canMarkFound = false }: { canMarkFound?: boolean }) => {
           onClick={() => setIsOpen((prev) => !prev)}
           className="size-10 rounded-full flex-center"
         >
-          <Icon name="Information" size={22} />
+          <Icon name="AlertCircle" size={24} />
         </button>
       </div>
 
