@@ -1,0 +1,84 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { KebabMenu, KebabMenuButton } from "@/components/common";
+import type { KebabMenuItem } from "@/components/common";
+import { usePopoverOutsideClose } from "@/hooks";
+
+interface PostMoreMenuProps {
+  /** 더보기 버튼에 붙일 클래스 (칸 크기 등) */
+  buttonClassName: string;
+  /** 위에서 아래 순으로 그릴 메뉴 항목. 항목을 누르면 메뉴를 먼저 닫고 `onClick`을 호출합니다. */
+  items: KebabMenuItem[];
+}
+
+/**
+ * 게시글 더보기 버튼과 누르면 여는 메뉴입니다. Figma `FNC-029_게시글_상세조회_타인 더보기_PC`, `FNC-026_게시글_수정_내페이지 더보기_PC`를 따릅니다.
+ *
+ * @remarks
+ * - 공통 `KebabMenu` Small 크기로 `items`를 그리고, 더보기 버튼 바로 아래에 오른쪽 끝을 맞춰 띄웁니다.
+ * - 다른 사람의 글이면 작성자 신고하기·차단하기를, 내 글이면 수정하기·삭제하기·상태 변경을 넘깁니다.
+ * - 더보기 버튼을 다시 누르거나, 메뉴 밖을 누르거나, Esc를 누르면 닫힙니다.
+ *
+ * @author suhyeon
+ *
+ * @example
+ * ```tsx
+ * <PostMoreMenu
+ *   buttonClassName="size-[50px]"
+ *   items={[{ text: t("reportAuthor"), icon: { name: "UserReport" }, onClick: openReport }]}
+ * />
+ * ```
+ */
+const PostMoreMenu = ({ buttonClassName, items }: PostMoreMenuProps) => {
+  const t = useTranslations("PostInformation");
+  const [isOpen, setIsOpen] = useState(false);
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  const close = () => setIsOpen(false);
+
+  usePopoverOutsideClose(isOpen, anchorRef, menuRef, close);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
+  const selectAndClose = (action?: () => void) => () => {
+    close();
+    action?.();
+  };
+
+  return (
+    <div className="relative">
+      <div ref={anchorRef}>
+        <KebabMenuButton
+          ariaLabel={t("menuAriaLabel")}
+          aria-expanded={isOpen}
+          aria-haspopup="menu"
+          onClick={() => setIsOpen((prev) => !prev)}
+          className={buttonClassName}
+        />
+      </div>
+
+      {isOpen && (
+        <div ref={menuRef} className="absolute right-0 top-full z-20">
+          <KebabMenu
+            size="small"
+            items={items.map((item) => ({ ...item, onClick: selectAndClose(item.onClick) }))}
+          />
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default PostMoreMenu;
