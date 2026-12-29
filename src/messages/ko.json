@@ -652,7 +652,11 @@
     "locationSearchExample": "예) 아차산로 100, 서울 성동구 성수동1가",
     "locationSearchEmpty": "검색 결과가 없습니다.",
     "locationResultsLabel": "검색 결과",
-    "submit": "작성 완료"
+    "submit": "작성 완료",
+    "noImageConfirmTitle": "사진을 첨부하지 않고\n등록하시겠습니까?",
+    "noImageConfirmContent": "사진을 첨부하시면 유실물을 찾는데 더 도움이 돼요.",
+    "noImageConfirmCancel": "아니요",
+    "noImageConfirmSubmit": "이미지 없이 등록"
   },
   "ChatLayout": {
     "title": "채팅 목록",
