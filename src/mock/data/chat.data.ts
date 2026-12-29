@@ -22,6 +22,7 @@ export const MOCK_CHAT_ROOMS = [
       category: "WALLET" as const,
       address: "서울시 강남구 신사동",
       thumbnailUrl: "/mock/list-police-wallet.webp",
+      isMine: false,
     },
     messageType: "TEXT" as const,
     lastMessage:
@@ -45,6 +46,7 @@ export const MOCK_CHAT_ROOMS = [
       category: "ID_CARD" as const,
       address: "서울시 마포구 합정동",
       thumbnailUrl: null,
+      isMine: true,
     },
     messageType: "TEXT" as const,
     lastMessage: "지갑 안에 신분증이 있어서 연락드려요. 혹시 주인분 맞으실까요?",
@@ -67,6 +69,7 @@ export const MOCK_CHAT_ROOMS = [
       category: "WALLET" as const,
       address: "서울시 중구 회현동",
       thumbnailUrl: "/mock/list-police-wallet.webp",
+      isMine: false,
     },
     messageType: "TEXT" as const,
     lastMessage:
@@ -90,6 +93,7 @@ export const MOCK_CHAT_ROOMS = [
       category: "ETC" as const,
       address: "서울시 서초구 서초동",
       thumbnailUrl: null,
+      isMine: false,
     },
     messageType: "TEXT" as const,
     lastMessage: "비 오는 날 버스정류장에 두고 가신 분 계신가요? 우산 보관 중입니다.",
@@ -112,6 +116,7 @@ export const MOCK_CHAT_ROOMS = [
       category: "ELECTRONICS" as const,
       address: "서울시 성동구 성수동",
       thumbnailUrl: null,
+      isMine: false,
     },
     messageType: "TEXT" as const,
     lastMessage: "카페 테이블 위에 두고 가신 것 같아요. 케이스에 스티커 붙어 있었어요!",
@@ -134,6 +139,7 @@ export const MOCK_CHAT_ROOMS = [
       category: "ETC" as const,
       address: "서울시 중구 회현동",
       thumbnailUrl: null,
+      isMine: false,
     },
     messageType: "TEXT" as const,
     lastMessage:

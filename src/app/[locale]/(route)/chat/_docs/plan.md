@@ -139,3 +139,16 @@ Figma `FNC-036_채팅_신고하기_PC`(21242:218674), `FNC-036_채팅_채팅방�
 - [ ] 차단·신고하기: 신고 모달(`design/report-modal`)과 차단 모달이 들어오면 신고·차단 선택 시트를 연다 (후속 작업)
 - [x] 시안 대조 수정: 더보기 버튼 아이콘을 18px `Information`을 키워 쓰던 것에서 Figma `icon/alert-circle` SVG(`AlertCircle`, 24px)로 바꾼다
 - [ ] 채팅방 나가기 API 연결 (후속 작업)
+
+## 분실물 찾기 완료 (PC)
+
+Figma `FNC-039_채팅_찾음완료_PC` 두 장(21534:160411, 21606:65587)을 기준으로 한다. 내 게시글 채팅방의 더보기 메뉴에 '분실물 찾기 완료'를 더하고, 누르면 후기를 남길지 묻는다.
+
+- [x] `_types/ChatRoom`, mock: 내 게시글인지(`isMine`)를 더하고 2번 채팅방을 내 게시글로 둔다
+- [x] `ChatRoomMenu`: 내 게시글이면 아이콘이 있는 medium 메뉴(분실물 찾기 완료, 차단·신고하기, 채팅방 나가기)를 연다
+- [x] 찾기 완료를 누르면 후기 모달(나중에, 후기 남기기)을 열고 메뉴에서 그 항목을 뺀다
+- [x] `src/messages/ko.json`, `en.json`에 `ChatRoomMenu` 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [x] 시안 대조 수정: 메뉴 아이콘 색을 Figma에 맞춘다. `check-broken`은 #009e53에서 #00b76e로, `logout`은 #ff4242에서 #ff383c로 바꾼다. 두 아이콘은 이 메뉴에서만 쓴다
+- [ ] 찾기 완료 API 연결, 후기 남기기에서 후기 작성 화면(FNC-040)으로 이동 (후속 작업)

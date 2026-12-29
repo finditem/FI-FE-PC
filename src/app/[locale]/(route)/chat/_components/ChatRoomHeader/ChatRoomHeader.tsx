@@ -54,7 +54,7 @@ const ChatRoomHeader = ({ room }: { room: ChatRoom }) => {
             {contactUser.withdrawn ? t("withdrawnUser") : contactUser.nickname}
           </h2>
         </div>
-        <ChatRoomMenu />
+        <ChatRoomMenu canMarkFound={postInfo.isMine} />
       </div>
 
       <Link

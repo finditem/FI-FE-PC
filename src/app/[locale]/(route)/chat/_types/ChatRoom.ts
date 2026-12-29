@@ -29,6 +29,8 @@ export interface ChatRoom {
     address: string;
     /** 비어 있으면 카테고리 타일을 보여 줍니다. */
     thumbnailUrl: string | null;
+    /** 내가 쓴 게시글이면 채팅방 메뉴에 '분실물 찾기 완료'를 보여 줍니다. */
+    isMine: boolean;
   };
   messageType: ChatMessageType | null;
   lastMessage: string | null;

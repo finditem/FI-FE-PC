@@ -702,7 +702,12 @@
     "leaveTitle": "Leave this chat?",
     "leaveContent": "Leaving deletes the whole conversation, and it can't be restored.",
     "leaveCancel": "No",
-    "leaveConfirm": "Leave"
+    "leaveConfirm": "Leave",
+    "markFound": "Mark as found",
+    "reviewTitle": "Leave a thank-you review?",
+    "reviewContent": "Share your thanks with the person who helped you find your item.",
+    "reviewLater": "Later",
+    "reviewWrite": "Write a review"
   },
   "ChatRoomIntro": {
     "LOST": "Did you find this item?\nReach out to the owner first.",
