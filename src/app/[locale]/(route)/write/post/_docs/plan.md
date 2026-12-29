@@ -67,6 +67,10 @@
 - [x] 번역: `WriteForm` 네임스페이스에 확인 모달 키를 ko, en 동시 추가
 - [x] 번역: `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 
+## 위치 등록 창과 작성 완료 버튼 간격 (Figma `FNC-022_게시글_작성_위치_PC`)
+
+- [x] 위치 등록 창을 떠 있는 창(`absolute`) 대신 등록칸 아래 자리를 차지하게 바꿔, 창이 열려도 창과 작성 완료 버튼 사이 80px 간격 유지
+
 ## 후속 작업
 
 - [ ] 위치 검색 API(VWorld) 연동

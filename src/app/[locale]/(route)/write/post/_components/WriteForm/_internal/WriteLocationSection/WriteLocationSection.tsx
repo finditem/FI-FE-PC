@@ -19,7 +19,7 @@ import LocationSearchPanel from "./_internal/LocationSearchPanel/LocationSearchP
  *
  * @remarks
  * - 등록한 주소가 있으면 검정 글자로, 없으면 안내 문구를 회색으로 보여 줍니다. 앞에는 초록 위치 아이콘이 붙습니다.
- * - 칸을 누르면 아래 10px 띄워 위치 등록 창을 열고, 검색 결과를 고르면 `address`에 넣은 뒤 닫습니다.
+ * - 칸을 누르면 아래 10px 띄워 위치 등록 창을 열고, 검색 결과를 고르면 `address`에 넣은 뒤 닫습니다. 창은 떠 있지 않고 자리를 차지하므로 작성 완료 버튼을 아래로 밀어냅니다.
  * - 닫기 버튼, 창 밖 클릭, Esc로 고르지 않고 닫습니다. 닫기 버튼과 Esc로 닫으면 등록칸에 포커스를 되돌립니다.
  *
  * @author suhyeon
