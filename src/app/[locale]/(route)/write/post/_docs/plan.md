@@ -51,9 +51,18 @@
 - [x] 번역: `WriteForm` 네임스페이스에 이미지 첨부 키를 ko, en 동시 추가
 - [x] 번역: `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 
+## 위치 등록 창 (Figma `글쓰기_위치등록창`, `글쓰기_위치등록창_검색 결과`)
+
+- [x] 검색 결과 mock(`MOCK_WRITE_LOCATION_RESULTS`)을 `src/mock/data/write.data.ts`에 추가
+- [x] `LocationSearchPanel`: 제목과 닫기 버튼, 검색칸, 안내 문구(검색 전), 결과 없음 문구, 결과 목록(동/도로명 초록 강조, 호버 배경)
+- [x] 위치 등록칸을 누르면 아래에 창을 열고, 결과를 고르면 `address`에 넣은 뒤 닫기
+- [x] 닫기 버튼, 창 밖 클릭, Esc로 닫기. 검색칸에서 Enter를 눌러도 글쓰기 폼이 제출되지 않게 막기
+- [x] 번역: `WriteForm` 네임스페이스에 위치 등록 창 키를 ko, en 동시 추가
+- [x] 번역: `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+
 ## 후속 작업
 
-- [ ] 위치 등록 창과 검색 결과 목록
+- [ ] 위치 검색 API(VWorld) 연동
 - [ ] 이미지 없이 작성 완료를 누르면 확인 모달 띄우기(`FNC-024_게시글_이미지첨부_확인모달_PC`, 게시글 작성 API 연동과 함께)
 - [ ] 작성 완료 버튼 그림자와 테두리 그라데이션 값 확인
 - [ ] 게시글 작성 API 연동
