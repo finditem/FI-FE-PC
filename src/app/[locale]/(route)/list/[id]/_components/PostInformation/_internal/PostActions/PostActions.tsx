@@ -2,10 +2,13 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Bookmark, ContentShareModal, Icon, KebabMenuButton } from "@/components/common";
+import { Bookmark, ContentShareModal, Icon, ReportModal } from "@/components/common";
 import { GuestLoginModal } from "@/components/domain";
+import { MOCK_LIST_DETAIL_VIEWER } from "@/mock/data";
 import { useToggleFavorite } from "../../../../_hooks/useToggleFavorite/useToggleFavorite";
 import type { ListDetailPost } from "../../../../_types/ListDetailPost";
+import BlockAuthorModal from "../BlockAuthorModal/BlockAuthorModal";
+import PostMoreMenu from "../PostMoreMenu/PostMoreMenu";
 
 const ACTION_BUTTON_STYLE = "flex size-[50px] items-center justify-center";
 
@@ -16,7 +19,7 @@ const ACTION_BUTTON_STYLE = "flex size-[50px] items-center justify-center";
  * - 버튼은 Figma대로 50px 칸 가운데에 24px 아이콘을 두고 2px 간격으로 놓습니다.
  * - 즐겨찾기는 `useToggleFavorite`로 켜고 끄며 결과를 토스트로 알립니다. 로그인하지 않았으면 공통 `GuestLoginModal`을 띄웁니다.
  * - 공유를 누르면 지금 주소로 `ContentShareModal`을 엽니다. 카카오톡 공유 카드에는 게시글 제목, 본문, 대표 사진, 주소를 넣습니다.
- * - 더보기는 아직 모양만 있습니다.
+ * - 더보기를 누르면 `PostMoreMenu`로 작성자 신고하기·차단하기 메뉴를 엽니다. 신고하기는 `ReportModal`을, 차단하기는 `BlockAuthorModal`을 엽니다. 로그인하지 않았으면 메뉴를 고른 뒤 `GuestLoginModal`을 띄웁니다.
  *
  * @param post - 보여 주는 게시글
  *
@@ -32,10 +35,21 @@ const PostActions = ({ post }: { post: ListDetailPost }) => {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   // 공유 주소는 브라우저에서만 알 수 있어 공유 버튼을 누를 때 정한다. 빈 문자열이면 모달을 닫은 상태다.
   const [shareLink, setShareLink] = useState("");
+  const [isReportOpen, setIsReportOpen] = useState(false);
+  const [isBlockOpen, setIsBlockOpen] = useState(false);
   const { isFavorite, isPending, toggleFavorite } = useToggleFavorite({
     initialIsFavorite: post.isFavorite,
     onLoginRequired: () => setIsLoginModalOpen(true),
   });
+
+  // TODO(수현): 로그인 상태를 옮길 때 mock 대신 실제 로그인 여부로 바꾼다.
+  const requireLogin = (action: () => void) => () => {
+    if (!MOCK_LIST_DETAIL_VIEWER.isLoggedIn) {
+      setIsLoginModalOpen(true);
+      return;
+    }
+    action();
+  };
 
   return (
     <div className="flex gap-0.5">
@@ -54,10 +68,21 @@ const PostActions = ({ post }: { post: ListDetailPost }) => {
       >
         <Icon name="Share" size={24} />
       </button>
-      {/* TODO(수현): 더보기 메뉴(수정·삭제·신고)를 옮길 때 동작을 붙인다. */}
-      <KebabMenuButton ariaLabel={t("menuAriaLabel")} className={ACTION_BUTTON_STYLE} />
+      {/* TODO(수현): 내 게시글이면 수정·삭제·찾음 상태 변경 메뉴로 나눈다. */}
+      <PostMoreMenu
+        buttonClassName={ACTION_BUTTON_STYLE}
+        onReport={requireLogin(() => setIsReportOpen(true))}
+        onBlock={requireLogin(() => setIsBlockOpen(true))}
+      />
 
       <GuestLoginModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
+      <ReportModal
+        isOpen={isReportOpen}
+        onClose={() => setIsReportOpen(false)}
+        targetType="POST"
+        targetId={post.postId}
+      />
+      <BlockAuthorModal isOpen={isBlockOpen} onClose={() => setIsBlockOpen(false)} />
       <ContentShareModal
         isOpen={shareLink !== ""}
         onClose={() => setShareLink("")}
