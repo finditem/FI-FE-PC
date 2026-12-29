@@ -15,11 +15,18 @@ export type WritePostTypeParam = keyof typeof WRITE_POST_TYPE;
 /** 이미지는 최대 5장까지 첨부할 수 있다. */
 export const WRITE_IMAGE_MAX_COUNT = 5;
 
+/** 이미지 한 장의 최대 용량(10MB). 첨부 안내 문구와 같다. */
+export const WRITE_IMAGE_MAX_BYTES = 10 * 1024 * 1024;
+
+/** 첨부할 수 있는 이미지 형식. 파일 선택 창의 `accept`와 고른 파일 검사에 함께 쓴다. */
+export const WRITE_IMAGE_ACCEPT_TYPES = ["image/jpeg", "image/png"];
+
 /** 제목·내용 최대 글자 수. FI-FE `postWriteFormSchema`와 같다. */
 export const WRITE_TITLE_MAX_LENGTH = 50;
 export const WRITE_CONTENT_MAX_LENGTH = 500;
 
 export const WRITE_FORM_DEFAULT_VALUES: PostWriteFormValues = {
+  images: [],
   category: "",
   title: "",
   content: "",

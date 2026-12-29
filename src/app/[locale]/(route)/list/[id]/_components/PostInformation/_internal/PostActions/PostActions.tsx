@@ -4,12 +4,12 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Bookmark, ContentShareModal, Icon, ReportModal } from "@/components/common";
 import type { KebabMenuItem } from "@/components/common";
+import { GuestLoginModal } from "@/components/domain";
 import { MOCK_LIST_DETAIL_VIEWER } from "@/mock/data";
 import { useToggleFavorite } from "../../../../_hooks/useToggleFavorite/useToggleFavorite";
 import type { ListDetailPost } from "../../../../_types/ListDetailPost";
 import BlockAuthorModal from "../BlockAuthorModal/BlockAuthorModal";
 import DeletePostModal from "../DeletePostModal/DeletePostModal";
-import LoginRequiredModal from "../LoginRequiredModal/LoginRequiredModal";
 import PostMoreMenu from "../PostMoreMenu/PostMoreMenu";
 
 const ACTION_BUTTON_STYLE = "flex size-[50px] items-center justify-center";
@@ -35,9 +35,9 @@ interface PostActionsProps {
  *
  * @remarks
  * - 버튼은 Figma대로 50px 칸 가운데에 24px 아이콘을 두고 2px 간격으로 놓습니다.
- * - 즐겨찾기는 `useToggleFavorite`로 켜고 끄며 결과를 토스트로 알립니다. 로그인하지 않았으면 `LoginRequiredModal`을 띄웁니다.
+ * - 즐겨찾기는 `useToggleFavorite`로 켜고 끄며 결과를 토스트로 알립니다. 로그인하지 않았으면 공통 `GuestLoginModal`을 띄웁니다.
  * - 공유를 누르면 지금 주소로 `ContentShareModal`을 엽니다. 카카오톡 공유 카드에는 게시글 제목, 본문, 대표 사진, 주소를 넣습니다.
- * - 다른 사람의 글에서 더보기를 누르면 `PostMoreMenu`로 작성자 신고하기·차단하기 메뉴를 엽니다. 신고하기는 `ReportModal`을, 차단하기는 `BlockAuthorModal`을 엽니다. 로그인하지 않았으면 메뉴를 고른 뒤 `LoginRequiredModal`을 띄웁니다.
+ * - 다른 사람의 글에서 더보기를 누르면 `PostMoreMenu`로 작성자 신고하기·차단하기 메뉴를 엽니다. 신고하기는 `ReportModal`을, 차단하기는 `BlockAuthorModal`을 엽니다. 로그인하지 않았으면 메뉴를 고른 뒤 `GuestLoginModal`을 띄웁니다.
  * - 내 글이면 게시글 수정하기·삭제하기·상태 변경 메뉴를 엽니다. 삭제하기는 `DeletePostModal`을 열고, 상태 변경은 `onToggleStatus`를 호출합니다.
  *
  * @author suhyeon
@@ -135,7 +135,7 @@ const PostActions = ({ post, postStatus, isStatusPending, onToggleStatus }: Post
         items={MOCK_LIST_DETAIL_VIEWER.isMine ? myMenuItems : authorMenuItems}
       />
 
-      <LoginRequiredModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
+      <GuestLoginModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
       <ReportModal
         isOpen={isReportOpen}
         onClose={() => setIsReportOpen(false)}

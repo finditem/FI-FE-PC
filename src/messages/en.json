@@ -271,6 +271,12 @@
       "ETC": "Other"
     }
   },
+  "GuestLoginModal": {
+    "title": "Login required",
+    "description": "Please log in to use this service.",
+    "close": "Close",
+    "login": "Log in"
+  },
   "HomeItemCard": {
     "thumbnailAlt": "Photo of {title}",
     "postType": {
@@ -525,10 +531,6 @@
     "lostDate": "Date lost",
     "foundDate": "Date found",
     "startChat": "Start chatting",
-    "loginRequiredTitle": "Login required",
-    "loginRequiredDescription": "Please log in to use this service.",
-    "loginRequiredClose": "Close",
-    "loginRequiredConfirm": "Log in",
     "favoriteAdded": "Post bookmarked",
     "favoriteRemoved": "Post removed from bookmarks",
     "favoriteFailed": "Couldn't save the bookmark",
@@ -652,6 +654,19 @@
   "WriteForm": {
     "imageButtonLabel": "Attach images ({count}/{max})",
     "imageGuide": "You can attach up to 5 images, 10MB max each. (jpg, jpeg, png)",
+    "imageListLabel": "Attached images",
+    "imageAlt": "Attached image {number}",
+    "imagePrimaryBadge": "Main",
+    "imageDelete": "Delete attached image {number}",
+    "imageReorder": "Attached image {number}, drag to reorder",
+    "imageReorderInstructions": "Press Space or Enter to pick up an image, move it with the left or right arrow keys, then press Space or Enter again to drop it. Press Esc to cancel. The image in the first position becomes the main image.",
+    "imageReorderStart": "Picked up attached image {number}.",
+    "imageReorderOver": "Moving to position {number}.",
+    "imageReorderEnd": "Dropped at position {number}.",
+    "imageReorderCancel": "Image reordering was canceled.",
+    "imageUploadSucceeded": "Images added",
+    "imageUploadFailed": "Failed to add images",
+    "imageMaxCountWarning": "You can attach up to {max} images.",
     "categoryLabel": "Category",
     "categoryPlaceholder": "Select a category.",
     "categoryPanelTitle": "Select a category",
@@ -673,7 +688,19 @@
     "dateLabel": "Date",
     "locationLabel": "Location",
     "locationPlaceholder": "Register a location.",
-    "submit": "Post"
+    "locationPanelTitle": "Register location",
+    "locationPanelClose": "Close location registration",
+    "locationSearchLabel": "Search area",
+    "locationSearchPlaceholder": "Enter an area name.",
+    "locationSearchGuide": "Try searching by neighborhood or street name.",
+    "locationSearchExample": "e.g. 100 Achasan-ro, Seongsu-dong 1-ga, Seongdong-gu, Seoul",
+    "locationSearchEmpty": "No results found.",
+    "locationResultsLabel": "Search results",
+    "submit": "Post",
+    "noImageConfirmTitle": "Post without\nadding photos?",
+    "noImageConfirmContent": "Adding photos makes it easier to find the item.",
+    "noImageConfirmCancel": "No",
+    "noImageConfirmSubmit": "Post without images"
   },
   "ChatLayout": {
     "title": "Chats",
@@ -684,7 +711,8 @@
     "region": "Select area",
     "sort": "Sort",
     "type": "Found/Lost",
-    "listLabel": "Chat rooms"
+    "listLabel": "Chat rooms",
+    "loadFailed": "Couldn't load your chats"
   },
   "ChatListItem": {
     "withdrawnUser": "Deleted user",
@@ -695,9 +723,33 @@
     "hoursAgo": "{count}h ago",
     "daysAgo": "{count}d ago"
   },
+  "ChatListState": {
+    "emptyTitle": "No chats yet",
+    "emptyDescription": "Your chats will appear here once you start one.",
+    "loading": "Loading chats..."
+  },
   "ChatRoomEmpty": {
     "title": "Select a chat to start",
     "description": "Choose a chat from the list on the left\nto see the conversation."
+  },
+  "ChatRoomHeader": {
+    "withdrawnUser": "Deleted user",
+    "menu": "Chat room menu",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    }
+  },
+  "ChatRoomIntro": {
+    "LOST": "Did you find this item?\nReach out to the owner first.",
+    "FOUND": "Check whether this is your item.\nSend a message to the finder."
+  },
+  "ChatInput": {
+    "attachImage": "Attach photo",
+    "messageLabel": "Message",
+    "placeholder": "Send a message",
+    "placeholderWithdrawn": "This user has left the service.",
+    "send": "Send"
   },
   "ChatFilterModal": {
     "title": "Filter",
@@ -741,5 +793,15 @@
     "monthWheelLabel": "Select month",
     "cancel": "Cancel",
     "confirm": "Done"
+  },
+  "CommentList": {
+    "title": "Comments",
+    "replyCount": "{count, plural, one {# reply} other {# replies}}",
+    "likeCount": "Likes {count}",
+    "likeAriaLabel": "Like comment",
+    "unlikeAriaLabel": "Unlike comment",
+    "profileAlt": "{nickname}'s profile picture",
+    "menuAriaLabel": "Comment menu",
+    "writeReply": "Reply"
   }
 }
