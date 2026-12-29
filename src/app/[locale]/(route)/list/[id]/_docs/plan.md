@@ -28,9 +28,20 @@ Figma `FNC-063_공통_로그인안내_즐겨찾기_PC`, `FNC-030_게시글_즐�
 - [x] 토스트 문구 ko/en 추가 (시안의 "해체"는 "해제"로 고침)
 - [x] 라우트 전용 `LoginRequiredModal`을 지우고 공통 `GuestLoginModal`(`src/components/domain`)로 교체
 
+## 댓글 목록 연결 (mock)
+
+Figma `FNC-029_게시글_상세조회_PC`의 `Comments Section`을 기준으로 한다. 공통 `CommentList`(#136)를 게시글 아래에 붙이고, 댓글 API가 없어 mock 데이터(`src/mock/data/comment.data.ts`)를 잘라 페이지처럼 보여 준다.
+
+- [x] 댓글·답글 mock 데이터 추가
+- [x] `usePostComments`: 댓글을 6개씩 보여 주고 더 보기로 이어 붙이기
+- [x] `usePostReplies`: 답글 칸을 펼치면 답글을 2개씩 보여 주고 더 보기로 이어 붙이기
+- [x] `PostComments`로 `CommentList`를 게시글 정보 아래 64px 간격에 배치
+- [ ] 댓글 입력 칸(`Comment Composer`)
+- [ ] 답글 작성, 댓글 메뉴(FNC-034), 댓글 좋아요 요청
+
 ### 후속 작업
 
-- [ ] 댓글 목록, 답글, 댓글 더 보기, 댓글 입력
+- [x] 댓글 목록, 답글, 댓글 더 보기 (mock)
 - [ ] 비슷한 분실물 목록
 - [ ] 게시글 상세 API 연동, 공유·더보기 메뉴 동작
 - [ ] 즐겨찾기 API와 로그인 상태 연동(`useToggleFavorite`의 mock 요청 교체)
