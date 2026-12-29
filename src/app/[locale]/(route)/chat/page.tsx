@@ -1,4 +1,4 @@
-import { MOCK_CHAT_ROOMS } from "@/mock/data";
+import { MOCK_CHAT_MESSAGES, MOCK_CHAT_ROOMS, MOCK_MY_USER_ID } from "@/mock/data";
 import { ChatListPanel, ChatRoomEmpty, ChatRoomPanel } from "./_components";
 
 interface PageProps {
@@ -11,7 +11,7 @@ export default async function Page({ searchParams }: PageProps) {
   const isLoading = mock === "loading";
   const isError = mock === "error";
   const rooms = mock ? [] : MOCK_CHAT_ROOMS;
-  // TODO(수현): 채팅방 API(`useGetChatRoom`)를 옮길 때 목록 값 대신 채팅방 응답으로 그린다.
+  // TODO(수현): 채팅방 API(`useGetChatRoom`)와 메시지 API(`useChatMessages`)를 옮길 때 목록 값과 mock 메시지 대신 응답으로 그린다.
   const selectedRoom = rooms.find((room) => String(room.roomId) === roomId);
 
   return (
@@ -23,7 +23,11 @@ export default async function Page({ searchParams }: PageProps) {
         selectedRoomId={selectedRoom?.roomId}
       />
       {selectedRoom ? (
-        <ChatRoomPanel room={selectedRoom} />
+        <ChatRoomPanel
+          room={selectedRoom}
+          messages={MOCK_CHAT_MESSAGES[selectedRoom.roomId] ?? []}
+          myUserId={MOCK_MY_USER_ID}
+        />
       ) : (
         <ChatRoomEmpty isGuideVisible={!isLoading && rooms.length > 0} />
       )}

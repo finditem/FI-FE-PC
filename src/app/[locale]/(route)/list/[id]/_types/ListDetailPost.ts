@@ -24,5 +24,6 @@ export interface ListDetailPost {
   createdAt: string;
   viewCount: number;
   favoriteCount: number;
+  commentCount: number;
   isFavorite: boolean;
 }

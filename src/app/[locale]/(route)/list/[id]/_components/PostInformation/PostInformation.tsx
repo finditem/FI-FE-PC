@@ -54,7 +54,7 @@ const PostInformation = ({ post }: { post: ListDetailPost }) => {
                     <Chip key={type} label={label} type={type} size="large" />
                   ))}
                 </div>
-                <PostActions isFavorite={post.isFavorite} />
+                <PostActions post={post} />
               </div>
               <h1 className="text-h1-bold text-layout-header-default">{title}</h1>
             </div>
