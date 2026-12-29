@@ -60,6 +60,10 @@ CI(`jest.yml`: PR→develop, `playwright.yml`: PR→main/develop)가 PR 시점�
 
 ## 코드 컨벤션
 
+- Figma 시안 그대로 구현: 간격, 정렬, 크기, 색은 Figma 노드의 좌표와 값으로 확인해 시안과 똑같이 맞춘다. 아이콘은 시안에 쓰인 아이콘을 그대로 쓴다.
+  - 리포의 아이콘이 시안과 모양은 같고 색만 다르면 SVG의 색만 바꾼다.
+  - 모양이 다르면 Figma 노드의 원본 SVG를 내려받아 `src/assets`와 `icon-manifest.json`에 새로 등록한다. 비슷한 아이콘을 뒤집거나 크기를 바꿔 쓰지 않는다. FI-FE 등 다른 리포의 아이콘을 가져와 쓰지도 않는다.
+  - 공식 Figma MCP `download_assets`의 `svgAssets`로 받는다. Talk to Figma의 `export_node_as_image`는 SVG를 요청해도 PNG를 돌려주므로 아이콘을 받는 데 쓰지 않는다. 원본을 받을 수 없으면 비슷한 아이콘으로 대신하지 않고 사용자에게 알린다.
 - 상수 분리: 여러 곳에서 참조하도록 export하는 대문자 상수는 컴포넌트·훅 안에 인라인하지 않고 별도 상수 파일 또는 타입 파일로 분리한다.
 - 클래스 중복 줄이기: 컴포넌트 안에서 반복되는 Tailwind 클래스는 상수와 `cn`으로 묶고, 모양만 다른 형제 요소는 목록 상수와 map으로 그린다. 컴포넌트를 퍼블리싱하거나 className을 작성할 때 `class-dedupe` 스킬을 실행한다.
 - 주석(TSDoc): 태그 사용법과 컴포넌트/훅/유틸 유형별 템플릿은 [`docs/tsdoc-guide.md`](docs/tsdoc-guide.md)에 있다. 새 컴포넌트·훅·유틸·타입을 작성할 때 참고하고, 아래 핵심 규칙은 항상 지킨다.

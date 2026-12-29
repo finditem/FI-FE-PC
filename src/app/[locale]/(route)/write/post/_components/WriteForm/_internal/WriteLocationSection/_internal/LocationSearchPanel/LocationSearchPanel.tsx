@@ -17,6 +17,7 @@ interface LocationSearchPanelProps {
  * 위치 등록칸 아래에 여는 위치 등록 창입니다. Figma `글쓰기_위치등록창`과 `글쓰기_위치등록창_검색 결과`를 따릅니다.
  *
  * @remarks
+ * - Figma `FNC-022_게시글_작성_위치_PC`처럼 등록칸 아래 자리를 차지해 열리므로, 작성 완료 버튼이 창 높이만큼 내려가 창과 버튼 사이 간격이 유지됩니다.
  * - 검색어가 없으면 검색 안내(`Default`), 검색어에 맞는 주소가 없으면 결과 없음 안내(`Focused`), 있으면 결과 목록(`Focused (Typing)`)을 보여 줍니다.
  * - 결과는 시·구를 회색, 동/도로명을 초록으로 그리고, 호버하거나 누르면 회색 배경을 깝니다.
  * - 검색어는 창 안의 별도 폼에 두어 글쓰기 폼 값에 섞이지 않고, 창을 닫으면 함께 비워집니다.
@@ -51,7 +52,7 @@ const LocationSearchPanel = ({ panelRef, onSelect, onClose }: LocationSearchPane
       id="write-location-panel"
       role="dialog"
       aria-labelledby="write-location-panel-title"
-      className="absolute inset-x-0 top-[calc(100%+10px)] z-10 flex flex-col gap-[18px] rounded-[10px] p-8 shadow-[0_4px_12px_rgba(0,0,0,0.12)] bg-fill-neutral-normal-default"
+      className="mt-1 flex flex-col gap-[18px] rounded-[10px] p-8 shadow-[0_4px_12px_rgba(0,0,0,0.12)] bg-fill-neutral-normal-default"
     >
       <div className="flex items-center justify-between px-1">
         <p

@@ -28,11 +28,58 @@ Figma `FNC-063_공통_로그인안내_즐겨찾기_PC`, `FNC-030_게시글_즐�
 - [x] 토스트 문구 ko/en 추가 (시안의 "해체"는 "해제"로 고침)
 - [x] 라우트 전용 `LoginRequiredModal`을 지우고 공통 `GuestLoginModal`(`src/components/domain`)로 교체
 
+## 공유하기
+
+Figma `FNC-029_게시글_상세조회_공유·공유 성공·공유 실패_PC`를 기준으로 한다. 공유 모달은 공통 `ContentShareModal`(design/content-share-modal 브랜치)을 쓴다.
+
+- [x] 공유 버튼을 누르면 지금 주소로 `ContentShareModal` 열기
+- [x] 카카오톡 공유 카드에 제목, 본문, 대표 사진, 주소, 즐겨찾기·댓글·조회 수 넣기 (`commentCount` mock 추가)
+- [x] 링크 복사 성공 토스트 확인
+
+## 타인 게시글 더보기 메뉴
+
+Figma `FNC-029_게시글_상세조회_타인 더보기_PC`를 기준으로 한다.
+
+- [x] 더보기 버튼 아래 공통 `KebabMenu`(Small)로 작성자 신고하기·차단하기 메뉴
+- [x] 다시 누르기, 바깥 클릭, Esc로 닫기
+- [x] 비로그인이면 메뉴를 고른 뒤 로그인 안내 모달(`FNC-063_공통_로그인안내_신고_PC`)
+- [x] 신고 모달(`FNC-046_신고차단_신고`·`신고 사유`·`신고 접수`) 연결 (공통 `ReportModal`, design/report-modal 브랜치)
+- [x] 차단 확인 모달(`FNC-047_신고차단_차단`·`차단성공`·`차단실패`) 연결 (`BlockAuthorModal`, mock 요청)
+- [x] 내 게시글 더보기 메뉴(수정·삭제·찾음 상태 변경) - 아래 항목으로 나눔
+
+## 내 게시글 더보기 메뉴 (mock)
+
+Figma `FNC-026_게시글_수정_내페이지 더보기_PC`, `FNC-027_게시글_삭제_더보기·삭제·삭제_완료·삭제_실패_PC`, `FNC-028_게시글_찾음상태변경_더보기·완료_PC`를 기준으로 한다. 수정 화면과 수정 횟수 제한(`FNC-026_게시글_수정 횟수 제한_PC`)은 글쓰기 라우트 작업이라 여기서는 메뉴까지만 둔다. 내 글 여부는 `MOCK_LIST_DETAIL_VIEWER.isMine`으로 나눈다.
+
+- [x] `PostMoreMenu`가 메뉴 항목을 받도록 바꿔 타인·내 게시글 메뉴에서 함께 사용
+- [x] 게시글 타입과 mock에 `postStatus`, `isMine`, `shouldDeleteFail`, `shouldStatusChangeFail` 추가
+- [x] 내 게시글이면 게시글 수정하기·삭제하기·찾았음(분실·발견) 상태로 변경 메뉴
+- [x] 삭제 확인 모달(`DeletePostModal`): 성공하면 목록으로 이동해 완료 토스트, 실패하면 실패 토스트
+- [x] 찾음 상태 변경 `useChangePostStatus` 훅: mock 요청 후 성공·실패 토스트, 성공하면 칩을 `되찾음`으로 바꾸고 메뉴 문구 전환
+- [x] 네임스페이스는 기존 `PostInformation`에 키 추가
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 로컬 실행해 통과 확인
+- [ ] 게시글 수정하기를 누르면 수정 화면으로 이동 (글쓰기 라우트에 수정 화면이 생긴 뒤)
+
+## 댓글 목록 연결 (mock)
+
+Figma `FNC-029_게시글_상세조회_PC`의 `Comments Section`을 기준으로 한다. 공통 `CommentList`(#136)를 게시글 아래에 붙이고, 댓글 API가 없어 mock 데이터(`src/mock/data/comment.data.ts`)를 잘라 페이지처럼 보여 준다.
+
+- [x] 댓글·답글 mock 데이터 추가
+- [x] `usePostComments`: 댓글을 6개씩 보여 주고 더 보기로 이어 붙이기
+- [x] `usePostReplies`: 답글 칸을 펼치면 답글을 2개씩 보여 주고 더 보기로 이어 붙이기
+- [x] `PostComments`로 `CommentList`를 게시글 정보 아래 64px 간격에 배치
+- [x] 댓글 입력 칸(`Comment Composer`): `PostCommentInput`에 공통 `InputField`, 이미지 첨부 버튼, 댓글 등록 버튼 배치
+- [x] `useSubmitComment`: 비로그인이면 로그인 안내 모달, 로그인이면 mock 등록 후 목록 맨 앞에 붙이고 실패하면 토스트
+- [x] 네임스페이스 `PostCommentInput` 문구 ko/en 추가
+- [ ] 댓글 이미지 첨부와 미리 보기(FNC-033 이미지첨부 시안)
+- [ ] 답글 작성, 댓글 메뉴(FNC-034), 댓글 좋아요 요청
+
 ### 후속 작업
 
-- [ ] 댓글 목록, 답글, 댓글 더 보기, 댓글 입력
+- [x] 댓글 목록, 답글, 댓글 더 보기 (mock)
 - [ ] 비슷한 분실물 목록
-- [ ] 게시글 상세 API 연동, 공유·더보기 메뉴 동작
+- [ ] 게시글 상세 API 연동, 더보기 메뉴 동작
 - [ ] 즐겨찾기 API와 로그인 상태 연동(`useToggleFavorite`의 mock 요청 교체)
 - [ ] 로그인 상태를 옮긴 뒤 로그인한 사용자는 모달 없이 채팅방으로 이동
 - [ ] 등록 시각을 "6일 전" 같은 경과 시간 표기로 변경
