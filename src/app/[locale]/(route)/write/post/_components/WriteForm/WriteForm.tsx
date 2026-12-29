@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
-import { ConfirmModal } from "@/components";
+import { ConfirmModal, ManualModal } from "@/components";
 import { BASE_STYLES, VARIANT_STYLES } from "@/components/common/Buttons/Button/constantButton";
 import { cn } from "@/utils";
 import { WRITE_FORM_DEFAULT_VALUES } from "../../_constants/WRITE_CONST";
@@ -24,6 +24,7 @@ import {
  * - 이미지 첨부, 카테고리, 제목, 내용, 날짜, 위치 순서로 입력칸을 두고 맨 아래에 작성 완료 버튼을 둡니다.
  * - 이미지를 뺀 다섯 항목이 모두 채워져야 작성 완료 버튼이 켜집니다. 제목과 내용은 공백만 있으면 비어 있는 것으로 봅니다.
  * - 이미지 없이 작성 완료를 누르면 바로 등록하지 않고 확인 모달(Figma `FNC-024_게시글_이미지첨부_확인모달_PC`)을 띄웁니다. "이미지 없이 등록"을 눌러야 등록하고, 아니요·배경 클릭·Esc는 모달만 닫습니다.
+ * - 등록하면 매뉴얼 안내 모달(Figma `FNC-022_게시글_작성_메뉴얼_PC`)을 띄웁니다.
  *
  * @author suhyeon
  *
@@ -38,11 +39,15 @@ const WriteForm = () => {
   const { category, title, content, date, address } = useWatch({ control: methods.control });
 
   const [isNoImageConfirmOpen, setIsNoImageConfirmOpen] = useState(false);
+  const [isManualOpen, setIsManualOpen] = useState(false);
 
   const canSubmit = !!(category && title?.trim() && content?.trim() && date && address);
 
   // TODO(수현): 게시글 작성 API를 옮길 때 FI-FE `usePostWriteSubmit`처럼 주소의 게시글 종류와 폼 값을 보낸다.
-  const submitPost = (_values: PostWriteFormValues) => {};
+  // 그때 FI-FE `usePostPosts`처럼 등록에 성공하면 상세 페이지로 옮기고, 매뉴얼 안내 모달도 상세 페이지에서 띄운다.
+  const submitPost = (_values: PostWriteFormValues) => {
+    setIsManualOpen(true);
+  };
 
   const onSubmit = methods.handleSubmit((values) => {
     if (values.images.length === 0) {
@@ -94,6 +99,8 @@ const WriteForm = () => {
         cancelLabel={t("noImageConfirmCancel")}
         confirmLabel={t("noImageConfirmSubmit")}
       />
+
+      <ManualModal isOpen={isManualOpen} onClose={() => setIsManualOpen(false)} />
     </FormProvider>
   );
 };
