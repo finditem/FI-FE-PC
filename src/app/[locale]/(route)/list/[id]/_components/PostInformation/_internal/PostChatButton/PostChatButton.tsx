@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/common";
-import LoginRequiredModal from "../LoginRequiredModal/LoginRequiredModal";
+import { GuestLoginModal } from "@/components/domain";
 
 /**
  * 게시글 정보 맨 아래의 채팅하러 가기 버튼입니다.
  *
  * @remarks
- * - 누르면 로그인이 필요하다는 `LoginRequiredModal`을 띄웁니다.
+ * - 누르면 로그인이 필요하다는 공통 `GuestLoginModal`을 띄웁니다.
  *
  * @author suhyeon
  *
@@ -29,7 +29,7 @@ const PostChatButton = () => {
         {t("startChat")}
       </Button>
 
-      <LoginRequiredModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
+      <GuestLoginModal isOpen={isLoginModalOpen} onClose={() => setIsLoginModalOpen(false)} />
     </>
   );
 };
