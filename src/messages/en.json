@@ -688,6 +688,25 @@
     "title": "Select a chat to start",
     "description": "Choose a chat from the list on the left\nto see the conversation."
   },
+  "ChatRoomHeader": {
+    "withdrawnUser": "Deleted user",
+    "menu": "Chat room menu",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    }
+  },
+  "ChatRoomIntro": {
+    "LOST": "Did you find this item?\nReach out to the owner first.",
+    "FOUND": "Check whether this is your item.\nSend a message to the finder."
+  },
+  "ChatInput": {
+    "attachImage": "Attach photo",
+    "messageLabel": "Message",
+    "placeholder": "Send a message",
+    "placeholderWithdrawn": "This user has left the service.",
+    "send": "Send"
+  },
   "ChatFilterModal": {
     "title": "Filter",
     "field": {

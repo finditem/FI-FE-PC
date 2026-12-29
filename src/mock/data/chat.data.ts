@@ -11,6 +11,7 @@ export const MOCK_CHAT_ROOMS = [
     contactUser: { userId: 1, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
     postInfo: {
       postId: 1,
+      title: "명동에서 검정색 카드 지갑 주웠어요",
       postType: "FOUND" as const,
       category: "WALLET" as const,
       address: "서울시 강남구 신사동",
@@ -27,6 +28,7 @@ export const MOCK_CHAT_ROOMS = [
     contactUser: { userId: 2, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
     postInfo: {
       postId: 2,
+      title: "합정역 근처에서 신분증 지갑 잃어버렸어요",
       postType: "LOST" as const,
       category: "ID_CARD" as const,
       address: "서울시 마포구 합정동",
@@ -42,6 +44,7 @@ export const MOCK_CHAT_ROOMS = [
     contactUser: { userId: 3, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
     postInfo: {
       postId: 3,
+      title: "신사동 카페에서 갈색 반지갑 발견했어요",
       postType: "FOUND" as const,
       category: "WALLET" as const,
       address: "서울시 중구 회현동",
@@ -58,6 +61,7 @@ export const MOCK_CHAT_ROOMS = [
     contactUser: { userId: 4, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
     postInfo: {
       postId: 4,
+      title: "회현동 버스 정류장에서 우산 주웠어요",
       postType: "FOUND" as const,
       category: "ETC" as const,
       address: "서울시 서초구 서초동",
@@ -73,6 +77,7 @@ export const MOCK_CHAT_ROOMS = [
     contactUser: { userId: 5, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
     postInfo: {
       postId: 5,
+      title: "성수역에서 무선 이어폰 잃어버렸어요",
       postType: "LOST" as const,
       category: "ELECTRONICS" as const,
       address: "서울시 성동구 성수동",
@@ -88,6 +93,7 @@ export const MOCK_CHAT_ROOMS = [
     contactUser: { userId: 6, nickname: "사용자 닉네임", profileImageUrl: null, withdrawn: false },
     postInfo: {
       postId: 6,
+      title: "한남동 공원에서 열쇠 꾸러미 잃어버렸어요",
       postType: "LOST" as const,
       category: "ETC" as const,
       address: "서울시 중구 회현동",

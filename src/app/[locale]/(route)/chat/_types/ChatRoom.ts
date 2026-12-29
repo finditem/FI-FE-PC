@@ -4,7 +4,7 @@ import type { CategoryType } from "@/types/CategoryTypes";
 export type ChatMessageType = "TEXT" | "IMAGE";
 
 /**
- * 채팅 목록 한 줄의 채팅방 값입니다. FI-FE `ChatRoom` 응답 타입을 따르며, 목록에서 쓰지 않는 게시글 필드는 아직 옮기지 않았습니다.
+ * 채팅 목록 한 줄의 채팅방 값입니다. FI-FE `ChatRoom` 응답 타입을 따르며, 목록과 채팅방 헤더에서 쓰지 않는 게시글 필드는 아직 옮기지 않았습니다.
  * 채팅 API를 옮기면 응답 타입으로 바꿉니다.
  */
 export interface ChatRoom {
@@ -21,6 +21,8 @@ export interface ChatRoom {
     postId: number;
     /** 채팅방이 걸린 게시글이 분실물인지 발견물인지. 발견/분실 필터에 씁니다. */
     postType: "LOST" | "FOUND";
+    /** 채팅방 헤더의 게시글 줄에 보여 줍니다. */
+    title: string;
     category: CategoryType;
     address: string;
     /** 비어 있으면 카테고리 타일을 보여 줍니다. */

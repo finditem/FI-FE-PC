@@ -688,6 +688,25 @@
     "title": "대화할 채팅을 선택해 주세요",
     "description": "왼쪽 목록에서 채팅을 선택하면\n대화 내용을 확인할 수 있어요."
   },
+  "ChatRoomHeader": {
+    "withdrawnUser": "탈퇴한 회원",
+    "menu": "채팅방 메뉴",
+    "postType": {
+      "LOST": "분실",
+      "FOUND": "발견"
+    }
+  },
+  "ChatRoomIntro": {
+    "LOST": "이 분실물을 주우셨나요?\n주인에게 먼저 연락해보세요.",
+    "FOUND": "내 물건이 맞는지 확인해보세요.\n습득자에게 메시지를 보내세요."
+  },
+  "ChatInput": {
+    "attachImage": "사진 첨부",
+    "messageLabel": "메시지 입력",
+    "placeholder": "메세지 보내기",
+    "placeholderWithdrawn": "상대방이 탈퇴한 회원입니다.",
+    "send": "보내기"
+  },
   "ChatFilterModal": {
     "title": "필터",
     "field": {
