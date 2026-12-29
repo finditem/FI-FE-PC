@@ -5,6 +5,7 @@
 export const MOCK_LIST_DETAIL_POST = {
   postId: 1,
   postType: "LOST" as const,
+  postStatus: "SEARCHING" as const,
   category: "ELECTRONICS" as const,
   title: "여기에 게시글 제목이 들어갑니다",
   content:
@@ -27,14 +28,20 @@ export const MOCK_LIST_DETAIL_POST = {
   createdAt: "2026-12-22T10:00:00+09:00",
   viewCount: 24,
   favoriteCount: 12,
+  commentCount: 6,
   isFavorite: false,
 };
 
 /**
- * 게시글 상세 화면을 보는 사용자의 mock 상태. 로그인 상태와 즐겨찾기 API를 옮기기 전까지 즐겨찾기 흐름을 확인하는 데 쓴다.
- * `isLoggedIn`을 `false`로 바꾸면 로그인 안내 모달이, `shouldFavoriteFail`을 `true`로 바꾸면 실패 토스트가 나온다.
+ * 게시글 상세 화면을 보는 사용자의 mock 상태. 로그인 상태와 게시글 API를 옮기기 전까지 즐겨찾기, 더보기 메뉴 흐름을 확인하는 데 쓴다.
+ * `isLoggedIn`을 `false`로 바꾸면 로그인 안내 모달이, `isMine`을 `true`로 바꾸면 내 게시글 더보기 메뉴가 나온다.
+ * `shouldFavoriteFail`, `shouldBlockFail`, `shouldDeleteFail`, `shouldStatusChangeFail`을 `true`로 바꾸면 즐겨찾기, 작성자 차단, 게시글 삭제, 상태 변경 실패 토스트가 나온다.
  */
 export const MOCK_LIST_DETAIL_VIEWER = {
   isLoggedIn: true,
+  isMine: false,
   shouldFavoriteFail: false,
+  shouldBlockFail: false,
+  shouldDeleteFail: false,
+  shouldStatusChangeFail: false,
 };
