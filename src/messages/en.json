@@ -690,11 +690,19 @@
   },
   "ChatRoomHeader": {
     "withdrawnUser": "Deleted user",
-    "menu": "Chat room menu",
     "postType": {
       "LOST": "Lost",
       "FOUND": "Found"
     }
+  },
+  "ChatRoomMenu": {
+    "open": "Chat room menu",
+    "reportBlock": "Block or report",
+    "leave": "Leave chat",
+    "leaveTitle": "Leave this chat?",
+    "leaveContent": "Leaving deletes the whole conversation, and it can't be restored.",
+    "leaveCancel": "No",
+    "leaveConfirm": "Leave"
   },
   "ChatRoomIntro": {
     "LOST": "Did you find this item?\nReach out to the owner first.",

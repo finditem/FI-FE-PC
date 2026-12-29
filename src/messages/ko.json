@@ -690,11 +690,19 @@
   },
   "ChatRoomHeader": {
     "withdrawnUser": "탈퇴한 회원",
-    "menu": "채팅방 메뉴",
     "postType": {
       "LOST": "분실",
       "FOUND": "발견"
     }
+  },
+  "ChatRoomMenu": {
+    "open": "채팅방 메뉴",
+    "reportBlock": "차단, 신고하기",
+    "leave": "채팅방 나가기",
+    "leaveTitle": "채팅방을 나가시겠어요?",
+    "leaveContent": "나가면 대화 내용이 모두 삭제되고 복구할 수 없어요.",
+    "leaveCancel": "아니요",
+    "leaveConfirm": "나가기"
   },
   "ChatRoomIntro": {
     "LOST": "이 분실물을 주우셨나요?\n주인에게 먼저 연락해보세요.",
