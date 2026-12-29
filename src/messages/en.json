@@ -488,7 +488,8 @@
     "profileAlt": "My profile photo",
     "attachAriaLabel": "Attach image",
     "submit": "Post comment",
-    "submitError": "Couldn't post your comment. Please try again later."
+    "submitError": "Couldn't post your comment. Please try again later.",
+    "replySubmitError": "Couldn't post your reply. Please try again later."
   },
   "PostInformation": {
     "postType": {

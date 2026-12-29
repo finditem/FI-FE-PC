@@ -40,7 +40,9 @@ Figma `FNC-029_게시글_상세조회_PC`의 `Comments Section`을 기준으로 
 - [x] `useSubmitComment`: 비로그인이면 로그인 안내 모달, 로그인이면 mock 등록 후 목록 맨 앞에 붙이고 실패하면 토스트
 - [x] 네임스페이스 `PostCommentInput` 문구 ko/en 추가
 - [ ] 댓글 이미지 첨부와 미리 보기(FNC-033 이미지첨부 시안)
-- [ ] 답글 작성, 댓글 메뉴(FNC-034), 댓글 좋아요 요청
+- [x] 답글 작성(FNC-033): 공통 `CommentList`의 답글 작성 칸에 `useSubmitComment`를 연결해 mock 답글을 그 댓글의 답글 칸에 붙이기
+- [ ] 답글의 답글 작성
+- [ ] 댓글 메뉴(FNC-034), 댓글 좋아요 요청
 
 ### 후속 작업
 
