@@ -785,6 +785,124 @@
   "MyPageTemperatureCard": {
     "title": "Chajgil Temperature"
   },
+  "MyPagePostsPage": {
+    "title": "My Posts",
+    "description": "View the lost and found posts you've created on finditem.",
+    "emptyTitle": "No posts yet",
+    "emptyDescription": "Share your first post!"
+  },
+  "MyPageFavoritesPage": {
+    "title": "Favorites",
+    "description": "View the lost and found posts you've saved on finditem.",
+    "emptyTitle": "No saved posts yet",
+    "emptyDescription": "Save posts you'd like to revisit later!"
+  },
+  "MyPageSearch": {
+    "label": "Search",
+    "placeholder": "Enter a title or keyword"
+  },
+  "MyPagePeriodFilter": {
+    "label": "Date"
+  },
+  "MyPagePostFilter": {
+    "groupLabel": "Filters",
+    "title": "Filters",
+    "chip": {
+      "postType": "Type",
+      "category": "Category",
+      "sort": "Newest",
+      "findStatus": "Searching"
+    },
+    "field": {
+      "postType": "Type",
+      "category": "Category",
+      "findStatus": "Status",
+      "sort": "Sort"
+    },
+    "postType": {
+      "ALL": "All",
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ALL": "All",
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID Card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CLOTHING": "Clothing",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "findStatus": {
+      "ALL": "All",
+      "SEARCHING": "Searching",
+      "FOUND": "Found"
+    },
+    "sort": {
+      "LATEST": "Newest",
+      "OLDEST": "Oldest",
+      "MOST_FAVORITED": "Most saved",
+      "MOST_VIEWED": "Most viewed"
+    }
+  },
+  "MyPageCommentsPage": {
+    "title": "My Comments",
+    "description": "View the comments you've posted on finditem."
+  },
+  "MyPageCommentList": {
+    "filterLabel": "Filters",
+    "sortLabel": "Sort",
+    "sort": {
+      "LATEST": "Newest",
+      "OLDEST": "Oldest"
+    },
+    "likeCount": "Likes",
+    "imageAlt": "Comment photo",
+    "emptyTitle": "No comments yet",
+    "emptyDescription": "Leave a comment on a post!"
+  },
+  "MyPageBlockedUsersPage": {
+    "title": "Blocked Accounts"
+  },
+  "MyPageBlockedUserList": {
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockAriaLabel": "Block {nickname}",
+    "unblockAriaLabel": "Unblock {nickname}",
+    "emptyTitle": "No blocked accounts",
+    "emptyDescription": "You haven't blocked anyone yet.\nAccounts you block will appear here."
+  },
+  "MyPageActivitiesPage": {
+    "title": "My Activity",
+    "description": "View your activity history on finditem."
+  },
+  "MyPageActivityList": {
+    "filterLabel": "Filters",
+    "filterTitle": "Filters",
+    "typeLabel": "Type",
+    "type": {
+      "ALL": "All",
+      "POST": "Posts",
+      "COMMENT": "Comments",
+      "FAVORITE": "Favorites",
+      "INQUIRY": "Inquiries",
+      "REPORT": "Reports"
+    },
+    "activity": {
+      "POST": "You created a post.",
+      "COMMENT": "You posted a comment.",
+      "FAVORITE": "You added a post to your favorites.",
+      "INQUIRY_RECEIVED": "You submitted an inquiry.",
+      "INQUIRY_ANSWERED": "Reply to your inquiry posted.",
+      "REPORT_RECEIVED": "Your report was received.",
+      "REPORT_ANSWERED": "Reply to your report posted.",
+      "NOTIFICATION_SETTING": "You changed your notification settings."
+    },
+    "emptyTitle": "No activity yet",
+    "emptyDescription": "Start by writing a post or leaving a comment."
+  },
   "MyPageMenu": {
     "shortcutNavLabel": "My Page shortcuts",
     "menuNavLabel": "My Page menu",

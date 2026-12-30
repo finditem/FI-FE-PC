@@ -6,5 +6,6 @@ export * from "./list.data";
 export * from "./listDetail.data";
 export * from "./mypage.data";
 export * from "./mypageReviews.data";
+export * from "./mypageActivity.data";
 export * from "./search.data";
 export * from "./write.data";
