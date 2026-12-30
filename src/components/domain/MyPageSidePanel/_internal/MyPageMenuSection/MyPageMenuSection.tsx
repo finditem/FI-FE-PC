@@ -16,7 +16,7 @@ const ITEM_STYLE =
  * 사이드 패널의 펼침 메뉴입니다. 다섯 묶음의 제목을 누르면 하위 메뉴가 펼쳐집니다.
  *
  * @remarks
- * - 처음에는 지금 보고 있는 화면이 속한 묶음만 펼쳐집니다. 사용자가 직접 펼치거나 접은 묶음은 화면을 옮겨도 그 상태를 지킵니다.
+ * - 처음에는 지금 보고 있는 화면이 속한 묶음만 펼쳐집니다. 메뉴 항목이 없는 화면은 설정의 `relatedPaths`로 묶음을 정합니다. 사용자가 직접 펼치거나 접은 묶음은 화면을 옮겨도 그 상태를 지킵니다.
  * - 여러 묶음을 동시에 펼칠 수 있습니다(Figma `SidePanel`의 전체 변형).
  * - 지금 보고 있는 화면의 하위 메뉴는 회색 바탕(Figma `Div` Selected)으로 표시하고 `aria-current`를 붙입니다.
  *
@@ -39,10 +39,11 @@ const MyPageMenuSection = () => {
   return (
     <nav aria-label={t("menuNavLabel")} className="mt-8">
       <ul className="flex flex-col gap-8">
-        {MYPAGE_MENU_LIST.map(({ key, pages }) => {
-          const hasCurrentPage = pages.some(
-            (page) => "pageLink" in page && isCurrentPage(page.pageLink)
-          );
+        {MYPAGE_MENU_LIST.map((menu) => {
+          const { key, pages } = menu;
+          const hasCurrentPage =
+            pages.some((page) => "pageLink" in page && isCurrentPage(page.pageLink)) ||
+            ("relatedPaths" in menu && menu.relatedPaths.some(isCurrentPage));
           const isOpen = toggledMenus[key] ?? hasCurrentPage;
           const listId = `${baseId}-${key}`;
 
