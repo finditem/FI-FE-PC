@@ -161,6 +161,43 @@
     "cancel": "Cancel",
     "confirm": "Confirm"
   },
+  "ManualModal": {
+    "title": "Have a lost item?\nOur guide can help.",
+    "content": "Find helpful information for\nlost items in our guide.",
+    "goManual": "View the guide",
+    "later": "Maybe later"
+  },
+  "ContentShareModal": {
+    "title": "Share this post",
+    "close": "Close",
+    "copySuccess": "Link copied to clipboard.",
+    "copyError": "Couldn't copy the link.",
+    "kakaoWebViewButton": "View on web",
+    "kakaoLabel": "KakaoTalk",
+    "nativeLabel": "Share",
+    "copyLabel": "Copy link"
+  },
+  "ReportModal": {
+    "title": "Report",
+    "close": "Close",
+    "reasonLabel": "Reason for report",
+    "reasonPlaceholder": "Choose a reason",
+    "detailsLabel": "Details (optional)",
+    "detailsPlaceholder": "Tell us more about the issue.",
+    "cancel": "Cancel",
+    "submit": "Block and report",
+    "submitSuccess": "Your report has been submitted.",
+    "submitError": "Failed to submit your report."
+  },
+  "ReportReasons": {
+    "IRRELEVANT_CONTENT": "This isn't actually a lost or found item.",
+    "DUPLICATE": "This was posted multiple times.",
+    "SPAM": "This is unrelated promotional content.",
+    "OFFENSIVE_LANGUAGE": "This contains offensive language.",
+    "EXTORTION": "Someone is demanding money for the item's return.",
+    "FALSE_CLAIM": "Someone other than the owner is claiming this item.",
+    "ETC": "Something else is wrong."
+  },
   "TermsAgreement": {
     "defaultTitle": "Sign up",
     "descriptionLine1": "Please review and agree to",
@@ -239,6 +276,12 @@
       "CARD": "Card",
       "ETC": "Other"
     }
+  },
+  "GuestLoginModal": {
+    "title": "Login required",
+    "description": "Please log in to use this service.",
+    "close": "Close",
+    "login": "Log in"
   },
   "HomeItemCard": {
     "thumbnailAlt": "Photo of {title}",
@@ -385,16 +428,18 @@
     "foundWarningTitle": "Please check before writing a post!",
     "foundWarningContent": "Before posting a found item,\nplease report it to the police first."
   },
-  "ListFilterModal": {
-    "title": "Filter",
+  "FilterModal": {
     "close": "Close filter",
+    "region": "Region",
     "regionLabel": "Search region",
     "regionPlaceholder": "Enter a region name.",
     "removeRegion": "Remove the {region} region filter",
     "reset": "Reset filters",
-    "apply": "Apply",
+    "apply": "Apply"
+  },
+  "ListFilterModal": {
+    "title": "Filter",
     "field": {
-      "region": "Region",
       "category": "Category",
       "findStatus": "Found status",
       "sort": "Sort"
@@ -453,6 +498,80 @@
     "prev": "Previous page",
     "next": "Next page",
     "page": "Page {page}"
+  },
+  "ListDetailLayout": {
+    "title": "Post details"
+  },
+  "PostImageCarousel": {
+    "label": "Post photos",
+    "imageAlt": "Post photo {index} of {total}",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "goTo": "View photo {index}"
+  },
+  "PostCommentInput": {
+    "placeholder": "Write a comment",
+    "inputAriaLabel": "Comment input",
+    "profileAlt": "My profile photo",
+    "attachAriaLabel": "Attach image",
+    "submit": "Post comment",
+    "submitError": "Couldn't post your comment. Please try again later.",
+    "replySubmitError": "Couldn't post your reply. Please try again later."
+  },
+  "PostInformation": {
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "favoriteAriaLabel": "Bookmark post",
+    "shareAriaLabel": "Share post",
+    "menuAriaLabel": "Post menu",
+    "profileAlt": "{nickname}'s profile photo",
+    "postCount": "{count} posts",
+    "chatCount": "{count} active chats",
+    "registered": "Registered",
+    "viewCount": "{count} views",
+    "favoriteCount": "{count} bookmarks",
+    "lostLocation": "Lost location",
+    "foundLocation": "Found location",
+    "lostDate": "Date lost",
+    "foundDate": "Date found",
+    "startChat": "Start chatting",
+    "favoriteAdded": "Post bookmarked",
+    "favoriteRemoved": "Post removed from bookmarks",
+    "favoriteFailed": "Couldn't save the bookmark",
+    "reportAuthor": "Report author",
+    "blockAuthor": "Block author",
+    "blockConfirmTitle": "Block this user?",
+    "blockConfirmDescription": "You won't be able to see their posts or comments anymore.",
+    "blockConfirmCancel": "Cancel",
+    "blockConfirmSubmit": "Block",
+    "blockSuccess": "Blocked the author.",
+    "blockError": "Couldn't block the author.",
+    "foundStatus": "Recovered",
+    "editPost": "Edit post",
+    "deletePost": "Delete post",
+    "changeToFound": "Mark as found",
+    "changeToSearching": "Mark as searching",
+    "changeToFoundSuccess": "Changed the post's status to Found.",
+    "changeToSearchingSuccess": "Marked as searching.",
+    "changeToFoundError": "Couldn't change the post's status to Found.",
+    "changeToSearchingError": "Couldn't change the post's status to Searching.",
+    "deleteConfirmTitle": "Are you sure you want to delete this?",
+    "deleteConfirmDescription": "This can't be undone once the post is deleted.",
+    "deleteConfirmCancel": "Cancel",
+    "deleteConfirmSubmit": "Delete",
+    "deleteSuccess": "Post deleted.",
+    "deleteError": "Couldn't delete the post."
   },
   "Badge": {
     "label": {
@@ -534,5 +653,222 @@
       }
     },
     "searchScope": "Search area · Seongsu-dong"
+  },
+  "PostWritePage": {
+    "defaultTitle": "Write a post",
+    "defaultDescription": "Post an item you lost or found.",
+    "LOST": {
+      "title": "Write a lost item post",
+      "description": "Post the item you lost and find its owner."
+    },
+    "FOUND": {
+      "title": "Write a found item post",
+      "description": "Post the item you found and return it to its owner."
+    }
+  },
+  "WriteForm": {
+    "imageButtonLabel": "Attach images ({count}/{max})",
+    "imageGuide": "You can attach up to 5 images, 10MB max each. (jpg, jpeg, png)",
+    "imageListLabel": "Attached images",
+    "imageAlt": "Attached image {number}",
+    "imagePrimaryBadge": "Main",
+    "imageDelete": "Delete attached image {number}",
+    "imageReorder": "Attached image {number}, drag to reorder",
+    "imageReorderInstructions": "Press Space or Enter to pick up an image, move it with the left or right arrow keys, then press Space or Enter again to drop it. Press Esc to cancel. The image in the first position becomes the main image.",
+    "imageReorderStart": "Picked up attached image {number}.",
+    "imageReorderOver": "Moving to position {number}.",
+    "imageReorderEnd": "Dropped at position {number}.",
+    "imageReorderCancel": "Image reordering was canceled.",
+    "imageUploadSucceeded": "Images added",
+    "imageUploadFailed": "Failed to add images",
+    "imageMaxCountWarning": "You can attach up to {max} images.",
+    "categoryLabel": "Category",
+    "categoryPlaceholder": "Select a category.",
+    "categoryPanelTitle": "Select a category",
+    "category": {
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "titleLabel": "Title",
+    "titlePlaceholder": "Enter a title.",
+    "titleClear": "Clear title",
+    "contentLabel": "Content",
+    "contentPlaceholder": "Enter the content.",
+    "contentGuide": "Describe details that help find the item, such as the date it was lost or found, the item type, and its features.\nAlways cite the source for copyrighted content. Suspicious posts may be subject to sanctions.",
+    "dateLabel": "Date",
+    "locationLabel": "Location",
+    "locationPlaceholder": "Register a location.",
+    "locationPanelTitle": "Register location",
+    "locationPanelClose": "Close location registration",
+    "locationSearchLabel": "Search area",
+    "locationSearchPlaceholder": "Enter an area name.",
+    "locationSearchGuide": "Try searching by neighborhood or street name.",
+    "locationSearchExample": "e.g. 100 Achasan-ro, Seongsu-dong 1-ga, Seongdong-gu, Seoul",
+    "locationSearchEmpty": "No results found.",
+    "locationResultsLabel": "Search results",
+    "submit": "Post",
+    "noImageConfirmTitle": "Post without\nadding photos?",
+    "noImageConfirmContent": "Adding photos makes it easier to find the item.",
+    "noImageConfirmCancel": "No",
+    "noImageConfirmSubmit": "Post without images"
+  },
+  "ChatLayout": {
+    "title": "Chats",
+    "description": "Check your ongoing chats on finditem."
+  },
+  "ChatListPanel": {
+    "title": "Chats",
+    "region": "Select area",
+    "sort": "Sort",
+    "type": "Found/Lost",
+    "listLabel": "Chat rooms",
+    "loadFailed": "Couldn't load your chats"
+  },
+  "ChatListItem": {
+    "withdrawnUser": "Deleted user",
+    "imageMessage": "Photo",
+    "unreadLabel": "Unread messages",
+    "now": "Just now",
+    "minutesAgo": "{count}m ago",
+    "hoursAgo": "{count}h ago",
+    "daysAgo": "{count}d ago"
+  },
+  "ChatListState": {
+    "emptyTitle": "No chats yet",
+    "emptyDescription": "Your chats will appear here once you start one.",
+    "loading": "Loading chats..."
+  },
+  "ChatRoomEmpty": {
+    "title": "Select a chat to start",
+    "description": "Choose a chat from the list on the left\nto see the conversation."
+  },
+  "ChatRoomHeader": {
+    "withdrawnUser": "Deleted user",
+    "postType": {
+      "LOST": "Lost",
+      "FOUND": "Found"
+    }
+  },
+  "ChatRoomMenu": {
+    "open": "Chat room menu",
+    "reportBlock": "Block or report",
+    "leave": "Leave chat",
+    "leaveTitle": "Leave this chat?",
+    "leaveContent": "Leaving deletes the whole conversation, and it can't be restored.",
+    "leaveCancel": "No",
+    "leaveConfirm": "Leave",
+    "markFound": "Mark as found",
+    "reviewTitle": "Leave a thank-you review?",
+    "reviewContent": "Share your thanks with the person who helped you find your item.",
+    "reviewLater": "Later",
+    "reviewWrite": "Write a review"
+  },
+  "ChatRoomIntro": {
+    "LOST": "Did you find this item?\nReach out to the owner first.",
+    "FOUND": "Check whether this is your item.\nSend a message to the finder."
+  },
+  "ChatRoomPanel": {
+    "leftNotice": "The other user has left this chat.",
+    "withdrawnNotice": "The other user has deleted their account.",
+    "withdrawnToast": "This user is unknown or has deleted their account."
+  },
+  "ChatInput": {
+    "attachImage": "Attach photo",
+    "messageLabel": "Message",
+    "placeholder": "Send a message",
+    "placeholderWithdrawn": "You can't send messages to a deleted user.",
+    "send": "Send",
+    "imageLimit": "You can send up to {max} photos.",
+    "sendImages": "Send {count, plural, one {# photo} other {# photos}}"
+  },
+  "ChatImageTray": {
+    "title": "Photos",
+    "count": "{selected} / {max}",
+    "clearAll": "Clear all",
+    "imageLabel": "Photo {index}",
+    "add": "Add photos"
+  },
+  "ChatMessageList": {
+    "label": "Messages",
+    "translate": "Translate message",
+    "date": "{weekday}, {month}/{day}/{year}",
+    "weekday": {
+      "SUN": "Sunday",
+      "MON": "Monday",
+      "TUE": "Tuesday",
+      "WED": "Wednesday",
+      "THU": "Thursday",
+      "FRI": "Friday",
+      "SAT": "Saturday"
+    },
+    "sendFailed": "Failed"
+  },
+  "ChatImageGroup": {
+    "imageAlt": "Photo {index}",
+    "retry": "Resend photos",
+    "sending": "Sending photos"
+  },
+  "ChatFilterModal": {
+    "title": "Filter",
+    "field": {
+      "sort": "Sort",
+      "type": "Found/Lost"
+    },
+    "sort": {
+      "LATEST": "Latest",
+      "OLDEST": "Oldest",
+      "MOST_FAVORITED": "Most favorited",
+      "MOST_VIEWED": "Most viewed"
+    },
+    "type": {
+      "ALL": "All",
+      "FOUND": "Found",
+      "LOST": "Lost"
+    }
+  },
+  "DatePickerModal": {
+    "monthTitle": "{month} {year}",
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "weekdaysShort": ["S", "M", "T", "W", "T", "F", "S"],
+    "gridLabel": "Date picker calendar",
+    "dayLabel": "{month}/{day}/{year}",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "monthWheelLabel": "Select month",
+    "cancel": "Cancel",
+    "confirm": "Done"
+  },
+  "CommentList": {
+    "title": "Comments",
+    "replyCount": "{count, plural, one {# reply} other {# replies}}",
+    "likeCount": "Likes {count}",
+    "likeAriaLabel": "Like comment",
+    "unlikeAriaLabel": "Unlike comment",
+    "profileAlt": "{nickname}'s profile picture",
+    "menuAriaLabel": "Comment menu",
+    "writeReply": "Reply",
+    "replyPlaceholder": "Reply to @{nickname}",
+    "replyInputAriaLabel": "Reply input",
+    "cancelReply": "Cancel",
+    "attachAriaLabel": "Attach image",
+    "submitReply": "Post reply"
   }
 }

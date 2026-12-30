@@ -60,6 +60,10 @@ CI(`jest.yml`: PR→develop, `playwright.yml`: PR→main/develop)가 PR 시점�
 
 ## 코드 컨벤션
 
+- Figma 시안 그대로 구현: 간격, 정렬, 크기, 색은 Figma 노드의 좌표와 값으로 확인해 시안과 똑같이 맞춘다. 아이콘은 시안에 쓰인 아이콘을 그대로 쓴다.
+  - 리포의 아이콘이 시안과 모양은 같고 색만 다르면 SVG의 색만 바꾼다.
+  - 모양이 다르면 Figma 노드의 원본 SVG를 내려받아 `src/assets`와 `icon-manifest.json`에 새로 등록한다. 비슷한 아이콘을 뒤집거나 크기를 바꿔 쓰지 않는다. FI-FE 등 다른 리포의 아이콘을 가져와 쓰지도 않는다.
+  - 공식 Figma MCP `download_assets`의 `svgAssets`로 받는다. Talk to Figma의 `export_node_as_image`는 SVG를 요청해도 PNG를 돌려주므로 아이콘을 받는 데 쓰지 않는다. 원본을 받을 수 없으면 비슷한 아이콘으로 대신하지 않고 사용자에게 알린다.
 - 상수 분리: 여러 곳에서 참조하도록 export하는 대문자 상수는 컴포넌트·훅 안에 인라인하지 않고 별도 상수 파일 또는 타입 파일로 분리한다.
 - 클래스 중복 줄이기: 컴포넌트 안에서 반복되는 Tailwind 클래스는 상수와 `cn`으로 묶고, 모양만 다른 형제 요소는 목록 상수와 map으로 그린다. 컴포넌트를 퍼블리싱하거나 className을 작성할 때 `class-dedupe` 스킬을 실행한다.
 - 주석(TSDoc): 태그 사용법과 컴포넌트/훅/유틸 유형별 템플릿은 [`docs/tsdoc-guide.md`](docs/tsdoc-guide.md)에 있다. 새 컴포넌트·훅·유틸·타입을 작성할 때 참고하고, 아래 핵심 규칙은 항상 지킨다.
@@ -77,6 +81,7 @@ CI(`jest.yml`: PR→develop, `playwright.yml`: PR→main/develop)가 PR 시점�
 2. `npm run dev`는 사용자가 이미 띄워서 켜둔 상태라고 가정한다. Claude가 직접 실행하지 않는다 — 장기 실행 프로세스라 포트 충돌이나 좀비 프로세스를 남길 수 있다.
 3. 로컬 `git commit`은 응답 흐름에 맞춰 자율적으로 수행할 수 있다. 단, 이번 응답에서 Claude가 Edit/Write로 직접 건드린 파일만 `git add`한다 (`git add -A`/`git add .` 금지). 커밋 직전 `git status`로 staging 대상이 의도한 파일과 정확히 일치하는지 확인한다.
 4. `git push`, PR 생성 등 원격 저장소에 영향을 주는 작업은 사용자가 명시적으로 요청하기 전에는 수행하지 않는다. force-push는 요청 여부와 관계없이 수행하지 않는다.
+5. 작업용 git worktree는 리포 폴더와 같은 위치의 `FI-FE-PC-worktrees/` 아래에 만들고, 폴더 이름은 브랜치 이름의 `/`를 `-`로 바꿔 짓는다. 예를 들어 `design/write-category-dropdown` 브랜치는 `FI-FE-PC-worktrees/design-write-category-dropdown`에 만든다. 임시 폴더나 `wt-1`처럼 브랜치와 상관없는 이름을 쓰지 않는다 — 폴더 이름만 보고 어떤 브랜치의 작업인지 알 수 있게 하기 위함이다. 한 worktree에서 다른 브랜치로 이어서 작업하면 `git worktree move`로 폴더 이름도 새 브랜치에 맞춘다.
 
 ## PR 생성
 

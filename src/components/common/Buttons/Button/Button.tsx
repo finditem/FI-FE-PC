@@ -27,6 +27,7 @@ type Size = "big" | "medium" | "small";
  * - 크기는 Figma PC 버튼을 따릅니다. big 48px, medium 40px, small 36px이고, solid는 최소 너비(80/80/64px)가 있습니다.
  * - 아이콘 크기는 `size`에 맞춰 20/18/16px로 정해지며, `icon.size`로 덮어쓸 수 있습니다.
  * - 아이콘과 글자 사이 간격은 `size`에 맞춰 8/6/4px로 정해지며, `gap`으로 덮어쓸 수 있습니다. `cn`이 겹치는 Tailwind 클래스를 합치지 않으므로 간격은 `className` 대신 `gap`으로 바꿉니다.
+ * - solid는 normal·subtle 모두 Figma shadow2 그림자가 붙습니다. 쓰는 곳에서 그림자를 따로 넣지 않습니다.
  * - 로딩 스피너 색은 Figma대로 solid normal은 흰색, solid subtle은 초록, outlined와 inversed는 회색입니다.
  *
  * @author hyungjun
