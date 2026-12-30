@@ -749,6 +749,7 @@
   },
   "ChatRoomHeader": {
     "withdrawnUser": "Deleted user",
+    "recovered": "Recovered",
     "postType": {
       "LOST": "Lost",
       "FOUND": "Found"

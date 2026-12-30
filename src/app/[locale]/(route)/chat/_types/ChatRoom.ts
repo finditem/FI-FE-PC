@@ -31,6 +31,8 @@ export interface ChatRoom {
     thumbnailUrl: string | null;
     /** 내가 쓴 게시글이면 채팅방 메뉴에 '분실물 찾기 완료'를 보여 줍니다. */
     isMine: boolean;
+    /** 찾는 중이면 `SEARCHING`, 작성자가 찾았음으로 바꾸면 `FOUND`입니다. `FOUND`면 채팅방 헤더에 '되찾음' 칩을 붙입니다. */
+    postStatus: "SEARCHING" | "FOUND";
   };
   messageType: ChatMessageType | null;
   lastMessage: string | null;
