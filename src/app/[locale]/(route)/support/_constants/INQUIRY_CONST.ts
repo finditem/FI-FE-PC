@@ -11,3 +11,9 @@ export const INQUIRY_CONTENT_MAX_LENGTH = 500;
 
 /** 답변 받을 이메일의 형식. FI-FE 문의 작성 폼과 같다. */
 export const INQUIRY_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export const INQUIRY_IMAGE_MAX_COUNT = 5;
+
+export const INQUIRY_IMAGE_MAX_BYTES = 10 * 1024 * 1024;
+
+export const INQUIRY_IMAGE_ACCEPT_TYPES = ["image/jpeg", "image/png"];

@@ -9,4 +9,5 @@ export interface InquiryFormValues {
   category: InquiryCategory | null;
   /** 문의 내용 */
   content: string;
+  images: File[];
 }
