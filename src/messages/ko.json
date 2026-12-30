@@ -717,6 +717,14 @@
     "noImageConfirmCancel": "아니요",
     "noImageConfirmSubmit": "이미지 없이 등록"
   },
+  "PostEditPage": {
+    "title": "게시글 수정",
+    "submit": "수정 완료",
+    "retryCountdown": "{seconds}초 후 다시 시도",
+    "editSuccess": "게시글 수정이 완료되었어요",
+    "editError": "게시글 수정에 실패했어요",
+    "limitExceeded": "1분 내 수정 가능 횟수({count}회)를 초과했어요."
+  },
   "ChatLayout": {
     "title": "채팅 목록",
     "description": "찾길에서 진행 중인 채팅을 확인해보세요."

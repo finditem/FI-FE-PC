@@ -10,3 +10,13 @@ export const MOCK_WRITE_LOCATION_RESULTS = [
   { region: "서울시 광진구", place: "화양동" },
   { region: "서울시 노원구", place: "공릉동" },
 ];
+
+/**
+ * 게시글 수정 요청의 mock 결과입니다. 게시글 수정 API를 연결하기 전까지 수정 완료, 실패, 수정 횟수 제한 흐름을 확인하는 데 씁니다.
+ * `shouldEditFail`을 `true`로 바꾸면 수정 실패 토스트가, `isEditRateLimited`를 `true`로 바꾸면 수정 횟수 초과 토스트와 `retryAfterSeconds`초 카운트다운이 나옵니다.
+ */
+export const MOCK_POST_EDIT_RESULT = {
+  shouldEditFail: false,
+  isEditRateLimited: false,
+  retryAfterSeconds: 180,
+};
