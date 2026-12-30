@@ -929,6 +929,34 @@
   "NoticeDetailError": {
     "loadError": "Couldn't load the notice."
   },
+  "HelloPage": {
+    "metaTitle": "About Our Service",
+    "metaDescription": "The fastest, easiest lost-and-found center. From police lost-and-found reports to items nearby, check them all on the map!"
+  },
+  "HelloFeatureSection": {
+    "introTitle": "Find lost items faster and easier",
+    "introDescription": "Not sure where to start when you lose something? finditem! is here for those moments—a real-time, location-based platform that helps you find lost items.",
+    "browseTitle": "Browse reports by location and category",
+    "browseDescription": "Filter lost-and-found reports by location and item category to find what you're looking for with ease.",
+    "chatTitle": "Chat with reporters in real time",
+    "chatDescription": "Connect directly with the person who posted a report and recover your item faster through real-time chat.",
+    "alertTitle": "Get alerts for new posts",
+    "alertDescription": "Choose the lost-item categories you care about, and we'll notify you whenever a matching post is added."
+  },
+  "HelloAlertIllustration": {
+    "time": "Just now",
+    "categoryTitle": "New post in <highlight>Electronics</highlight>",
+    "categoryBody": "Found an iPhone 14 at City Hall",
+    "categoryAlt": "Category alert example notifying that a new post was added in the electronics category.",
+    "favoriteTitle": "<highlight>Favorited post status</highlight> changed.",
+    "favoriteBody": "Lost a black wallet in Nowon-gu",
+    "favoriteAlt": "Favorite alert example notifying that the status of a favorited post changed."
+  },
+  "HelloCtaSection": {
+    "title": "Worry less about lost items with finditem!",
+    "description": "With finditem! by your side, losing something can feel a little less overwhelming.",
+    "button": "Go to the finditem homepage"
+  },
   "DatePickerModal": {
     "monthTitle": "{month} {year}",
     "months": [
