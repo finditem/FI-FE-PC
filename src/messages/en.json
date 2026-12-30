@@ -283,7 +283,7 @@
     "close": "Close",
     "login": "Log in"
   },
-  "HomeItemCard": {
+  "PostItemCard": {
     "thumbnailAlt": "Photo of {title}",
     "postType": {
       "LOST": "Lost",
