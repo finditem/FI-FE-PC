@@ -1,5 +1,5 @@
 import type { HomeItemCategory } from "../_types/HomeItem";
-import type { HomePlaceStatus, HomePlaceType } from "../_types/HomePlace";
+import type { HomePlaceType } from "../_types/HomePlace";
 
 /** 분실했어요, 발견했어요 카드. 문구는 `LostFindActions` 번역 네임스페이스의 `{type}Title`, `{type}Subtitle` 키다. */
 export const LOST_FIND_ACTIONS = [
@@ -74,35 +74,11 @@ export const FEED_FILTER_CHIP_STYLE = {
   filled: "text-neutral-strong-default bg-fill-neutral-strong-default",
 } as const;
 
-/** 동네 장소 종류 필터 칩. 라벨은 `NeighborhoodPlaceSection` 번역 네임스페이스의 `filter.{value}` 키다. */
-export const PLACE_FILTER_OPTIONS = [
-  "ALL",
-  "POPUP",
-  "CAFE",
-  "RESTAURANT",
-] as const satisfies readonly ("ALL" | HomePlaceType)[];
-
-/** 장소 운영 상태 뱃지 색. FI-FE `PlaceStatusBadge`와 같은 값이다. */
-export const PLACE_STATUS_STYLE = {
-  OPEN: "bg-[#d0ffee] text-brand-normal-default",
-  BREAK_TIME: "bg-fill-accent-lostBtn text-accent-lostItem",
-  UPCOMING: "bg-layout_2depth text-labelsVibrant-secondary",
-  CLOSED: "bg-layout_2depth text-labelsVibrant-secondary",
-} as const satisfies Record<HomePlaceStatus, string>;
-
 /** 경찰청 유실물 화면 경로. PC는 FI-FE와 달리 게시글 목록의 경찰청 칩(분실 탭)으로 보낸다. */
 export const POLICE_LOST_ITEMS_HREF = "/list?scope=police";
 
 /** 지도에서 누른 게시글 마커 id를 담는 쿼리 키. FI-FE와 같은 값이며, 있으면 왼쪽 패널이 마커 게시글 요약으로 바뀐다. */
 export const MARKER_ID = "marker-id";
-
-/** 장소 운영 상태 문구 키. `HomePlaceCard`, `PlaceFilterListItem` 번역 네임스페이스에 같은 키가 있다. */
-export const PLACE_STATUS_LABEL_KEY = {
-  OPEN: "statusOpen",
-  UPCOMING: "statusUpcoming",
-  BREAK_TIME: "statusBreakTime",
-  CLOSED: "statusClosed",
-} as const satisfies Record<HomePlaceStatus, string>;
 
 /** 게시글 종류(`lost`, `find`) 쿼리 키. FI-FE와 같은 값이다. */
 export const POST_TYPE = "post-type";

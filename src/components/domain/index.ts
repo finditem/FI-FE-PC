@@ -8,3 +8,5 @@ export type { CommentPage, UseFetchReplies } from "./CommentList/CommentListType
 export { default as MyPagePanelLayout } from "./MyPagePanelLayout/MyPagePanelLayout";
 export { default as MyPageSidePanel } from "./MyPageSidePanel/MyPageSidePanel";
 export type { MyPageUser } from "./MyPageSidePanel/MyPageSidePanelTypes";
+export { default as PlaceCard } from "./PlaceCard/PlaceCard";
+export { default as PlaceCardSkeleton } from "./PlaceCardSkeleton/PlaceCardSkeleton";

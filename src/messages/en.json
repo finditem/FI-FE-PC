@@ -344,13 +344,14 @@
     "nextAriaLabel": "Show next place",
     "loadingLabel": "Loading neighborhood places"
   },
-  "HomePlaceCard": {
+  "PlaceCard": {
     "statusOpen": "Open now",
     "statusUpcoming": "Opening soon",
     "statusBreakTime": "On break",
     "statusClosed": "Closed",
     "favoriteAriaLabel": "Add {name} to favorites",
-    "distance": "{distance}m from {station}"
+    "distance": "{station} {distance}m",
+    "openAt": "Opens at {time}"
   },
   "HomeMapArea": {
     "ariaLabel": "Map",

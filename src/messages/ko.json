@@ -344,13 +344,14 @@
     "nextAriaLabel": "다음 장소 보기",
     "loadingLabel": "동네 장소를 불러오는 중이에요"
   },
-  "HomePlaceCard": {
+  "PlaceCard": {
     "statusOpen": "운영중",
     "statusUpcoming": "오픈 예정",
     "statusBreakTime": "브레이크 타임",
     "statusClosed": "영업 종료",
     "favoriteAriaLabel": "{name} 찜하기",
-    "distance": "{station} {distance}m"
+    "distance": "{station} {distance}m",
+    "openAt": "{time} 오픈"
   },
   "HomeMapArea": {
     "ariaLabel": "지도",
