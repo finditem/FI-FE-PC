@@ -7,6 +7,6 @@ export interface InquiryFormValues {
   email: string;
   /** 문의 분류. 고르기 전에는 `null`입니다. */
   category: InquiryCategory | null;
-  /** 문의 내용(선택) */
+  /** 문의 내용 */
   content: string;
 }

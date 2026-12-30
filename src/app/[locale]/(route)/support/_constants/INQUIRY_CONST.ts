@@ -6,8 +6,8 @@ export type InquiryCategory = (typeof INQUIRY_CATEGORIES)[number];
 /** 문의 제목 최대 길이. FI-FE 문의 작성 폼과 같다. */
 export const INQUIRY_TITLE_MAX_LENGTH = 50;
 
-/** 문의 내용 최대 길이. Figma 글자 수 표시(0/300)를 따른다. */
-export const INQUIRY_CONTENT_MAX_LENGTH = 300;
+/** 문의 내용 최대 길이. 시안의 글자 수 표시는 300이지만 FI-FE 문의 작성 폼과 같게 500으로 둔다. */
+export const INQUIRY_CONTENT_MAX_LENGTH = 500;
 
 /** 답변 받을 이메일의 형식. FI-FE 문의 작성 폼과 같다. */
 export const INQUIRY_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
