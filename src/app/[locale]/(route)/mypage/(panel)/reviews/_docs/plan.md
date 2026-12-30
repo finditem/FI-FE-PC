@@ -12,9 +12,9 @@ Figma `FNC-041_후기`(22564:195950, 22564:196435, 22595:182177, 22595:182801, 2
 - [x] 네임스페이스 정하기: `MyPageReviewsPage`, `ReviewCard`
 - [x] 하드코딩 대신 `useTranslations`, `getTranslations`로 구현
 - [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
-- [ ] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
-- [ ] `npm run test`, 빌드 통과
-- [ ] Figma 시안과 빌드 결과의 위치, 크기, 색 비교
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, 빌드 통과
+- [x] Figma 시안과 빌드 결과의 위치, 크기, 색 비교
 
 ## 시안이나 API가 나오면 할 일
 
