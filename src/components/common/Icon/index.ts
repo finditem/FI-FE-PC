@@ -43,6 +43,7 @@ export const iconImports = {
   ServerError: () => import("@/assets/server-error.svg"),
   EmptyFavorite: () => import("@/assets/empty-favorite.svg"),
   EmptyReport: () => import("@/assets/empty-report.svg"),
+  EmptyInquiry: () => import("@/assets/empty-inquiry.svg"),
   // 찾길 후기 빈 화면 그림. Figma 88px 틀에 맞춘 원본이라 그림자는 틀 밖으로 넘쳐 그린다.
   EmptyReceivedReview: () => import("@/assets/empty-received-review.svg"),
   EmptySentReview: () => import("@/assets/empty-sent-review.svg"),

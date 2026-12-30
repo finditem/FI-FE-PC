@@ -1089,6 +1089,20 @@
     "targetHeading": "Reported post",
     "resultHeading": "Outcome"
   },
+  "MyPageInquiries": {
+    "title": "My Inquiries",
+    "status": {
+      "RECEIVED": "Received",
+      "PENDING": "Under Review",
+      "ANSWERED": "Answered"
+    },
+    "emptyTitle": "No inquiries yet",
+    "emptyDescription": "Feel free to reach out anytime you have a question.",
+    "targetHeading": "Post in question",
+    "answerHeading": "Answer",
+    "messageFormLabel": "Send a follow-up message",
+    "messageSent": "Your message has been sent."
+  },
   "ChatLayout": {
     "title": "Chats",
     "description": "Check your ongoing chats on finditem."

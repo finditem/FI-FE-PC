@@ -1089,6 +1089,20 @@
     "targetHeading": "신고한 게시글",
     "resultHeading": "처리 결과"
   },
+  "MyPageInquiries": {
+    "title": "내 문의 내역",
+    "status": {
+      "RECEIVED": "접수",
+      "PENDING": "검토중",
+      "ANSWERED": "답변 완료"
+    },
+    "emptyTitle": "문의 내역이 없어요",
+    "emptyDescription": "아직 문의 내역이 없습니다.\n궁금한 점이 있다면 언제든 문의해 주세요.",
+    "targetHeading": "문의한 게시글",
+    "answerHeading": "문의 답변",
+    "messageFormLabel": "추가 메시지 보내기",
+    "messageSent": "메시지를 보냈어요"
+  },
   "ChatLayout": {
     "title": "채팅 목록",
     "description": "찾길에서 진행 중인 채팅을 확인해보세요."
