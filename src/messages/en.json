@@ -717,6 +717,52 @@
     "noImageConfirmCancel": "No",
     "noImageConfirmSubmit": "Post without images"
   },
+  "MyPageLayout": {
+    "title": "My Page",
+    "titleTemplate": "%s | finditem! My Page",
+    "description": "Manage your lost and found activity, favorites, account settings, and more all in one place on finditem My Page."
+  },
+  "MyPageProfilePage": {
+    "title": "Profile Settings"
+  },
+  "MyPageProfile": {
+    "editProfile": "Edit Profile",
+    "profileAlt": "{nickname}'s profile photo"
+  },
+  "MyPageTemperatureCard": {
+    "title": "Chajgil Temperature"
+  },
+  "MyPageMenu": {
+    "shortcutNavLabel": "My Page shortcuts",
+    "menuNavLabel": "My Page menu",
+    "review": "Chajgil Review",
+    "favoritePlaces": "Saved Places",
+    "chatList": "Chat",
+    "myActivity": "My Activity",
+    "myPosts": "My Posts",
+    "myComments": "My Comments",
+    "favorites": "Favorites",
+    "myActivities": "My Activity History",
+    "blockedUsers": "Blocked Accounts",
+    "notification": "Notifications",
+    "alert": "Notifications",
+    "keywordNotification": "Keyword Notification Settings",
+    "reportInquiry": "Reports/Inquiries",
+    "myReports": "My Reports",
+    "myInquiries": "My Inquiries",
+    "faq": "FAQ",
+    "accountManagement": "Account Settings",
+    "languageSettings": "Language Settings",
+    "accountSettings": "Account Settings",
+    "logout": "Log out",
+    "servicePolicy": "Service Policies",
+    "notice": "Notices",
+    "serviceIntro": "About finditem",
+    "privacyPolicy": "Privacy Policy",
+    "serviceTerms": "Terms of Service",
+    "marketingTerms": "Marketing Consent",
+    "contentPolicy": "Content Usage Agreement"
+  },
   "ChatLayout": {
     "title": "Chats",
     "description": "Check your ongoing chats on finditem."

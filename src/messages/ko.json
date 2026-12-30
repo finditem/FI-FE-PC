@@ -717,6 +717,52 @@
     "noImageConfirmCancel": "아니요",
     "noImageConfirmSubmit": "이미지 없이 등록"
   },
+  "MyPageLayout": {
+    "title": "마이페이지",
+    "titleTemplate": "%s | 찾길 마이페이지",
+    "description": "찾길 마이페이지에서 분실물과 습득물 활동, 즐겨찾기, 계정 설정 등 다양한 서비스를 한곳에서 관리해보세요."
+  },
+  "MyPageProfilePage": {
+    "title": "프로필 설정"
+  },
+  "MyPageProfile": {
+    "editProfile": "프로필 수정",
+    "profileAlt": "{nickname} 프로필 사진"
+  },
+  "MyPageTemperatureCard": {
+    "title": "찾길 온도"
+  },
+  "MyPageMenu": {
+    "shortcutNavLabel": "마이페이지 바로가기",
+    "menuNavLabel": "마이페이지 메뉴",
+    "review": "찾길 후기",
+    "favoritePlaces": "찜한 장소",
+    "chatList": "채팅 목록",
+    "myActivity": "내 활동",
+    "myPosts": "내가 쓴 게시글",
+    "myComments": "내가 쓴 댓글",
+    "favorites": "즐겨찾기 목록",
+    "myActivities": "내 활동 내역",
+    "blockedUsers": "내가 차단한 계정",
+    "notification": "알림",
+    "alert": "알림",
+    "keywordNotification": "키워드 알림 설정",
+    "reportInquiry": "신고/문의",
+    "myReports": "내 신고 내역",
+    "myInquiries": "내 문의 내역",
+    "faq": "자주 묻는 질문",
+    "accountManagement": "계정 설정",
+    "languageSettings": "언어 설정",
+    "accountSettings": "계정 설정",
+    "logout": "로그아웃",
+    "servicePolicy": "서비스 정책",
+    "notice": "공지사항",
+    "serviceIntro": "서비스 소개",
+    "privacyPolicy": "개인정보처리방침",
+    "serviceTerms": "서비스 이용 약관",
+    "marketingTerms": "마케팅 수신 약관",
+    "contentPolicy": "콘텐츠 활용 동의서"
+  },
   "ChatLayout": {
     "title": "채팅 목록",
     "description": "찾길에서 진행 중인 채팅을 확인해보세요."
