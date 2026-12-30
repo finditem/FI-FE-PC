@@ -27,8 +27,7 @@ export default async function Page() {
       </FeatureSection>
 
       <FeatureSection name="browse" isHighlighted>
-        {/* TODO(지권): 게시글 목록 휴대폰 화면(Figma 21290:75120)의 원본 이미지를 받으면 이 자리에 넣는다. */}
-        <div className="h-[405px] w-[196px]" />
+        <Image src="/hello/post-list-phone.webp" alt="" width={196} height={405} />
       </FeatureSection>
 
       <FeatureSection name="chat">
