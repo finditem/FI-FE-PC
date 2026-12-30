@@ -106,3 +106,10 @@ export const MOCK_MYPAGE_COMMENTS = [
     createdAt: "2025-08-15",
   },
 ].map((comment) => ({ likeCount: 12, ...comment }));
+
+/** 내가 차단한 계정 mock 데이터. 닉네임은 Figma 시안(FNC-050)의 예시를 따르고, 마지막 사용자는 기본 프로필을 확인할 수 있게 사진이 없다. */
+export const MOCK_MYPAGE_BLOCKED_USERS = [1, 2, 3].map((userId) => ({
+  userId,
+  nickname: "사용자닉네임최대열자",
+  profileImageUrl: userId < 3 ? "/mock/list-detail-avatar.webp" : null,
+}));
