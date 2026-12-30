@@ -507,7 +507,10 @@
     "imageAlt": "게시글 사진 {index}/{total}",
     "previous": "이전 사진",
     "next": "다음 사진",
-    "goTo": "{index}번째 사진 보기"
+    "goTo": "{index}번째 사진 보기",
+    "openViewer": "사진 크게 보기",
+    "viewerLabel": "게시글 사진 크게 보기",
+    "closeViewer": "사진 크게 보기 닫기"
   },
   "PostCommentInput": {
     "placeholder": "댓글을 작성해 보세요",
