@@ -17,6 +17,7 @@ export { default as ToggleButton } from "./Buttons/ToggleButton/ToggleButton";
 export { default as Filter } from "./Buttons/Filter/Filter";
 export { default as FilterMenu } from "./Buttons/FilterMenu/FilterMenu";
 export { default as PostFilter } from "./Buttons/PostFilter/PostFilter";
+export { default as ModalLayout } from "./Modal/_internal/ModalLayout/ModalLayout";
 export { default as ConfirmModal } from "./Modal/ConfirmModal";
 export { default as ContentShareModal } from "./Modal/ContentShareModal/ContentShareModal";
 export { default as ReportModal } from "./Modal/ReportModal/ReportModal";
