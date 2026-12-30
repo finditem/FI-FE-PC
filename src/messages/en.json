@@ -344,13 +344,14 @@
     "nextAriaLabel": "Show next place",
     "loadingLabel": "Loading neighborhood places"
   },
-  "HomePlaceCard": {
+  "PlaceCard": {
     "statusOpen": "Open now",
     "statusUpcoming": "Opening soon",
     "statusBreakTime": "On break",
     "statusClosed": "Closed",
     "favoriteAriaLabel": "Add {name} to favorites",
-    "distance": "{distance}m from {station}"
+    "distance": "{station} {distance}m",
+    "openAt": "Opens at {time}"
   },
   "HomeMapArea": {
     "ariaLabel": "Map",
@@ -807,6 +808,27 @@
   },
   "MyPageTemperatureSkeleton": {
     "loadingLabel": "Loading your Chajgil temperature"
+  },
+  "MyPageFavoritePlacesLayout": {
+    "title": "Saved Places",
+    "description": "Check the places you saved on finditem."
+  },
+  "MyPageFavoritePlacesContent": {
+    "listAriaLabel": "My saved places list",
+    "filterAriaLabel": "Place type",
+    "filter": {
+      "ALL": "All",
+      "POPUP": "Pop-up",
+      "CAFE": "Cafe",
+      "RESTAURANT": "Restaurant"
+    },
+    "totalCount": "<strong>{count}</strong> saved places in total",
+    "removeSuccess": "Removed from places you want to visit.",
+    "emptyTitle": "No saved places yet",
+    "emptyDescription": "Save places you like and they will appear here."
+  },
+  "MyPageFavoritePlacesSkeleton": {
+    "loadingLabel": "Loading your saved places"
   },
   "MyPageProfile": {
     "editProfile": "Edit Profile",

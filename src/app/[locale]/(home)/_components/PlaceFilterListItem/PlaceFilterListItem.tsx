@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
 import { cn } from "@/utils";
-import { PLACE_STATUS_LABEL_KEY, PLACE_STATUS_STYLE } from "../../_constants/HOME_CONST";
+import { PLACE_STATUS_LABEL_KEY, PLACE_STATUS_STYLE } from "@/constants/PLACE_STATUS";
 import type { HomePlace } from "../../_types/HomePlace";
 
 /**
@@ -10,7 +10,7 @@ import type { HomePlace } from "../../_types/HomePlace";
  *
  * @remarks
  * - 팝업은 달력 아이콘을, 카페·맛집은 시계 아이콘을 운영 기간·시간 앞에 붙입니다.
- * - 운영 상태 문구 키는 `HomePlaceCard`와 같이 `PLACE_STATUS_LABEL_KEY`를 따릅니다.
+ * - 운영 상태 문구 키는 `PlaceCard`와 같이 `PLACE_STATUS_LABEL_KEY`를 따릅니다.
  * - 찜 버튼은 아직 API가 없어 누름 상태만 표시합니다.
  *
  * @author suhyeon
