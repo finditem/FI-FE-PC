@@ -14,7 +14,7 @@ Figma 서비스소개(21290:74199)를 기준으로 한다. 주소와 영문 문�
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] Figma 시안과 빌드 결과의 위치, 크기, 색 비교
 - [x] `public/hello/post-list-phone.webp`: 게시글 목록 휴대폰 화면(21290:75120)을 PNG 2배로 내보내 무손실 WebP로 바꾼다
-- [ ] 채팅방 휴대폰 화면(21290:75132)도 같은 방법으로 받아 빈 자리에 넣기
+- [x] `public/hello/chat-phone.webp`: 채팅방 휴대폰 화면(21290:75132)도 같은 방법으로 바꿔 넣는다
 
 ## 참고할 점
 
