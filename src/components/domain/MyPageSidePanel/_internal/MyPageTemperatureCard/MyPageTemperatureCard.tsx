@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/utils";
-import { MAX_TEMPERATURE } from "../../../../_constants/TEMPERATURE";
+import { MAX_TEMPERATURE } from "@/constants/MAX_TEMPERATURE";
 
 /** 온도 막대의 회색 바탕과 초록 채움이 함께 쓰는 모양 */
 const BAR_STYLE = "absolute left-0 top-1 h-2 rounded-full";

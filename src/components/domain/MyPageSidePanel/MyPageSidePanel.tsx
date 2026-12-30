@@ -1,4 +1,4 @@
-import type { MyPageUser } from "../../_types/MyPageUser";
+import type { MyPageUser } from "./MyPageSidePanelTypes";
 import MyPageIconNav from "./_internal/MyPageIconNav/MyPageIconNav";
 import MyPageMenuSection from "./_internal/MyPageMenuSection/MyPageMenuSection";
 import MyPageProfile from "./_internal/MyPageProfile/MyPageProfile";

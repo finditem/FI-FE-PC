@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Button, Icon } from "@/components";
 import { Link } from "@/i18n/navigation";
-import type { MyPageUser } from "../../../../_types/MyPageUser";
+import type { MyPageUser } from "../../MyPageSidePanelTypes";
 
 /**
  * 사이드 패널 맨 위의 프로필 카드입니다. 프로필 사진, 닉네임, 이메일과 프로필 수정 버튼을 보여 줍니다.

@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
 import { Link } from "@/i18n/navigation";
-import { MYPAGE_TAP_CONFIG } from "../../../../_constants/MYPAGE_ROUTE_CONFIG";
+import { MYPAGE_TAP_CONFIG } from "../../_constants/MYPAGE_ROUTE_CONFIG";
 
 /**
  * 프로필 카드 아래의 바로가기 세 칸(찾길 후기, 찜한 장소, 채팅 목록)입니다.

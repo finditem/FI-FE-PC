@@ -20,7 +20,8 @@ Figma `FNC-048_마이페이지_홈_PC`(21285:157729)와 사이드 패널 컴포�
 
 ## 다음 화면을 만들 때 참고할 점
 
-- 사이드 패널이 있는 화면은 `(panel)` 아래에, 시안에 패널이 없는 화면(언어 설정, 비밀번호 변경, 회원 탈퇴)은 `mypage` 바로 아래에 둔다.
-- `(panel)/layout.tsx`가 콘텐츠 여백과 최대 너비 840px을 잡아 준다. 화면은 `<h1 className="text-h1-bold text-layout-header-default">` 제목부터 그린다.
+- 시안에서 패널이 없는 화면은 회원 탈퇴 완료뿐이다. 나머지 마이페이지 화면은 모두 `(panel)` 아래에 둔다.
+- 자주 묻는 질문(`/support`), 공지사항 목록(`/notice`), 비밀번호 변경(`/change-password`)은 주소가 `mypage` 밖이지만 시안에 패널이 있다. 그래서 패널과 두 칸 배치를 `src/components/domain`의 `MyPageSidePanel`, `MyPagePanelLayout`으로 옮겼다.
+- `MyPagePanelLayout`이 콘텐츠 여백과 최대 너비 840px을 잡아 준다. 화면은 `<h1 className="text-h1-bold text-layout-header-default">` 제목부터 그린다.
 - 메뉴에 있지만 아직 화면이 없는 주소는 누르면 404가 나온다. 각 화면을 만드는 PR에서 채운다.
 - PC 시안이 없는 화면: 계정 설정 첫 화면, 로그아웃 확인 모달, 약관과 정책 네 화면, 보낸 후기 목록. 시안이 나오기 전에는 만들지 않는다.
