@@ -5,6 +5,7 @@ export * from "./home.data";
 export * from "./list.data";
 export * from "./listDetail.data";
 export * from "./mypage.data";
+export * from "./notice.data";
 export * from "./mypageAccount.data";
 export * from "./mypageSupport.data";
 export * from "./mypagePlaces.data";

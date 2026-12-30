@@ -1,0 +1,20 @@
+import { ReactNode } from "react";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("NoticeLayout");
+
+  return {
+    title: {
+      default: t("title"),
+      template: t("titleTemplate"),
+    },
+    description: t("description"),
+    other: { "page-type": "notice" },
+  };
+}
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return <>{children}</>;
+}
