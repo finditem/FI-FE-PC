@@ -11,7 +11,7 @@ Figma `FNC-042_후기_찾길온도_PC`(21285:166062), `FNC-042_후기_찾길온�
 - [x] `_utils/getTemperatureTier`: FI-FE와 같은 온도 구간
 - [x] `_constants/TEMPERATURE.ts`: 첫 온도, 화면과 스켈레톤이 함께 쓰는 상자 모양
 - [x] 아이콘: `MypageTemperatureFoundPost`, `MypageTemperatureReturned`, `MypageTemperatureReview`를 Figma 원본으로 등록하고, `AlertCircle`은 색을 바꿔 쓸 수 있게 `currentColor`로 바꾼다
-- [ ] 캐릭터 이미지(Figma 21285:190998, 86x111): 원본을 내려받으면 비워 둔 자리에 넣는다
+- [x] `public/mypage/temperature-character.webp`: 캐릭터 이미지(Figma 21285:190998, 86x111)를 PNG 2배로 내보내 무손실 WebP로 바꾼다
 
 ## 다국어
 
