@@ -730,6 +730,12 @@
     "noImageConfirmCancel": "No",
     "noImageConfirmSubmit": "Post without images"
   },
+  "MyPageLanguage": {
+    "title": "Language Settings",
+    "description": "Choose the language you want to use in finditem.",
+    "legend": "Select language",
+    "changeButton": "Change"
+  },
   "MyPageLayout": {
     "title": "My Page",
     "titleTemplate": "%s | finditem! My Page",
