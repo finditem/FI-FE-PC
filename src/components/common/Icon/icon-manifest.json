@@ -23,6 +23,7 @@
   "Delete": "delete",
   "Share": "share",
   "DetailMenu": "detail-menu",
+  "DotHorizontal": "dot-horizontal",
   "FloatingPlus": "floating-plus",
   "Success": "success",
   "Warning": "warning",
@@ -123,6 +124,9 @@
   "MypagePosts": "mypage-posts",
   "MypageComments": "mypage-comments",
   "MypageFavorites": "mypage-favorites",
+  "MypageTemperatureFoundPost": "mypage-temperature-found-post",
+  "MypageTemperatureReturned": "mypage-temperature-returned",
+  "MypageTemperatureReview": "mypage-temperature-review",
   "MypageActivities": "mypage-activities",
   "MypageBlockedUsers": "mypage-blocked-users",
   "MypageNotificationSettings": "mypage-notification-settings",
@@ -167,5 +171,6 @@
   "ArrowRotateRight": "arrow-rotate-right",
   "CaretDown": "caret-down",
   "ChatProfileDefault": "chat-profile-default",
-  "ArrowRotateLeft": "arrow-rotate-left"
+  "ArrowRotateLeft": "arrow-rotate-left",
+  "MypageBack": "mypage-back"
 }

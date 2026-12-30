@@ -2,11 +2,9 @@
 
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Icon } from "@/components";
+import { Icon, PlaceCard, PlaceCardSkeleton } from "@/components";
+import { PLACE_FILTER_OPTIONS } from "@/constants/PLACE_FILTER_OPTIONS";
 import { cn } from "@/utils";
-import HomePlaceCard from "../HomePlaceCard/HomePlaceCard";
-import HomePlaceCardSkeleton from "./_internal/HomePlaceCardSkeleton/HomePlaceCardSkeleton";
-import { PLACE_FILTER_OPTIONS } from "../../_constants/HOME_CONST";
 import type { HomePlace } from "../../_types/HomePlace";
 
 type PlaceFilter = (typeof PLACE_FILTER_OPTIONS)[number];
@@ -75,11 +73,11 @@ const NeighborhoodPlaceSection = ({ places }: { places?: readonly HomePlace[] })
           {filteredPlaces ? (
             filteredPlaces.map((place) => (
               <li key={place.placeId}>
-                <HomePlaceCard place={place} />
+                <PlaceCard place={place} />
               </li>
             ))
           ) : (
-            <HomePlaceCardSkeleton />
+            <PlaceCardSkeleton />
           )}
         </ul>
         {filteredPlaces && filteredPlaces.length > 2 && (

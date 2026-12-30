@@ -344,13 +344,14 @@
     "nextAriaLabel": "Show next place",
     "loadingLabel": "Loading neighborhood places"
   },
-  "HomePlaceCard": {
+  "PlaceCard": {
     "statusOpen": "Open now",
     "statusUpcoming": "Opening soon",
     "statusBreakTime": "On break",
     "statusClosed": "Closed",
     "favoriteAriaLabel": "Add {name} to favorites",
-    "distance": "{distance}m from {station}"
+    "distance": "{station} {distance}m",
+    "openAt": "Opens at {time}"
   },
   "HomeMapArea": {
     "ariaLabel": "Map",
@@ -765,12 +766,293 @@
   "MyPageProfilePage": {
     "title": "Profile Settings"
   },
+  "MyPageProfileForm": {
+    "profileAlt": "Profile",
+    "changePhotoAriaLabel": "Change profile photo",
+    "chooseFromAlbum": "Choose from album",
+    "deletePhoto": "Delete profile photo",
+    "deleteConfirmTitle": "Are you sure you want to delete this?",
+    "deleteConfirmDescription": "This action cannot be undone after deleting the image.",
+    "deleteConfirmSubmit": "Delete",
+    "nickname": "Nickname",
+    "checkDuplicate": "Check",
+    "nicknameRule": "2-10 characters, no special/banned words",
+    "nicknameAvailable": "This nickname is available",
+    "requiredMessage": "Please enter a nickname.",
+    "spacesMessage": "Spaces aren't allowed.",
+    "spacesToast": "Spaces aren't allowed",
+    "lengthMessage": "Nicknames must be 2-10 characters.",
+    "lengthToast": "Nicknames must be 2-10 characters",
+    "invalidCharsMessage": "Nicknames can't contain special characters.",
+    "invalidCharsToast": "Nicknames can't contain special characters",
+    "invalidWordMessage": "This nickname has a restricted word.",
+    "invalidWordToast": "This nickname has a restricted word",
+    "duplicateMessage": "This nickname is already taken.",
+    "duplicateToast": "This nickname is already taken",
+    "submit": "Save",
+    "updateSuccess": "Your profile has been updated."
+  },
+  "MyPageTemperatureLayout": {
+    "title": "Chajgil Temperature",
+    "description": "Check your Chajgil temperature and what raises or lowers it."
+  },
+  "MyPageTemperatureSummaryCard": {
+    "title": "My Chajgil Temperature",
+    "firstTemperature": "Start {value}℃",
+    "message": {
+      "low": "Warm up your temperature again with kind steps",
+      "first": "Post your first found item to raise your temperature",
+      "rising": "You have started finding items for your neighbors",
+      "good": "A neighbor who finds and returns items well",
+      "trusted": "A neighbor everyone can trust",
+      "max": "You reached the highest temperature"
+    }
+  },
+  "MyPageTemperatureGuide": {
+    "title": "What is Chajgil temperature?",
+    "description": "Chajgil temperature shows, as a temperature, the kind acts of posting found items and returning precious belongings to neighbors.",
+    "columnItem": "Activity",
+    "columnValue": "Per activity",
+    "rules": {
+      "foundPost": {
+        "title": "Found item posted",
+        "description": "When you post an item you found"
+      },
+      "returned": {
+        "title": "Item returned",
+        "description": "When a lost item is actually returned"
+      },
+      "review": {
+        "title": "Warm review",
+        "description": "When you receive a review from someone you helped"
+      },
+      "penalty": {
+        "title": "Bad manners or misconduct",
+        "description": "When a report is confirmed as an actual violation"
+      }
+    },
+    "note": "* All activities are counted based on records from the last year."
+  },
+  "MyPageTemperatureSkeleton": {
+    "loadingLabel": "Loading your Chajgil temperature"
+  },
+  "MyPageFavoritePlacesLayout": {
+    "title": "Saved Places",
+    "description": "Check the places you saved on finditem."
+  },
+  "MyPageFavoritePlacesContent": {
+    "listAriaLabel": "My saved places list",
+    "filterAriaLabel": "Place type",
+    "filter": {
+      "ALL": "All",
+      "POPUP": "Pop-up",
+      "CAFE": "Cafe",
+      "RESTAURANT": "Restaurant"
+    },
+    "totalCount": "<strong>{count}</strong> saved places in total",
+    "removeSuccess": "Removed from places you want to visit.",
+    "emptyTitle": "No saved places yet",
+    "emptyDescription": "Save places you like and they will appear here."
+  },
+  "MyPageFavoritePlacesSkeleton": {
+    "loadingLabel": "Loading your saved places"
+  },
   "MyPageProfile": {
     "editProfile": "Edit Profile",
     "profileAlt": "{nickname}'s profile photo"
   },
+  "MyPageReviewsPage": {
+    "title": "Reviews",
+    "description": "View the reviews you've exchanged on finditem.",
+    "tabListLabel": "Review tabs",
+    "tabs": {
+      "received": "Received",
+      "sent": "Sent",
+      "hidden": "Hidden"
+    },
+    "countLabel": "Reviews",
+    "hideSuccess": "Review hidden.",
+    "empty": {
+      "received": {
+        "title": "No reviews received yet",
+        "description": "When a review letter arrives, it will appear here."
+      },
+      "sent": {
+        "title": "No reviews sent yet",
+        "description": "When you send a review letter, it will appear here."
+      },
+      "hidden": {
+        "title": "No hidden reviews",
+        "description": "You can check hidden reviews here and unhide them anytime."
+      }
+    }
+  },
+  "ReviewCard": {
+    "profileAlt": "{nickname}'s profile picture",
+    "withdrawnUser": "Deleted user",
+    "menuAriaLabel": "Options for {nickname}'s review",
+    "hide": "Hide review",
+    "helpType": {
+      "KIND_AND_WARM": "They were kind and warm.",
+      "TRUSTWORTHY_COMMUNICATION": "I felt I could trust and talk with them.",
+      "QUICK_RESPONSE": "They responded quickly, which really helped.",
+      "SAFE_STORAGE": "They kept my item safe.",
+      "USEFUL_INFORMATION": "They shared info that helped me find my item."
+    },
+    "otherHelpCount": "and {count} more"
+  },
+  "UserProfilePage": {
+    "metaDescription": "{nickname}'s finditem! profile. See the lost and found posts and reviews.",
+    "profileAlt": "{nickname}'s profile picture",
+    "report": "Report",
+    "tabListLabel": "Profile tabs",
+    "tabs": {
+      "posts": "Posts",
+      "comments": "Comments",
+      "favorites": "Favorites",
+      "reviews": "Reviews"
+    },
+    "likes": "{count, plural, one {# like} other {# likes}}",
+    "loading": "Loading page...",
+    "empty": {
+      "posts": {
+        "title": "No posts yet",
+        "description": "This user hasn't written any posts yet."
+      },
+      "comments": {
+        "title": "No comments yet",
+        "description": "This user hasn't written any comments yet."
+      },
+      "favorites": {
+        "title": "No saved posts yet",
+        "description": "This user hasn't saved any posts yet."
+      },
+      "reviews": {
+        "title": "No reviews received yet",
+        "description": "When a review letter arrives, it will appear here."
+      }
+    }
+  },
   "MyPageTemperatureCard": {
     "title": "Chajgil Temperature"
+  },
+  "MyPagePostsPage": {
+    "title": "My Posts",
+    "description": "View the lost and found posts you've created on finditem.",
+    "emptyTitle": "No posts yet",
+    "emptyDescription": "Share your first post!"
+  },
+  "MyPageFavoritesPage": {
+    "title": "Favorites",
+    "description": "View the lost and found posts you've saved on finditem.",
+    "emptyTitle": "No saved posts yet",
+    "emptyDescription": "Save posts you'd like to revisit later!"
+  },
+  "MyPageSearch": {
+    "label": "Search",
+    "placeholder": "Enter a title or keyword"
+  },
+  "MyPagePeriodFilter": {
+    "label": "Date"
+  },
+  "MyPagePostFilter": {
+    "groupLabel": "Filters",
+    "title": "Filters",
+    "chip": {
+      "postType": "Type",
+      "category": "Category",
+      "sort": "Newest",
+      "findStatus": "Searching"
+    },
+    "field": {
+      "postType": "Type",
+      "category": "Category",
+      "findStatus": "Status",
+      "sort": "Sort"
+    },
+    "postType": {
+      "ALL": "All",
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ALL": "All",
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID Card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CLOTHING": "Clothing",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "findStatus": {
+      "ALL": "All",
+      "SEARCHING": "Searching",
+      "FOUND": "Found"
+    },
+    "sort": {
+      "LATEST": "Newest",
+      "OLDEST": "Oldest",
+      "MOST_FAVORITED": "Most saved",
+      "MOST_VIEWED": "Most viewed"
+    }
+  },
+  "MyPageCommentsPage": {
+    "title": "My Comments",
+    "description": "View the comments you've posted on finditem."
+  },
+  "MyPageCommentList": {
+    "filterLabel": "Filters",
+    "sortLabel": "Sort",
+    "sort": {
+      "LATEST": "Newest",
+      "OLDEST": "Oldest"
+    },
+    "likeCount": "Likes",
+    "imageAlt": "Comment photo",
+    "emptyTitle": "No comments yet",
+    "emptyDescription": "Leave a comment on a post!"
+  },
+  "MyPageBlockedUsersPage": {
+    "title": "Blocked Accounts"
+  },
+  "MyPageBlockedUserList": {
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockAriaLabel": "Block {nickname}",
+    "unblockAriaLabel": "Unblock {nickname}",
+    "emptyTitle": "No blocked accounts",
+    "emptyDescription": "You haven't blocked anyone yet.\nAccounts you block will appear here."
+  },
+  "MyPageActivitiesPage": {
+    "title": "My Activity",
+    "description": "View your activity history on finditem."
+  },
+  "MyPageActivityList": {
+    "filterLabel": "Filters",
+    "filterTitle": "Filters",
+    "typeLabel": "Type",
+    "type": {
+      "ALL": "All",
+      "POST": "Posts",
+      "COMMENT": "Comments",
+      "FAVORITE": "Favorites",
+      "INQUIRY": "Inquiries",
+      "REPORT": "Reports"
+    },
+    "activity": {
+      "POST": "You created a post.",
+      "COMMENT": "You posted a comment.",
+      "FAVORITE": "You added a post to your favorites.",
+      "INQUIRY_RECEIVED": "You submitted an inquiry.",
+      "INQUIRY_ANSWERED": "Reply to your inquiry posted.",
+      "REPORT_RECEIVED": "Your report was received.",
+      "REPORT_ANSWERED": "Reply to your report posted.",
+      "NOTIFICATION_SETTING": "You changed your notification settings."
+    },
+    "emptyTitle": "No activity yet",
+    "emptyDescription": "Start by writing a post or leaving a comment."
   },
   "MyPageMenu": {
     "shortcutNavLabel": "My Page shortcuts",
@@ -802,6 +1084,162 @@
     "serviceTerms": "Terms of Service",
     "marketingTerms": "Marketing Consent",
     "contentPolicy": "Content Usage Agreement"
+  },
+  "MyPageSupportHistoryList": {
+    "searchLabel": "Search titles and content",
+    "searchPlaceholder": "Enter a title or keyword",
+    "status": "Status",
+    "allStatus": "All",
+    "selectedStatusLabel": "Status {status}",
+    "imageAlt": "Post photo",
+    "postStatus": {
+      "LOST": "Lost",
+      "FOUND": "Found",
+      "RETURNED": "Recovered"
+    }
+  },
+  "MyPageSupportHistoryDetail": {
+    "backLabel": "Back to list",
+    "admin": "Admin",
+    "adminName": "finditem Admin",
+    "imageAlt": "Post photo"
+  },
+  "MyPageReports": {
+    "title": "My Reports",
+    "status": {
+      "PENDING": "Received",
+      "REVIEWED": "In Progress",
+      "RESOLVED": "Resolved"
+    },
+    "emptyTitle": "No reports yet",
+    "emptyDescription": "You can report anything that's giving you trouble.",
+    "targetHeading": "Reported post",
+    "resultHeading": "Outcome"
+  },
+  "MyPageInquiries": {
+    "title": "My Inquiries",
+    "status": {
+      "RECEIVED": "Received",
+      "PENDING": "Under Review",
+      "ANSWERED": "Answered"
+    },
+    "emptyTitle": "No inquiries yet",
+    "emptyDescription": "Feel free to reach out anytime you have a question.",
+    "targetHeading": "Post in question",
+    "answerHeading": "Answer",
+    "messageFormLabel": "Send a follow-up message",
+    "messageSent": "Your message has been sent."
+  },
+  "SupportLayout": {
+    "title": "FAQ",
+    "description": "Curious about finditem? Find answers to common questions about finding lost items, posting, and more, all in one place."
+  },
+  "SupportFaqAccordion": {
+    "tabListLabel": "Question categories",
+    "category": {
+      "all": "All",
+      "account": "Account",
+      "usage": "Usage",
+      "etc": "Other"
+    },
+    "question1": "What kind of platform is finditem?",
+    "answer1": "finditem is a lost-and-found matching platform that quickly connects lost items with found ones.\nYou can register a lost item or a found item to share information with other users, and use posts to find an item's owner or reach out directly to whoever found it.",
+    "question2": "How can I find a lost item?",
+    "answer2": "On the [Post List], you can browse posts using filters for region, category, sorting, and found status.\nYou can also check posts near you using the map on the main page to see if anything found nearby matches what you lost.",
+    "linkText2": "Go to Post List",
+    "question3": "Is the service free to use?",
+    "answer3": "finditem is completely free to use.\nPosting, searching, chatting, and every other feature are available at no cost.",
+    "question4": "Can anyone write a post?",
+    "answer4": "You need to sign up and log in to use the service.\nOnce logged in, you can write a post about a lost item or a found item.",
+    "question5": "How long do posts stay up?",
+    "answer5": "A post stays on the service until you delete it or change its status yourself.\nIf you've found the item, you can change the post's status or delete it.",
+    "question6": "What should I do if I run into a problem while using the service?",
+    "answer6": "If you run into an error or need help while using the service, you can reach out through 1:1 Inquiry.\nWe'll get back to you with guidance as soon as we can.",
+    "question7": "How do I sign up?",
+    "answer7": "On the [Sign Up page], you can join using your email or a Kakao account.\nOnce you enter the required information and complete sign-up, you can start using the service.",
+    "linkText7": "Go to Sign Up",
+    "question8": "I can't log in.",
+    "answer8": "First, make sure you entered your email and password correctly.\nIf the problem continues, try resetting your password or contact us through 1:1 Inquiry.",
+    "question9": "I forgot my password.",
+    "answer9": "On the [Log In page], you can set a new password using the password reset feature.\nEnter the email address you signed up with to receive password reset instructions.",
+    "linkText9": "Go to Log In",
+    "question10": "How do I log in with Kakao?",
+    "answer10": "On the [Log In page], select the Kakao Login button to log in easily using your Kakao account.",
+    "linkText10": "Go to Log In",
+    "question11": "How do I delete my account?",
+    "answer11": "You can delete your account from My Page.\nAfter deletion, you can't sign up again for 7 days, and your account information is permanently deleted once those 7 days pass.",
+    "question12": "Can I recover my account after deleting it?",
+    "answer12": "Once your account is deleted, your account information is removed and can't be recovered.\nYou'll need to sign up again to use the service.",
+    "question13": "Where can I edit my info?",
+    "answer13": "You can edit your profile image and nickname on the profile settings page in My Page.",
+    "question14": "How do I post that I lost something?",
+    "answer14": "On the [Report Lost Item page], you can register information about your lost item.\nAdding where you lost it, the item's features, and photos helps other users find it.",
+    "linkText14": "Go to Report Lost Item",
+    "question15": "How do I post that I found something?",
+    "answer15": "On the Report Found Item page, you can register information about the item you found.\nAdding where you found it, the item's features, and photos helps the owner confirm it's theirs.",
+    "question16": "How do I edit a post?",
+    "answer16": "You can edit a post you wrote from its detail page.",
+    "question17": "How do I delete a post?",
+    "answer17": "You can delete a post you wrote from its detail page.",
+    "question18": "How do I contact the other person?",
+    "answer18": "You can reach out to the other person using the chat feature on the post's detail page.",
+    "question19": "How do I start a chat?",
+    "answer19": "You can reach out to the other person using the chat feature on the post's detail page.",
+    "question20": "What do I do once I've found my item?",
+    "answer20": "If you've found your item, you can handle it by changing the post's status or deleting the post.",
+    "question21": "How many photos can I add to a post?",
+    "answer21": "You can add up to 5 photos to a post.\nAdding photos helps convey the item's features more accurately.",
+    "question22": "How do I set the location?",
+    "answer22": "When writing a post, you can set the location by selecting it on the map.\nSetting an accurate location helps your post reach more users nearby.",
+    "question23": "How do I report an inappropriate post?",
+    "answer23": "You can report an inappropriate post using the report feature on its detail page.\nReported posts are reviewed by our team and handled according to our service policy.",
+    "question24": "What happens after I submit a report?",
+    "answer24": "Once a report is submitted, our team reviews the content.\nIf a policy violation is confirmed, actions such as post deletion or usage restrictions may follow.",
+    "question25": "How is my personal information protected?",
+    "answer25": "finditem protects your personal information in accordance with relevant laws and our privacy policy.\nWe collect only the minimum information necessary to provide the service and manage it securely.",
+    "question26": "Where can I ask questions while using the service?",
+    "answer26": "If you run into a problem or need help while using the service, you can reach out through Inquiry.\nWe'll review your inquiry and get back to you.",
+    "question27": "Can my use of the service be restricted?",
+    "answer27": "If a violation of our service policy is confirmed, your use of the service may be restricted.\nSee our Terms of Service and operating policy for more details.",
+    "question28": "Where can I check notices?",
+    "answer28": "You can check them on the [Notices page].",
+    "linkText28": "Go to Notices",
+    "question29": "What happens when I block a user?",
+    "answer29": "Once you block a user, their posts and chats no longer appear to you.\nYou can check users you've blocked on the [Blocked Users page] in My Page, and change their block status there.",
+    "linkText29": "Go to Blocked Users"
+  },
+  "InquiryModal": {
+    "openButton": "1:1 Inquiry",
+    "title": "How can we help?",
+    "close": "Close",
+    "titleLabel": "Subject",
+    "titlePlaceholder": "Enter a subject.",
+    "emailLabel": "Email for our reply",
+    "emailPlaceholder": "Enter your email address.",
+    "emailInvalid": "Please enter a valid email address.",
+    "categoryLabel": "Category",
+    "categoryPlaceholder": "Select a category.",
+    "category": {
+      "ACCOUNT_LOGIN": "Account",
+      "USAGE": "Using finditem",
+      "ETC": "Other"
+    },
+    "contentLabel": "Message",
+    "contentRequired": "Enter your message.",
+    "contentPlaceholder": "Tell us about any issues or suggestions you have. You can find our response in your email or under Support > My Inquiries. Please do not include personal information, such as your resident registration number, in your message or images.",
+    "imageLabel": "Attach photos",
+    "imageListLabel": "Attached photos",
+    "imageAlt": "Attached photo {number}",
+    "imagePrimaryBadge": "Main",
+    "imageDelete": "Delete attached photo {number}",
+    "imageGuide": "You can attach up to 5 images, 10MB max each. (jpg, jpeg, png)",
+    "imageUploadSucceeded": "Images added",
+    "imageUploadFailed": "Failed to add images",
+    "imageMaxCountWarning": "You can attach up to {max} images.",
+    "cancel": "Cancel",
+    "submit": "Submit inquiry",
+    "submitSucceeded": "Your inquiry has been submitted.",
+    "submitFailed": "Couldn't submit your inquiry."
   },
   "ChatLayout": {
     "title": "Chats",
