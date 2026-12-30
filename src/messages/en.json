@@ -731,6 +731,33 @@
     "noImageConfirmCancel": "No",
     "noImageConfirmSubmit": "Post without images"
   },
+  "MyPageLanguage": {
+    "title": "Language Settings",
+    "description": "Choose the language you want to use in finditem.",
+    "legend": "Select language",
+    "changeButton": "Change"
+  },
+  "MyPageChangePassword": {
+    "metaTitle": "Change Password | finditem! My Page",
+    "metaDescription": "Change your finditem account password securely.",
+    "title": "Change Password",
+    "currentPasswordLabel": "Current password",
+    "currentPasswordPlaceholder": "Enter your current password.",
+    "verifyPassword": "Verify Password",
+    "passwordMatch": "Your password matches.",
+    "passwordMismatch": "Passwords do not match.",
+    "forgotPassword": "Forgot your password?",
+    "findPassword": "Reset Password",
+    "newPasswordLabel": "New password",
+    "newPasswordPlaceholder": "Enter a new password.",
+    "passwordRule": "8+ chars with uppercase, lowercase, numbers, and symbols",
+    "sameAsCurrentPassword": "New password cannot match your current one",
+    "newPasswordConfirmLabel": "Confirm new password",
+    "newPasswordConfirmPlaceholder": "Enter your new password again.",
+    "submit": "Save Changes",
+    "changeSuccess": "Password changed",
+    "changeError": "Password change failed"
+  },
   "MyPageLayout": {
     "title": "My Page",
     "titleTemplate": "%s | finditem! My Page",

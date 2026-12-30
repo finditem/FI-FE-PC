@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { InputText, InputTextProps } from "@/components";
+import { PASSWORD_PATTERN } from "@/constants/PASSWORD_PATTERN";
 import { useFormContext, useController, RegisterOptions } from "react-hook-form";
 import { FormType } from "../../_types/FormType";
 
@@ -37,7 +38,7 @@ const SignUpItem = ({ isVerified, ...props }: SignUpItemProps) => {
     password: {
       required: t("passwordRequired"),
       pattern: {
-        value: /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9])[^\s]{8,16}$/,
+        value: PASSWORD_PATTERN,
         message: t("passwordInvalid"),
       },
     },
