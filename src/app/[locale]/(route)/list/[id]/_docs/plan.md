@@ -72,7 +72,9 @@ Figma `FNC-029_게시글_상세조회_PC`의 `Comments Section`을 기준으로 
 - [x] 댓글 입력 칸(`Comment Composer`): `PostCommentInput`에 공통 `InputField`, 이미지 첨부 버튼, 댓글 등록 버튼 배치
 - [x] `useSubmitComment`: 비로그인이면 로그인 안내 모달, 로그인이면 mock 등록 후 목록 맨 앞에 붙이고 실패하면 토스트
 - [x] 네임스페이스 `PostCommentInput` 문구 ko/en 추가
-- [ ] 댓글 이미지 첨부와 미리 보기(FNC-033 이미지첨부 시안)
+- [x] 댓글 이미지 첨부와 미리 보기(FNC-033 이미지첨부 시안): 공통 `InputField`의 `attachment`에 `CommentImagePreviewList`를 넣고, 이미지만 있어도 등록
+- [ ] 답글 작성 칸 이미지 첨부와 답글 화살표 아이콘 교체
+- [ ] 댓글에 첨부된 이미지 보여 주기
 - [x] 답글 작성(FNC-033): 공통 `CommentList`의 답글 작성 칸에 `useSubmitComment`를 연결해 mock 답글을 그 댓글의 답글 칸에 붙이기
 - [ ] 답글의 답글 작성
 - [ ] 댓글 메뉴(FNC-034), 댓글 좋아요 요청
