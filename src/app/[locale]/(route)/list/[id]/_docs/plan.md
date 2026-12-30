@@ -84,4 +84,11 @@ Figma `FNC-029_게시글_상세조회_PC`의 `Comments Section`을 기준으로 
 - [ ] 게시글 상세 API 연동, 더보기 메뉴 동작
 - [ ] 즐겨찾기 API와 로그인 상태 연동(`useToggleFavorite`의 mock 요청 교체)
 - [ ] 로그인 상태를 옮긴 뒤 로그인한 사용자는 모달 없이 채팅방으로 이동
-- [ ] 등록 시각을 "6일 전" 같은 경과 시간 표기로 변경
+- [x] 등록 시각을 "6일 전" 같은 경과 시간 표기로 변경 (`formatPostDate`, `useFormatPostDate`)
+
+## 번역 (Figma `FNC-031_게시글_번역_한글 작성 후 영문 전환_PC`, `영어 작성_영문`, `영어 작성 후_한글 전환`)
+
+세 시안 모두 게시글 제목·본문은 작성한 언어 그대로 두고 화면 문구만 로케일에 맞춰 바뀐다.
+
+- [x] 영어 화면 문구를 시안에 맞추기: 경과 시간(`6 days ago`), 조회·즐겨찾기 수 단수·복수(`1 view`, `24 views`), `Lost Location`·`Found Location`
+- [ ] 게시글 본문 번역 API(FI-FE `useGetPostTranslation`) 연동 여부 확인. 시안은 본문을 번역하지 않는다
