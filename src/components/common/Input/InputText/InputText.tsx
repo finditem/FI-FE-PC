@@ -53,7 +53,7 @@ interface InputButtonType extends ButtonHTMLAttributes<HTMLButtonElement> {
 export interface InputTextProps {
   /** 입력 필드 설정 객체 */
   inputOption: InputType;
-  /** 필드 상단에 표시될 라벨 */
+  /** 필드 상단에 표시될 라벨. 넘기지 않으면 `inputOption`의 `aria-label`이나 `aria-labelledby`로 이름을 지정해야 합니다. */
   label?: string;
   /** 라벨 글꼴 클래스. 화면마다 라벨 크기가 달라 바꿀 수 있게 둡니다. (default: 'text-body2-medium') */
   labelStyle?: string;
@@ -203,17 +203,19 @@ const InputText = ({
 
   return (
     <div className="flex w-full flex-col gap-2">
-      {/* label */}
-      <Label
-        name={name}
-        label={label}
-        required={!!validation?.required}
-        // 기본 글꼴과 labelStyle이 함께 붙으면 CSS 순서에 따라 기본 글꼴이 이길 수 있어 하나만 붙인다.
-        className={cn(
-          "flex items-center px-1 text-layout-header-default",
-          labelStyle ?? "text-body2-medium"
-        )}
-      />
+      {/* label: 없으면 그리지 않아 입력칸 위에 빈 간격이 생기지 않게 한다. */}
+      {label && (
+        <Label
+          name={name}
+          label={label}
+          required={!!validation?.required}
+          // 기본 글꼴과 labelStyle이 함께 붙으면 CSS 순서에 따라 기본 글꼴이 이길 수 있어 하나만 붙인다.
+          className={cn(
+            "flex items-center px-1 text-layout-header-default",
+            labelStyle ?? "text-body2-medium"
+          )}
+        />
+      )}
 
       <div className="flex w-full flex-row gap-2">
         <div
