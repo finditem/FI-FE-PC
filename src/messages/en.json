@@ -751,6 +751,16 @@
     "emptyTitle": "No posts yet",
     "emptyDescription": "Share your first post!"
   },
+  "MyPageFavoritesPage": {
+    "title": "Favorites",
+    "description": "View the lost and found posts you've saved on finditem.",
+    "emptyTitle": "No saved posts yet",
+    "emptyDescription": "Save posts you'd like to revisit later!"
+  },
+  "MyPageSearch": {
+    "label": "Search",
+    "placeholder": "Enter a title or keyword"
+  },
   "MyPagePeriodFilter": {
     "label": "Date"
   },
