@@ -742,6 +742,46 @@
     "editProfile": "Edit Profile",
     "profileAlt": "{nickname}'s profile photo"
   },
+  "MyPageReviewsPage": {
+    "title": "Reviews",
+    "description": "View the reviews you've exchanged on finditem.",
+    "tabListLabel": "Review tabs",
+    "tabs": {
+      "received": "Received",
+      "sent": "Sent",
+      "hidden": "Hidden"
+    },
+    "countLabel": "Reviews",
+    "hideSuccess": "Review hidden.",
+    "empty": {
+      "received": {
+        "title": "No reviews received yet",
+        "description": "When a review letter arrives, it will appear here."
+      },
+      "sent": {
+        "title": "No reviews sent yet",
+        "description": "When you send a review letter, it will appear here."
+      },
+      "hidden": {
+        "title": "No hidden reviews",
+        "description": "You can check hidden reviews here and unhide them anytime."
+      }
+    }
+  },
+  "ReviewCard": {
+    "profileAlt": "{nickname}'s profile picture",
+    "withdrawnUser": "Deleted user",
+    "menuAriaLabel": "Options for {nickname}'s review",
+    "hide": "Hide review",
+    "helpType": {
+      "KIND_AND_WARM": "They were kind and warm.",
+      "TRUSTWORTHY_COMMUNICATION": "I felt I could trust and talk with them.",
+      "QUICK_RESPONSE": "They responded quickly, which really helped.",
+      "SAFE_STORAGE": "They kept my item safe.",
+      "USEFUL_INFORMATION": "They shared info that helped me find my item."
+    },
+    "otherHelpCount": "and {count} more"
+  },
   "MyPageTemperatureCard": {
     "title": "Chajgil Temperature"
   },
