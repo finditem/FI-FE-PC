@@ -751,6 +751,16 @@
     "emptyTitle": "No posts yet",
     "emptyDescription": "Share your first post!"
   },
+  "MyPageFavoritesPage": {
+    "title": "Favorites",
+    "description": "View the lost and found posts you've saved on finditem.",
+    "emptyTitle": "No saved posts yet",
+    "emptyDescription": "Save posts you'd like to revisit later!"
+  },
+  "MyPageSearch": {
+    "label": "Search",
+    "placeholder": "Enter a title or keyword"
+  },
   "MyPagePeriodFilter": {
     "label": "Date"
   },
@@ -796,6 +806,22 @@
       "MOST_FAVORITED": "Most saved",
       "MOST_VIEWED": "Most viewed"
     }
+  },
+  "MyPageCommentsPage": {
+    "title": "My Comments",
+    "description": "View the comments you've posted on finditem."
+  },
+  "MyPageCommentList": {
+    "filterLabel": "Filters",
+    "sortLabel": "Sort",
+    "sort": {
+      "LATEST": "Newest",
+      "OLDEST": "Oldest"
+    },
+    "likeCount": "Likes",
+    "imageAlt": "Comment photo",
+    "emptyTitle": "No comments yet",
+    "emptyDescription": "Leave a comment on a post!"
   },
   "MyPageMenu": {
     "shortcutNavLabel": "My Page shortcuts",

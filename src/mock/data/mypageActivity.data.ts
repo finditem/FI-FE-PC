@@ -1,7 +1,7 @@
 import type { PostListCardPost, PostStatus } from "@/components";
 
 /**
- * 마이페이지 내 활동 화면의 mock 데이터. 각 목록 API를 연결하기 전까지 쓴다.
+ * 마이페이지 내 활동 화면(내가 쓴 게시글, 즐겨찾기 목록)의 mock 데이터. 각 목록 API를 연결하기 전까지 쓴다.
  * 앞의 세 개는 Figma 시안(FNC-050)의 예시 값이고, 나머지는 기간·분류·카테고리·지역·정렬 필터가 걸리는지 확인할 수 있게 값을 다르게 두었다.
  */
 const createMockPost = (
@@ -56,3 +56,53 @@ export const MOCK_MYPAGE_POSTS = [
     isHot: false,
   }),
 ];
+
+export const MOCK_MYPAGE_FAVORITE_POSTS = [
+  createMockPost(11),
+  createMockPost(12),
+  createMockPost(13),
+  createMockPost(14, {
+    postType: "LOST",
+    category: "ID_CARD",
+    title: "학생증",
+    address: "서울시 광진구 군자동",
+    createdAt: "2025-09-21",
+    summary: "군자역 버스 정류장에서 학생증을 잃어버렸어요.",
+    thumbnailUrl: null,
+    favoriteCount: 45,
+    viewCount: 61,
+    isNew: true,
+    isHot: false,
+  }),
+];
+
+/** 내가 쓴 댓글 mock 데이터. 앞의 세 개는 Figma 시안(FNC-050)의 일반 댓글, 답글, 사진 댓글이고, 나머지는 검색과 기간 확인용이다. */
+export const MOCK_MYPAGE_COMMENTS = [
+  { commentId: 1, postId: 1, content: "여기에 댓글 내용이 표기됩니다", createdAt: "2025-10-15" },
+  {
+    commentId: 2,
+    postId: 1,
+    mentionNickname: "대댓글사용자",
+    content: "여기에 댓글 내용이 표기됩니다",
+    createdAt: "2025-10-15",
+  },
+  {
+    commentId: 3,
+    postId: 2,
+    content: "여기에 댓글 내용이 표기됩니다",
+    createdAt: "2025-10-15",
+    imageUrl: "/mock/home-feed-iphone.webp",
+  },
+  {
+    commentId: 4,
+    postId: 4,
+    content: "건대입구역 유실물 센터에 노란색 지갑이 들어왔다고 해요. 한번 전화해 보세요.",
+    createdAt: "2025-10-02",
+  },
+  {
+    commentId: 5,
+    postId: 5,
+    content: "철산역 카페 직원분께 여쭤보니 가방을 맡아 두셨대요.",
+    createdAt: "2025-08-15",
+  },
+].map((comment) => ({ likeCount: 12, ...comment }));
