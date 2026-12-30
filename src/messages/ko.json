@@ -757,6 +757,38 @@
     "changeSuccess": "비밀번호 변경이 완료되었어요",
     "changeError": "비밀번호 변경에 실패했어요"
   },
+  "MyPageDeleteAccount": {
+    "title": "회원 탈퇴",
+    "description": "찾길 계정을 삭제하고 서비스 이용을 중단할 수 있어요.",
+    "prev": "이전으로",
+    "reasonTitle": "탈퇴하시려는 이유를 알려주세요.",
+    "selectionLimit": "최대 3개 선택",
+    "reason": {
+      "notUsing": "잘 사용하지 않아요",
+      "lowTrust": "서비스에 대한 신뢰도가 낮아요",
+      "difficultToUse": "사용이 어려워요",
+      "duplicateAccount": "다른 계정이 있어요",
+      "unpleasantUser": "불쾌감을 주는 사용자를 만났어요",
+      "unfairRestriction": "억울하게 서비스 이용이 제한됐어요",
+      "other": "기타"
+    },
+    "otherLabel": "기타 탈퇴 사유",
+    "otherPlaceholder": "서비스를 탈퇴하려는 이유를 작성해 주세요.",
+    "otherRequired": "기타 사유를 입력해주세요.",
+    "next": "다음",
+    "passwordTitle": "비밀번호를 입력해 주세요.",
+    "passwordPlaceholder": "현재 비밀번호를 입력해 주세요.",
+    "passwordMismatch": "비밀번호가 일치하지 않아요",
+    "submit": "탈퇴하기",
+    "confirmTitle": "정말로 탈퇴하시겠습니까?",
+    "confirmCancel": "취소",
+    "confirmSubmit": "탈퇴하기"
+  },
+  "MyPageDeleteAccountComplete": {
+    "title": "회원 탈퇴가 완료되었습니다.",
+    "description": "동일 이메일로 1주일간 재가입이 불가합니다.",
+    "homeButton": "홈 화면으로 이동하기"
+  },
   "MyPageLayout": {
     "title": "마이페이지",
     "titleTemplate": "%s | 찾길 마이페이지",
