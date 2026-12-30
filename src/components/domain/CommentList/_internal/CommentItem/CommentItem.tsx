@@ -28,7 +28,7 @@ interface CommentItemProps {
   /** 답글 작성 버튼을 눌렀을 때 호출합니다. 이미 열려 있으면 닫는 데 씁니다. */
   onToggleReplyForm?: () => void;
   /** 답글 등록 버튼을 눌렀을 때 내용과 함께 호출합니다. 등록에 성공하면 `true`를 돌려줍니다. */
-  onSubmitReply?: (content: string) => Promise<boolean>;
+  onSubmitReply?: (content: string, images: File[]) => Promise<boolean>;
 }
 
 /**
@@ -147,8 +147,8 @@ const CommentItem = ({
                 <ReplyForm
                   nickname={author.nickName}
                   onCancel={() => onToggleReplyForm?.()}
-                  onSubmit={async (content) => {
-                    const isSubmitted = await onSubmitReply(content);
+                  onSubmit={async (content, images) => {
+                    const isSubmitted = await onSubmitReply(content, images);
                     if (isSubmitted) setIsRepliesOpen(true);
                     return isSubmitted;
                   }}

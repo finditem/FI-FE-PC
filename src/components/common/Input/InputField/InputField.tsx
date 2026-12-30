@@ -18,6 +18,7 @@ import { useFormInput } from "../_internal/_hooks/useFormInput";
  * - 실시간 검증을 위해 `mode: "onChange"` 설정 및 "use no memo"가 필요할 수 있습니다.
  * - 입력칸 높이는 Figma에 맞춰 120px로 고정되며, 내용이 넘치면 입력칸 안에서 스크롤됩니다.
  * - 입력값이 있으면 테두리가 진해지고 오른쪽 위에 삭제 버튼이 나타납니다. 비활성화되면 삭제 버튼을 숨깁니다.
+ * - `attachment`를 넘기면 입력칸 안쪽 맨 위에 그리고, Figma `FNC-033_댓글_답글_이미지첨부_PC`대로 입력칸을 200px로 늘려 글은 그 아래(위 여백 104px)부터 씁니다.
  *
  * @author suhyeon
  */
@@ -35,6 +36,8 @@ interface InputFieldProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   rule?: string;
   /** `react-hook-form`의 유효성 검사 규칙 객체 */
   validation?: RegisterOptions;
+  /** 입력칸 안쪽 맨 위에 그릴 내용. 첨부 이미지 미리 보기처럼 높이 80px인 줄을 넣습니다. 넘기면 입력칸이 200px로 늘어납니다. */
+  attachment?: ReactNode;
 }
 
 /**
@@ -63,6 +66,7 @@ const InputField = ({
   rule,
   maxLength: maxLengthProp,
   disabled,
+  attachment,
   ...props
 }: InputFieldProps) => {
   const {
@@ -91,8 +95,10 @@ const InputField = ({
             {...props}
             disabled={disabled}
             className={cn(
-              "block h-[120px] w-full resize-none rounded-[10px] border bg-white p-3 text-body1-regular text-neutral-strong-enteredSelected outline-none",
+              "block w-full resize-none rounded-[10px] border bg-white px-3 pb-3 text-body1-regular text-neutral-strong-enteredSelected outline-none",
               "placeholder:text-neutral-strong-placeholder",
+              // Figma에서 첨부 줄(80px)은 위 여백 12px 뒤에 놓이고, 글은 그 아래 12px 띄워 시작한다.
+              attachment ? "h-[200px] pt-[104px]" : "h-[120px] pt-3",
               hasValue ? "border-neutral-normal-enteredSelected" : "border-neutral-normal-default",
               "hover:border-neutral-normal-hover focus:border-neutral-normal-focused",
               "disabled:cursor-not-allowed disabled:border-neutral-normal-disabled disabled:text-neutral-strong-disabled disabled:bg-fill-neutral-strong-disabled disabled:placeholder:text-neutral-strong-disabled",
@@ -102,6 +108,8 @@ const InputField = ({
             {...register(name, validation)}
             maxLength={maxLength}
           />
+
+          {attachment && <div className="absolute left-3 right-12 top-3">{attachment}</div>}
 
           {/* 삭제 버튼: Figma에서 아이콘 윗변이 입력칸 안쪽 여백(12px)에 맞춰져 있어 버튼 영역을 2px 올린다. */}
           {!disabled && (

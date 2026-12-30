@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { Icon, InputField } from "@/components/common";
-import { GuestLoginModal } from "@/components/domain";
+import { CommentImagePreviewList, GuestLoginModal } from "@/components/domain";
 import { MOCK_COMMENT_WRITER, MOCK_LIST_DETAIL_VIEWER } from "@/mock/data";
 import type { CommentItemType } from "@/types/CommentItemType";
-import { cn } from "@/utils";
+import { cn, fileInputHandler } from "@/utils";
 import { useSubmitComment } from "../../_hooks/useSubmitComment/useSubmitComment";
 
 const ACTION_BUTTON_STYLE = "h-11 rounded-[10px] flex-center";
@@ -27,9 +27,9 @@ interface PostCommentInputProps {
  *
  * @remarks
  * - 왼쪽에 쓰는 사람의 프로필 사진, 오른쪽에 공통 `InputField`를 두고, 그 아래 오른쪽에 이미지 첨부와 댓글 등록 버튼을 둡니다.
- * - 등록 버튼은 내용이 있을 때만 눌리고 진한 초록색이 됩니다. 등록에 성공하면 입력 칸을 비웁니다.
+ * - 이미지 첨부 버튼으로 이미지를 최대 5장 고르면 Figma `FNC-033_댓글_답글_이미지첨부_PC`대로 입력 칸 안쪽 위에 `CommentImagePreviewList`로 보여 줍니다. 5장을 넘겨 고르면 `fileInputHandler`가 넘친 만큼 버립니다.
+ * - 등록 버튼은 내용이나 첨부 이미지가 있을 때만 눌리고 진한 초록색이 됩니다. 등록에 성공하면 입력 칸과 첨부 이미지를 비웁니다.
  * - 로그인하지 않았으면 등록을 눌렀을 때 공통 `GuestLoginModal`을 띄웁니다.
- * - 이미지 첨부는 아직 버튼만 있습니다.
  *
  * @author suhyeon
  *
@@ -42,6 +42,8 @@ const PostCommentInput = ({ onSubmitted }: PostCommentInputProps) => {
   const t = useTranslations("PostCommentInput");
   const methods = useForm<CommentFormValues>({ defaultValues: { content: "" } });
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const [images, setImages] = useState<File[]>([]);
+  const fileInputId = useId();
   const content = useWatch({ control: methods.control, name: "content" });
 
   const { isPending, submitComment } = useSubmitComment({
@@ -49,16 +51,19 @@ const PostCommentInput = ({ onSubmitted }: PostCommentInputProps) => {
     onSuccess: (comment) => {
       onSubmitted(comment);
       methods.reset();
+      setImages([]);
     },
   });
 
-  const canSubmit = !!content.trim() && !isPending;
+  const canSubmit = (!!content.trim() || images.length > 0) && !isPending;
 
   return (
     <>
       <FormProvider {...methods}>
         <form
-          onSubmit={methods.handleSubmit(({ content }) => submitComment(content))}
+          onSubmit={methods.handleSubmit(({ content }) =>
+            submitComment(content, undefined, images)
+          )}
           className="flex flex-col gap-6"
         >
           {/* Figma에서 입력 칸 아래 안내 문구 줄(16px)과 버튼 사이가 8px이라, 안내 문구가 없을 때도 입력 칸과 버튼 사이를 28px로 맞춘다. */}
@@ -82,18 +87,37 @@ const PostCommentInput = ({ onSubmitted }: PostCommentInputProps) => {
               aria-label={t("inputAriaLabel")}
               placeholder={t("placeholder")}
               disabled={isPending}
+              attachment={
+                images.length > 0 && (
+                  <CommentImagePreviewList
+                    images={images}
+                    onRemove={(index) => setImages(images.filter((_, i) => i !== index))}
+                  />
+                )
+              }
             />
           </div>
 
           <div className="flex justify-end gap-3.5">
-            {/* TODO(수현): 답글 이미지 첨부 시안(FNC-033)을 옮길 때 사진을 고르고 입력 칸 위에 미리 보기를 그린다. */}
-            <button
-              type="button"
+            <label
+              htmlFor={fileInputId}
               aria-label={t("attachAriaLabel")}
-              className={cn(ACTION_BUTTON_STYLE, "w-12 bg-fill-neutral-strong-default")}
+              className={cn(
+                ACTION_BUTTON_STYLE,
+                "w-12 cursor-pointer text-neutral-normal-default bg-fill-neutral-strong-default"
+              )}
             >
               <Icon name="Image" size={20} />
-            </button>
+            </label>
+            <input
+              id={fileInputId}
+              type="file"
+              accept="image/*"
+              multiple
+              hidden
+              disabled={isPending}
+              onChange={(event) => fileInputHandler(event, images, setImages)}
+            />
             <button
               type="submit"
               disabled={!canSubmit}
