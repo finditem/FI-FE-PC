@@ -15,6 +15,7 @@ export { default as ViewMoreReply } from "./Buttons/ViewMoreReply/ViewMoreReply"
 export { default as RequiredText } from "./RequiredText/RequiredText";
 export { default as ToggleButton } from "./Buttons/ToggleButton/ToggleButton";
 export { default as Filter } from "./Buttons/Filter/Filter";
+export { default as FilterMenu } from "./Buttons/FilterMenu/FilterMenu";
 export { default as PostFilter } from "./Buttons/PostFilter/PostFilter";
 export { default as ConfirmModal } from "./Modal/ConfirmModal";
 export { default as ContentShareModal } from "./Modal/ContentShareModal/ContentShareModal";
@@ -27,6 +28,7 @@ export { default as FilterRegionSearch } from "./Modal/FilterModal/FilterRegionS
 export { default as FilterOptionGroup } from "./Modal/FilterModal/FilterOptionGroup/FilterOptionGroup";
 export { default as KebabMenu } from "./Buttons/KebabMenu/KebabMenu";
 export type { KebabMenuItem } from "./Buttons/KebabMenu/KebabMenu";
+export { default as KebabMenuPopover } from "./Buttons/KebabMenuPopover/KebabMenuPopover";
 export { default as SearchBar } from "./SearchBar/SearchBar";
 export { default as InputSearch } from "./Input/InputSearch/InputSearch";
 export { default as CheckBoxButton } from "./CheckBoxButton/CheckBoxButton";

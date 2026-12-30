@@ -834,8 +834,198 @@
     "editProfile": "Edit Profile",
     "profileAlt": "{nickname}'s profile photo"
   },
+  "MyPageReviewsPage": {
+    "title": "Reviews",
+    "description": "View the reviews you've exchanged on finditem.",
+    "tabListLabel": "Review tabs",
+    "tabs": {
+      "received": "Received",
+      "sent": "Sent",
+      "hidden": "Hidden"
+    },
+    "countLabel": "Reviews",
+    "hideSuccess": "Review hidden.",
+    "empty": {
+      "received": {
+        "title": "No reviews received yet",
+        "description": "When a review letter arrives, it will appear here."
+      },
+      "sent": {
+        "title": "No reviews sent yet",
+        "description": "When you send a review letter, it will appear here."
+      },
+      "hidden": {
+        "title": "No hidden reviews",
+        "description": "You can check hidden reviews here and unhide them anytime."
+      }
+    }
+  },
+  "ReviewCard": {
+    "profileAlt": "{nickname}'s profile picture",
+    "withdrawnUser": "Deleted user",
+    "menuAriaLabel": "Options for {nickname}'s review",
+    "hide": "Hide review",
+    "helpType": {
+      "KIND_AND_WARM": "They were kind and warm.",
+      "TRUSTWORTHY_COMMUNICATION": "I felt I could trust and talk with them.",
+      "QUICK_RESPONSE": "They responded quickly, which really helped.",
+      "SAFE_STORAGE": "They kept my item safe.",
+      "USEFUL_INFORMATION": "They shared info that helped me find my item."
+    },
+    "otherHelpCount": "and {count} more"
+  },
+  "UserProfilePage": {
+    "metaDescription": "{nickname}'s finditem! profile. See the lost and found posts and reviews.",
+    "profileAlt": "{nickname}'s profile picture",
+    "report": "Report",
+    "tabListLabel": "Profile tabs",
+    "tabs": {
+      "posts": "Posts",
+      "comments": "Comments",
+      "favorites": "Favorites",
+      "reviews": "Reviews"
+    },
+    "likes": "{count, plural, one {# like} other {# likes}}",
+    "loading": "Loading page...",
+    "empty": {
+      "posts": {
+        "title": "No posts yet",
+        "description": "This user hasn't written any posts yet."
+      },
+      "comments": {
+        "title": "No comments yet",
+        "description": "This user hasn't written any comments yet."
+      },
+      "favorites": {
+        "title": "No saved posts yet",
+        "description": "This user hasn't saved any posts yet."
+      },
+      "reviews": {
+        "title": "No reviews received yet",
+        "description": "When a review letter arrives, it will appear here."
+      }
+    }
+  },
   "MyPageTemperatureCard": {
     "title": "Chajgil Temperature"
+  },
+  "MyPagePostsPage": {
+    "title": "My Posts",
+    "description": "View the lost and found posts you've created on finditem.",
+    "emptyTitle": "No posts yet",
+    "emptyDescription": "Share your first post!"
+  },
+  "MyPageFavoritesPage": {
+    "title": "Favorites",
+    "description": "View the lost and found posts you've saved on finditem.",
+    "emptyTitle": "No saved posts yet",
+    "emptyDescription": "Save posts you'd like to revisit later!"
+  },
+  "MyPageSearch": {
+    "label": "Search",
+    "placeholder": "Enter a title or keyword"
+  },
+  "MyPagePeriodFilter": {
+    "label": "Date"
+  },
+  "MyPagePostFilter": {
+    "groupLabel": "Filters",
+    "title": "Filters",
+    "chip": {
+      "postType": "Type",
+      "category": "Category",
+      "sort": "Newest",
+      "findStatus": "Searching"
+    },
+    "field": {
+      "postType": "Type",
+      "category": "Category",
+      "findStatus": "Status",
+      "sort": "Sort"
+    },
+    "postType": {
+      "ALL": "All",
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ALL": "All",
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID Card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CLOTHING": "Clothing",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "findStatus": {
+      "ALL": "All",
+      "SEARCHING": "Searching",
+      "FOUND": "Found"
+    },
+    "sort": {
+      "LATEST": "Newest",
+      "OLDEST": "Oldest",
+      "MOST_FAVORITED": "Most saved",
+      "MOST_VIEWED": "Most viewed"
+    }
+  },
+  "MyPageCommentsPage": {
+    "title": "My Comments",
+    "description": "View the comments you've posted on finditem."
+  },
+  "MyPageCommentList": {
+    "filterLabel": "Filters",
+    "sortLabel": "Sort",
+    "sort": {
+      "LATEST": "Newest",
+      "OLDEST": "Oldest"
+    },
+    "likeCount": "Likes",
+    "imageAlt": "Comment photo",
+    "emptyTitle": "No comments yet",
+    "emptyDescription": "Leave a comment on a post!"
+  },
+  "MyPageBlockedUsersPage": {
+    "title": "Blocked Accounts"
+  },
+  "MyPageBlockedUserList": {
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockAriaLabel": "Block {nickname}",
+    "unblockAriaLabel": "Unblock {nickname}",
+    "emptyTitle": "No blocked accounts",
+    "emptyDescription": "You haven't blocked anyone yet.\nAccounts you block will appear here."
+  },
+  "MyPageActivitiesPage": {
+    "title": "My Activity",
+    "description": "View your activity history on finditem."
+  },
+  "MyPageActivityList": {
+    "filterLabel": "Filters",
+    "filterTitle": "Filters",
+    "typeLabel": "Type",
+    "type": {
+      "ALL": "All",
+      "POST": "Posts",
+      "COMMENT": "Comments",
+      "FAVORITE": "Favorites",
+      "INQUIRY": "Inquiries",
+      "REPORT": "Reports"
+    },
+    "activity": {
+      "POST": "You created a post.",
+      "COMMENT": "You posted a comment.",
+      "FAVORITE": "You added a post to your favorites.",
+      "INQUIRY_RECEIVED": "You submitted an inquiry.",
+      "INQUIRY_ANSWERED": "Reply to your inquiry posted.",
+      "REPORT_RECEIVED": "Your report was received.",
+      "REPORT_ANSWERED": "Reply to your report posted.",
+      "NOTIFICATION_SETTING": "You changed your notification settings."
+    },
+    "emptyTitle": "No activity yet",
+    "emptyDescription": "Start by writing a post or leaving a comment."
   },
   "MyPageMenu": {
     "shortcutNavLabel": "My Page shortcuts",
