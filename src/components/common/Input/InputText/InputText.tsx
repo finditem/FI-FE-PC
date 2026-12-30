@@ -1,7 +1,7 @@
 "use client";
 "use no memo";
 
-import { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, useState } from "react";
+import { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/utils";
 import { RegisterOptions, useFormContext } from "react-hook-form";
@@ -21,6 +21,7 @@ import Icon from "../../Icon/Icon";
  * - 실시간 검증을 위해 `mode: "onChange"` 설정 및 "use no memo"가 필요할 수 있습니다.
  * - `size`는 입력칸과 결합 버튼의 높이를 함께 바꿉니다. 라벨과 안내 문구 크기는 두 크기가 같습니다.
  * - 비활성화되면 삭제 버튼과 비밀번호 보기 버튼을 숨깁니다.
+ * - 오류가 있으면 `aria-invalid`를 붙이고, 입력칸 아래 안내 문구를 `aria-describedby`로 연결합니다.
  *
  * @author suhyeon
  */
@@ -164,6 +165,7 @@ const InputText = ({
   caption = {},
 }: InputTextProps) => {
   const t = useTranslations("InputText");
+  const captionId = useId();
   // validation은 react-hook-form에만 넘기고 input 속성으로는 내려보내지 않는다.
   const { name, type = "text", validation, disabled, ...restInputOption } = inputOption;
   const { btnType = "button", btnOnClick, btnLabel, ...restBtnOption } = btnOption;
@@ -228,6 +230,8 @@ const InputText = ({
             {...register(name, validation)}
             className={BASE_INPUT_STYLE}
             disabled={disabled}
+            aria-invalid={showError || undefined}
+            aria-describedby={hasCaption ? captionId : undefined}
             {...restInputOption}
             type={actualType}
           />
@@ -292,6 +296,7 @@ const InputText = ({
       {hasCaption && (
         <div className="flex w-full justify-between px-1 text-caption1-regular text-layout-body-default">
           <Caption
+            id={captionId}
             isSuccess={isSuccess}
             successMessage={successMessage}
             hasError={!!errors[name]}
