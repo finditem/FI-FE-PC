@@ -12,7 +12,7 @@ import KebabMenu from "../KebabMenu/KebabMenu";
  * @remarks
  * - 칩은 `Filter` Small `filled`, 메뉴는 `KebabMenu` Small입니다. 여러 조건을 모아 적용하는 필터는 `FilterModal`을 씁니다.
  * - 칩을 다시 누르거나, 메뉴 밖을 누르거나, Esc를 누르면 닫힙니다. 항목을 고르거나 Esc로 닫으면 키보드 초점이 칩으로 돌아갑니다.
- * - 메뉴 위치와 글자색은 시안이 화면마다 달라 `menuClassName`과 `optionTextColor`로 받습니다.
+ * - 메뉴 위치, 글자 정렬, 글자색은 시안이 화면마다 달라 `menuClassName`, `optionAlign`, `optionTextColor`로 받습니다.
  *
  * @author jikwon
  */
@@ -32,6 +32,8 @@ interface FilterMenuProps<T extends string | null> {
   className?: string;
   /** 칩을 기준으로 한 메뉴의 가로 위치와 위쪽 간격 (default: 'left-0 mt-2') */
   menuClassName?: string;
+  /** 선택지 글자 정렬 (default: 'center') */
+  optionAlign?: "center" | "start";
   /** 선택지 글자색 클래스 (default: `KebabMenu`의 기본 글자색) */
   optionTextColor?: string;
 }
@@ -57,6 +59,7 @@ const FilterMenu = <T extends string | null>({
   isSelected,
   className,
   menuClassName = "left-0 mt-2",
+  optionAlign,
   optionTextColor,
 }: FilterMenuProps<T>) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -107,6 +110,7 @@ const FilterMenu = <T extends string | null>({
         <div ref={menuRef} className={cn("absolute top-full z-20", menuClassName)}>
           <KebabMenu
             size="small"
+            align={optionAlign}
             items={options.map(({ value, label }) => ({
               text: label,
               textColor: optionTextColor,
