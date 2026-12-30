@@ -823,6 +823,17 @@
     "emptyTitle": "아직 작성한 댓글이 없어요",
     "emptyDescription": "아직 작성한 댓글이 없습니다.\n게시글에 댓글을 남겨 보세요!"
   },
+  "MyPageBlockedUsersPage": {
+    "title": "내가 차단한 계정"
+  },
+  "MyPageBlockedUserList": {
+    "block": "차단하기",
+    "unblock": "차단 해제",
+    "blockAriaLabel": "{nickname} 차단하기",
+    "unblockAriaLabel": "{nickname} 차단 해제",
+    "emptyTitle": "차단한 유저가 없어요",
+    "emptyDescription": "아직 차단한 유저가 없습니다.\n유저를 차단하면 이곳에 표기됩니다."
+  },
   "MyPageMenu": {
     "shortcutNavLabel": "마이페이지 바로가기",
     "menuNavLabel": "마이페이지 메뉴",

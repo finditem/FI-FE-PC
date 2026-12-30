@@ -823,6 +823,17 @@
     "emptyTitle": "No comments yet",
     "emptyDescription": "Leave a comment on a post!"
   },
+  "MyPageBlockedUsersPage": {
+    "title": "Blocked Accounts"
+  },
+  "MyPageBlockedUserList": {
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockAriaLabel": "Block {nickname}",
+    "unblockAriaLabel": "Unblock {nickname}",
+    "emptyTitle": "No blocked accounts",
+    "emptyDescription": "You haven't blocked anyone yet.\nAccounts you block will appear here."
+  },
   "MyPageMenu": {
     "shortcutNavLabel": "My Page shortcuts",
     "menuNavLabel": "My Page menu",
