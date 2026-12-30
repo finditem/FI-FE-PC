@@ -34,6 +34,8 @@ export const MYPAGE_MENU_LIST = [
   },
   {
     key: "accountManagement",
+    // 메뉴 항목은 없지만 이 묶음에 속한 화면. 시안대로 묶음만 펼치고 항목은 강조하지 않는다.
+    relatedPaths: ["/change-password", "/mypage/delete-account"],
     pages: [
       // Figma 언어 아이콘은 20px로, 16px인 MypageLanguageSettings가 아니라 헤더 언어 아이콘과 모양이 같다.
       { key: "languageSettings", iconName: "HeaderTranslate", pageLink: "/mypage/language" },

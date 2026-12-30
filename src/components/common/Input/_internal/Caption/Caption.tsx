@@ -1,4 +1,6 @@
 interface CaptionProps {
+  /** 입력칸의 `aria-describedby`와 연결할 id */
+  id?: string;
   isSuccess?: boolean;
   hasError?: boolean;
   successMessage?: string;
@@ -6,7 +8,7 @@ interface CaptionProps {
   rule?: string;
 }
 
-const Caption = ({ isSuccess, hasError, successMessage, errorMessage, rule }: CaptionProps) => {
+const Caption = ({ id, isSuccess, hasError, successMessage, errorMessage, rule }: CaptionProps) => {
   const caption = {
     Success: { text: successMessage, color: "text-system-success" },
     Error: { text: errorMessage, color: "text-system-warning" },
@@ -21,7 +23,11 @@ const Caption = ({ isSuccess, hasError, successMessage, errorMessage, rule }: Ca
   };
   const isState = state();
 
-  return <p className={caption[isState].color}>{caption[isState].text}</p>;
+  return (
+    <p id={id} className={caption[isState].color}>
+      {caption[isState].text}
+    </p>
+  );
 };
 
 export default Caption;
