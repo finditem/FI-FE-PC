@@ -717,6 +717,14 @@
     "noImageConfirmCancel": "No",
     "noImageConfirmSubmit": "Post without images"
   },
+  "PostEditPage": {
+    "title": "Edit post",
+    "submit": "Save changes",
+    "retryCountdown": "Retry in {seconds}s",
+    "editSuccess": "Your post has been updated.",
+    "editError": "Couldn't update the post.",
+    "limitExceeded": "You've exceeded the edit limit ({count} times) within a minute."
+  },
   "ChatLayout": {
     "title": "Chats",
     "description": "Check your ongoing chats on finditem."

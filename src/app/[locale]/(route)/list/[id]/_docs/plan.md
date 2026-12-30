@@ -59,7 +59,7 @@ Figma `FNC-026_게시글_수정_내페이지 더보기_PC`, `FNC-027_게시글_�
 - [x] 네임스페이스는 기존 `PostInformation`에 키 추가
 - [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 로컬 실행해 통과 확인
-- [ ] 게시글 수정하기를 누르면 수정 화면으로 이동 (글쓰기 라우트에 수정 화면이 생긴 뒤)
+- [x] 게시글 수정하기를 누르면 수정 화면(`/write/post/{id}`)으로 이동
 
 ## 댓글 목록 연결 (mock)
 

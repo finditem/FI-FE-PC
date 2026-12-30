@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Bookmark, ContentShareModal, Icon, ReportModal } from "@/components/common";
 import type { KebabMenuItem } from "@/components/common";
 import { GuestLoginModal } from "@/components/domain";
+import { useRouter } from "@/i18n/navigation";
 import { MOCK_LIST_DETAIL_VIEWER } from "@/mock/data";
 import { useToggleFavorite } from "../../../../_hooks/useToggleFavorite/useToggleFavorite";
 import type { ListDetailPost } from "../../../../_types/ListDetailPost";
@@ -38,7 +39,7 @@ interface PostActionsProps {
  * - 즐겨찾기는 `useToggleFavorite`로 켜고 끄며 결과를 토스트로 알립니다. 로그인하지 않았으면 공통 `GuestLoginModal`을 띄웁니다.
  * - 공유를 누르면 지금 주소로 `ContentShareModal`을 엽니다. 카카오톡 공유 카드에는 게시글 제목, 본문, 대표 사진, 주소를 넣습니다.
  * - 다른 사람의 글에서 더보기를 누르면 `PostMoreMenu`로 작성자 신고하기·차단하기 메뉴를 엽니다. 신고하기는 `ReportModal`을, 차단하기는 `BlockAuthorModal`을 엽니다. 로그인하지 않았으면 메뉴를 고른 뒤 `GuestLoginModal`을 띄웁니다.
- * - 내 글이면 게시글 수정하기·삭제하기·상태 변경 메뉴를 엽니다. 삭제하기는 `DeletePostModal`을 열고, 상태 변경은 `onToggleStatus`를 호출합니다.
+ * - 내 글이면 게시글 수정하기·삭제하기·상태 변경 메뉴를 엽니다. 수정하기는 게시글 수정 화면(`/write/post/{id}`)으로 옮기고, 삭제하기는 `DeletePostModal`을 열고, 상태 변경은 `onToggleStatus`를 호출합니다.
  *
  * @author suhyeon
  *
@@ -56,6 +57,7 @@ interface PostActionsProps {
  */
 const PostActions = ({ post, postStatus, isStatusPending, onToggleStatus }: PostActionsProps) => {
   const t = useTranslations("PostInformation");
+  const router = useRouter();
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   // 공유 주소는 브라우저에서만 알 수 있어 공유 버튼을 누를 때 정한다. 빈 문자열이면 모달을 닫은 상태다.
   const [shareLink, setShareLink] = useState("");
@@ -92,8 +94,12 @@ const PostActions = ({ post, postStatus, isStatusPending, onToggleStatus }: Post
   ];
 
   const myMenuItems: KebabMenuItem[] = [
-    // TODO(수현): 글쓰기 라우트에 수정 화면이 생기면 `/write/post/{id}`로 이동하고, 수정 횟수 제한은 그 화면에서 처리한다.
-    { text: t("editPost"), icon: { name: "Edit" }, textColor: MY_MENU_TEXT_COLOR },
+    {
+      text: t("editPost"),
+      icon: { name: "Edit" },
+      textColor: MY_MENU_TEXT_COLOR,
+      onClick: () => router.push(`/write/post/${post.postId}`),
+    },
     {
       text: t("deletePost"),
       icon: { name: "Trash" },
