@@ -38,11 +38,6 @@ const toParts = (date: Date): DateParts => ({
   day: date.getDate(),
 });
 
-const parseYmd = (value: string): DateParts => {
-  const [year, month, day] = value.split("-").map(Number);
-  return { year, month, day };
-};
-
 const formatYmd = ({ year, month, day }: DateParts) =>
   [year, String(month).padStart(2, "0"), String(day).padStart(2, "0")].join("-");
 
@@ -52,6 +47,27 @@ const getLastMonth = (year: number, today: DateParts) => (year === today.year ? 
 /** 그달에 고를 수 있는 마지막 날. 이번 달은 오늘까지다. */
 const getLastDay = (year: number, month: number, today: DateParts) =>
   year === today.year && month === today.month ? today.day : new Date(year, month, 0).getDate();
+
+/** 월과 일이 그해, 그달에 고를 수 있는 범위를 넘으면 가장 가까운 값으로 맞춘다. */
+const clampMonthAndDay = ({ year, month, day }: DateParts, today: DateParts): DateParts => {
+  const nextMonth = Math.min(Math.max(month, 1), getLastMonth(year, today));
+  const nextDay = Math.min(Math.max(day, 1), getLastDay(year, nextMonth, today));
+
+  return { year, month: nextMonth, day: nextDay };
+};
+
+/**
+ * 밖에서 받은 날짜를 휠에서 고를 수 있는 날짜로 바꾼다. 주소 쿼리처럼 믿을 수 없는 값이 올 수 있어,
+ * 형식이 다르거나 오늘 이후면 오늘로, 첫 연도보다 이르면 그해 1월 1일로 맞춘다.
+ */
+const toSelectableDate = (value: string | undefined, today: DateParts): DateParts => {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value > formatYmd(today)) return today;
+
+  const [year, month, day] = value.split("-").map(Number);
+  if (year < MIN_YEAR) return { year: MIN_YEAR, month: 1, day: 1 };
+
+  return clampMonthAndDay({ year, month, day }, today);
+};
 
 interface PeriodFormProps {
   /** 모달 제목 요소의 id */
@@ -82,19 +98,16 @@ const PeriodForm = ({ titleId, period, onApply }: PeriodFormProps) => {
   const [today] = useState(() => toParts(new Date()));
   const [activeField, setActiveField] = useState<keyof Period>("startDate");
   const [dates, setDates] = useState<Record<keyof Period, DateParts>>({
-    startDate: period ? parseYmd(period.startDate) : today,
-    endDate: period ? parseYmd(period.endDate) : today,
+    startDate: toSelectableDate(period?.startDate, today),
+    endDate: toSelectableDate(period?.endDate, today),
   });
   const { year, month, day } = dates[activeField];
 
   const changeDate = (changed: Partial<DateParts>) => {
-    setDates((prev) => {
-      const next = { ...prev[activeField], ...changed };
-      const nextMonth = Math.min(next.month, getLastMonth(next.year, today));
-      const nextDay = Math.min(next.day, getLastDay(next.year, nextMonth, today));
-
-      return { ...prev, [activeField]: { year: next.year, month: nextMonth, day: nextDay } };
-    });
+    setDates((prev) => ({
+      ...prev,
+      [activeField]: clampMonthAndDay({ ...prev[activeField], ...changed }, today),
+    }));
   };
 
   const handleApply = () => {
