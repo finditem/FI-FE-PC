@@ -42,6 +42,7 @@ export const iconImports = {
   NoActivity: () => import("@/assets/no-activity.svg"),
   ServerError: () => import("@/assets/server-error.svg"),
   EmptyFavorite: () => import("@/assets/empty-favorite.svg"),
+  EmptyReport: () => import("@/assets/empty-report.svg"),
   Chat: () => import("@/assets/chat.svg"),
   ErrorSimilarSection: () => import("@/assets/error-similar-section.svg"),
   UserBlock: () => import("@/assets/user-block.svg"),
