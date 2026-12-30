@@ -60,3 +60,54 @@ export const MOCK_MYPAGE_REPORTS = [
     },
   },
 ] as const;
+
+export const MOCK_MYPAGE_INQUIRIES = [
+  {
+    id: 1,
+    status: "RECEIVED",
+    postStatus: "FOUND",
+    title: "습득물 게시글의 위치가 지도와 달라요.",
+    content: "게시글에는 노원역이라고 적혀 있는데 지도에는 다른 곳이 표시돼요.",
+    createdAt: "2026-09-23T15:10:00",
+    image: null,
+    answer: null,
+  },
+  {
+    id: 2,
+    status: "PENDING",
+    postStatus: "FOUND",
+    title: "작성자와 연락이 닿지 않아요.",
+    content: "채팅을 보냈는데 일주일째 답장이 없어요. 다른 연락 방법이 있을까요?",
+    createdAt: "2026-09-23T10:25:00",
+    image: null,
+    answer: null,
+  },
+  {
+    id: 3,
+    status: "ANSWERED",
+    postStatus: "RETURNED",
+    title: "찾은 물건의 게시글을 다시 열 수 있나요?",
+    content: "실수로 되찾음으로 바꿨는데 아직 물건을 받지 못했어요.",
+    createdAt: "2026-09-23T08:50:00",
+    image: CATEGORY_TILE_IMAGE,
+    answer: {
+      content:
+        "문의해 주셔서 감사합니다. 게시글 상세의 더보기 메뉴에서 상태를 다시 바꿀 수 있어요.",
+      answeredAt: "2026-09-24T10:00:00",
+    },
+  },
+  {
+    id: 4,
+    status: "ANSWERED",
+    postStatus: "FOUND",
+    title: "실제 분실물/습득물이 아닌 내용이에요.",
+    content: "실제로 주운 물건이 맞는지 궁금해요. 혹시 허위 게시글이라면 확인 부탁드립니다.",
+    createdAt: "2025-10-20T13:15:00",
+    image: CASE_IMAGE,
+    answer: {
+      content:
+        "문의해 주셔서 감사합니다. 확인 결과, 해당 작성자가 동일한 사진으로 습득물 게시글을 반복 등록한 것이 확인되었어요.",
+      answeredAt: "2026-12-06T10:00:00",
+    },
+  },
+] as const;
