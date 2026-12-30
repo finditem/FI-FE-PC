@@ -4,12 +4,12 @@
 
 Figma `FNC-050_마이페이지_신고/문의_내 신고 내역_PC`(22703:233692 빈 화면, 22703:234180 목록, 22758:234735 상태 메뉴, 22758:235008 상세)를 기준으로 한다. 상태 값, 검색 대상, 답변이 있을 때만 결과를 보여 주는 규칙은 FI-FE `mypage/reports`를 따른다. 신고 API는 아직 옮기지 않아 mock 데이터로 그린다.
 
-- [x] `empty-report.svg`: 빈 화면 아이콘. Figma 원본을 등록한다
+- [x] `empty-report.svg`, `mypage-back.svg`: 빈 화면 아이콘과 뒤로 가기 아이콘. Figma 원본을 등록한다
 - [x] `mypage/_components/SupportHistoryList`: 검색, 상태 필터, 목록, 빈 화면. 내 문의 내역과 함께 쓴다
+- [x] `mypage/_components/SupportHistoryDetail`: 뒤로 가기 줄, 접수 내용 카드, 관리자 답변 카드. 내 문의 내역과 함께 쓴다
 - [x] `src/mock/data/mypageSupport.data.ts`: 신고 목록과 답변
-- [x] `page.tsx`: 목록
-- [ ] `mypage-back.svg`, `mypage/_components/SupportHistoryDetail`, `[id]/page.tsx`: 상세. 다음 PR(`design/mypage-report-detail`)에서 만든다
-- [x] 네임스페이스 정하기: `MyPageSupportHistoryList`, `MyPageReports`. 신고 사유는 기존 `ReportReasons`를 쓴다
+- [x] `page.tsx`, `[id]/page.tsx`: 목록과 상세. 없는 id는 `notFound()`로 처리한다
+- [x] 네임스페이스 정하기: `MyPageSupportHistoryList`, `MyPageSupportHistoryDetail`, `MyPageReports`. 신고 사유는 기존 `ReportReasons`를 쓴다
 - [x] 하드코딩 대신 `useTranslations`, `getTranslations`로 구현
 - [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
