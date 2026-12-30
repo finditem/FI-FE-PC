@@ -13,6 +13,7 @@ import {
 import type { InquiryFormValues } from "../../_types/InquiryFormValues";
 import InquiryCategorySelect from "./_internal/InquiryCategorySelect/InquiryCategorySelect";
 import InquiryEmailField from "./_internal/InquiryEmailField/InquiryEmailField";
+import InquiryImageField from "./_internal/InquiryImageField/InquiryImageField";
 import InquiryTextField from "./_internal/InquiryTextField/InquiryTextField";
 
 // TODO(지권): 문의 등록 API(`usePostInquiry`)를 옮길 때 실제 요청으로 바꾸고, FI-FE처럼 등록한 문의 상세로 옮긴다.
@@ -23,7 +24,7 @@ const requestInquiry = async (_values: InquiryFormValues) => {};
  *
  * @remarks
  * - 열려 있는 동안에만 렌더링합니다. 닫으면 사라져 작성하던 값이 남지 않습니다.
- * - 제목, 이메일, 카테고리, 내용을 올바르게 채워야 문의 등록 버튼이 켜집니다. 시안은 내용이 선택이지만 FI-FE와 같이 필수입니다.
+ * - 제목, 이메일, 카테고리, 내용을 올바르게 채워야 문의 등록 버튼이 켜집니다. 사진은 선택입니다. 시안은 내용도 선택이지만 FI-FE와 같이 필수입니다.
  * - 머리말과 버튼은 고정하고 가운데만 스크롤합니다. 창이 카드(672px)보다 낮으면 카드가 창 높이에 맞춰 줄어듭니다.
  *
  * @param onClose - 닫기, 취소, 배경 클릭, Esc, 등록 성공 때 호출합니다.
@@ -41,7 +42,7 @@ const InquiryModal = ({ onClose }: { onClose: () => void }) => {
   const titleId = useId();
   const methods = useForm<InquiryFormValues>({
     mode: "onTouched",
-    defaultValues: { title: "", email: "", category: null, content: "" },
+    defaultValues: { title: "", email: "", category: null, content: "", images: [] },
   });
   const { isValid, isSubmitting } = methods.formState;
 
@@ -116,6 +117,7 @@ const InquiryModal = ({ onClose }: { onClose: () => void }) => {
                 validate: (value) => !!String(value).trim() || t("contentRequired"),
               }}
             />
+            <InquiryImageField />
           </div>
 
           <div className="flex shrink-0 gap-[15px] px-7 pb-6 pt-4">

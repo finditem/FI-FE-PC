@@ -20,7 +20,7 @@ Figma `FNC-050_마이페이지_신고/문의_자주 묻는 질문_드롭다운_P
 
 - [x] `_components/InquiryButton`: 목록 아래 1:1문의하기 버튼
 - [x] `_components/InquiryModal`: 제목, 이메일과 추천 이메일, 카테고리, 내용 입력과 검증, 등록 토스트
-- [ ] 사진 첨부 칸. 다음 PR(`design/support-inquiry-images`)에서 만든다
+- [x] `InquiryImageField`: 사진 첨부 칸. 파일 형식, 크기, 장수 검사와 대표 표시, 삭제
 - [ ] 문의 등록 API 연동. 등록에 성공하면 FI-FE처럼 등록한 문의 상세로 옮긴다
 - [x] 네임스페이스 정하기: `InquiryModal`
 - [x] 하드코딩 대신 `useTranslations`로 구현하고 ko, en 키를 동시에 추가
