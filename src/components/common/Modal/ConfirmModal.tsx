@@ -2,6 +2,7 @@
 
 import { ReactNode, useId } from "react";
 import { useTranslations } from "next-intl";
+import { cn } from "@/utils";
 import Button from "../Buttons/Button/Button";
 import Icon, { Props as IconProps } from "../Icon/Icon";
 import ModalLayout from "./_internal/ModalLayout/ModalLayout";
@@ -12,16 +13,22 @@ import ModalLayout from "./_internal/ModalLayout/ModalLayout";
  * @remarks
  * - 어두운 배경(Dim) 위 320px 카드에 제목, 내용, 취소·확인 버튼을 보여 줍니다. `icon`을 넘기면 제목 위에 48px 원형 아이콘이 붙습니다(Figma With icon).
  * - ESC 키와 배경 클릭은 `onClose`를, 버튼은 각각 `onCancel`, `onConfirm`을 호출합니다. 닫기까지 해야 하면 핸들러 안에서 함께 처리합니다.
+ * - 시안에 제목만 있으면 `content`를 넘기지 않습니다.
+ * - 되돌릴 수 없는 작업의 시안(회원 탈퇴)은 확인 버튼이 빨갛고 카드가 350px, 배경이 검정 50%여서 `variant="danger"`로 그립니다.
  * - Figma의 Small 크기는 시안에서 쓰지 않는 것으로 흐리게 표시되어 있어 Medium만 옮겼습니다.
  *
  * @author suhyeon
  */
 
+type ConfirmModalVariant = "brand" | "danger";
+
 interface ConfirmModalProps {
   /** 모달 제목 */
   title: ReactNode;
-  /** 모달 내용 */
-  content: ReactNode;
+  /** 모달 내용. 넘기지 않으면 제목만 보여 줍니다. */
+  content?: ReactNode;
+  /** 확인 버튼 색과 카드 모양. danger는 되돌릴 수 없는 작업에 씁니다. (default: 'brand') */
+  variant?: ConfirmModalVariant;
   /** 제목 위 원형 아이콘 (이름과 접근성 라벨만 사용) */
   icon?: Pick<IconProps, "name" | "title">;
   /** 모달 열림 여부 */
@@ -53,9 +60,20 @@ interface ConfirmModalProps {
  * ```
  */
 
+const CARD_WIDTH: Record<ConfirmModalVariant, string> = {
+  brand: "w-80",
+  danger: "w-[350px]",
+};
+
+const DIM_STYLE: Record<ConfirmModalVariant, string> = {
+  brand: "bg-black/60",
+  danger: "bg-dimTransparent",
+};
+
 const ConfirmModal = ({
   title,
   content,
+  variant = "brand",
   icon,
   isOpen,
   onClose,
@@ -73,8 +91,9 @@ const ConfirmModal = ({
       isOpen={isOpen}
       onClose={onClose}
       labelledBy={titleId}
-      describedBy={contentId}
-      className="w-80 gap-6 p-6"
+      describedBy={content ? contentId : undefined}
+      dimClassName={DIM_STYLE[variant]}
+      className={cn("gap-6 p-6", CARD_WIDTH[variant])}
     >
       <div className="gap-4 flex-col-center">
         {icon && (
@@ -86,9 +105,11 @@ const ConfirmModal = ({
           <h2 id={titleId} className="text-h3-semibold text-layout-header-default">
             {title}
           </h2>
-          <p id={contentId} className="text-body2-regular text-layout-body-default">
-            {content}
-          </p>
+          {content && (
+            <p id={contentId} className="text-body2-regular text-layout-body-default">
+              {content}
+            </p>
+          )}
         </div>
       </div>
 
@@ -102,9 +123,20 @@ const ConfirmModal = ({
         >
           {cancelLabel ?? t("cancel")}
         </Button>
-        <Button size="big" onClick={onConfirm}>
-          {confirmLabel ?? t("confirm")}
-        </Button>
+        {variant === "danger" ? (
+          // 공통 Button에 빨간 변형이 없어 solid와 같은 테두리와 그림자에 색만 바꿔 그린다. 시안에 빨간 버튼의 hover 색이 없어 넣지 않는다.
+          <Button
+            ignoreBase
+            onClick={onConfirm}
+            className="gradient-stroke h-12 rounded-[10px] bg-system-warning text-body1-semibold text-white shadow-[0_0_2px_rgba(0,0,0,0.05),0_4px_8px_rgba(0,0,0,0.08)] flex-center"
+          >
+            {confirmLabel ?? t("confirm")}
+          </Button>
+        ) : (
+          <Button size="big" onClick={onConfirm}>
+            {confirmLabel ?? t("confirm")}
+          </Button>
+        )}
       </div>
     </ModalLayout>
   );
