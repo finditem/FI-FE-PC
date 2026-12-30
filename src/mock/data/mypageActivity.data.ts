@@ -75,3 +75,34 @@ export const MOCK_MYPAGE_FAVORITE_POSTS = [
     isHot: false,
   }),
 ];
+
+/** 내가 쓴 댓글 mock 데이터. 앞의 세 개는 Figma 시안(FNC-050)의 일반 댓글, 답글, 사진 댓글이고, 나머지는 검색과 기간 확인용이다. */
+export const MOCK_MYPAGE_COMMENTS = [
+  { commentId: 1, postId: 1, content: "여기에 댓글 내용이 표기됩니다", createdAt: "2025-10-15" },
+  {
+    commentId: 2,
+    postId: 1,
+    mentionNickname: "대댓글사용자",
+    content: "여기에 댓글 내용이 표기됩니다",
+    createdAt: "2025-10-15",
+  },
+  {
+    commentId: 3,
+    postId: 2,
+    content: "여기에 댓글 내용이 표기됩니다",
+    createdAt: "2025-10-15",
+    imageUrl: "/mock/home-feed-iphone.webp",
+  },
+  {
+    commentId: 4,
+    postId: 4,
+    content: "건대입구역 유실물 센터에 노란색 지갑이 들어왔다고 해요. 한번 전화해 보세요.",
+    createdAt: "2025-10-02",
+  },
+  {
+    commentId: 5,
+    postId: 5,
+    content: "철산역 카페 직원분께 여쭤보니 가방을 맡아 두셨대요.",
+    createdAt: "2025-08-15",
+  },
+].map((comment) => ({ likeCount: 12, ...comment }));

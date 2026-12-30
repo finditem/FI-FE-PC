@@ -807,6 +807,22 @@
       "MOST_VIEWED": "조회 많은 순"
     }
   },
+  "MyPageCommentsPage": {
+    "title": "내가 쓴 댓글",
+    "description": "찾길에서 내가 작성한 댓글을 확인해보세요."
+  },
+  "MyPageCommentList": {
+    "filterLabel": "필터 영역",
+    "sortLabel": "정렬",
+    "sort": {
+      "LATEST": "최신순",
+      "OLDEST": "오래된 순"
+    },
+    "likeCount": "좋아요 수",
+    "imageAlt": "댓글 이미지",
+    "emptyTitle": "아직 작성한 댓글이 없어요",
+    "emptyDescription": "아직 작성한 댓글이 없습니다.\n게시글에 댓글을 남겨 보세요!"
+  },
   "MyPageMenu": {
     "shortcutNavLabel": "마이페이지 바로가기",
     "menuNavLabel": "마이페이지 메뉴",
