@@ -1,7 +1,11 @@
 import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/utils";
 import { MAX_TEMPERATURE } from "../../../../_constants/TEMPERATURE";
+
+/** 온도 막대의 회색 바탕과 초록 채움이 함께 쓰는 모양 */
+const BAR_STYLE = "absolute left-0 top-1 h-2 rounded-full";
 
 /**
  * 사이드 패널의 찾길 온도 카드입니다. 누르면 찾길 온도 화면으로 이동합니다.
@@ -31,9 +35,9 @@ const MyPageTemperatureCard = ({ temperature }: { temperature: number }) => {
     >
       <span className="shrink-0 text-body2-semibold text-neutral-strong-default">{t("title")}</span>
       <span aria-hidden={true} className="relative h-4 w-[180px] min-w-0">
-        <span className="absolute inset-x-0 top-1 h-2 rounded-full bg-layout_3depth" />
+        <span className={cn(BAR_STYLE, "w-full bg-layout_3depth")} />
         <span
-          className="absolute left-0 top-1 h-2 rounded-full bg-gradient-to-r from-[#bcebd1] to-[#81dab0]"
+          className={cn(BAR_STYLE, "bg-gradient-to-r from-[#bcebd1] to-[#81dab0]")}
           style={{ width: `${percent}%` }}
         />
         <span

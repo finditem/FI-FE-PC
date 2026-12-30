@@ -12,17 +12,18 @@ import type { MyPageUser } from "../../../../_types/MyPageUser";
  * - 프로필 수정 버튼은 마이페이지 첫 화면(프로필 설정)으로 이동합니다.
  *
  * @author jikwon
- *
+ */
+
+/** 각 필드의 설명은 `MyPageUser`에 있습니다. */
+type MyPageProfileProps = Pick<MyPageUser, "nickname" | "email" | "profileImageUrl">;
+
+/**
  * @example
  * ```tsx
  * <MyPageProfile nickname="우주강아지" email="user@example.com" profileImageUrl={null} />
  * ```
  */
-const MyPageProfile = ({
-  nickname,
-  email,
-  profileImageUrl,
-}: Pick<MyPageUser, "nickname" | "email" | "profileImageUrl">) => {
+const MyPageProfile = ({ nickname, email, profileImageUrl }: MyPageProfileProps) => {
   const t = useTranslations("MyPageProfile");
 
   return (
