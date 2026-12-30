@@ -13,18 +13,19 @@ import "swiper/css";
  * @remarks
  * - 가운데 슬라이드가 선택 값이며, 슬라이드가 멈출 때 `onSelected`가 호출됩니다.
  * - `selected`가 밖에서 바뀌면 해당 위치로 스크롤합니다. controlled 방식으로 동작합니다.
- * - 가운데 강조는 두 가지입니다. `variant="overlay"`는 위아래를 흐리게 덮고, `variant="pill"`은 가운데에 알약 배경을 깝니다.
+ * - 가운데 강조는 `variant`로 고릅니다. `overlay`는 위아래를 흐리게 덮고, `pill`은 가운데에 알약 배경을 깝니다. `plain`은 강조를 그리지 않아, 휠 여러 개에 걸친 강조를 부모가 직접 그릴 때 씁니다.
  * - 값이 숫자가 아닌 문자열로 보여야 하면 `renderLabel`로 표시만 바꿉니다. 내부 값은 항상 숫자입니다.
  * - FI-FE `DateWheel`을 그대로 옮겼습니다. PC 리포에는 swiper 기본 스타일을 불러오는 곳이 없어 이 파일에서 `swiper/css`를 불러옵니다.
  *
  * @author suhyeon
- * @author jikwon (공통 컴포넌트로 분리, pill 변형 추가)
+ * @author jikwon (공통 컴포넌트로 분리, pill·plain 변형 추가)
  */
 
 /** 슬라이드 5개가 보이도록 맞춘 변형별 높이와 간격입니다. */
 const VARIANT_LAYOUT = {
   overlay: { className: "h-[140px]", spaceBetween: 8 },
   pill: { className: "h-[156px]", spaceBetween: 4 },
+  plain: { className: "h-[142px]", spaceBetween: 8 },
 } as const;
 
 interface DateWheelProps {
@@ -39,7 +40,7 @@ interface DateWheelProps {
   /** 값을 화면에 표시할 방법. 넘기지 않으면 `값 + label`로 표시합니다. */
   renderLabel?: (value: number) => ReactNode;
   /** 가운데 강조 방식 (default: "overlay") */
-  variant?: "overlay" | "pill";
+  variant?: "overlay" | "pill" | "plain";
   /** 휠 전체에 적용할 클래스 */
   className?: string;
   /** 접근성을 위한 휠 설명 */
@@ -105,13 +106,14 @@ const DateWheel = ({
         }}
         spaceBetween={layout.spaceBetween}
       >
-        {variant === "overlay" ? (
+        {variant === "overlay" && (
           <>
             {/* 중앙 선택 영역 강조를 위한 오버레이 */}
             <div className="pointer-events-none absolute left-0 top-0 z-10 h-[40%] w-full border-b border-neutral-normal-default bg-white opacity-50" />
             <div className="pointer-events-none absolute bottom-0 left-0 z-10 h-[40%] w-full border-t border-neutral-normal-default bg-white opacity-50" />
           </>
-        ) : (
+        )}
+        {variant === "pill" && (
           /* 가운데 한 줄에만 깔리는 알약 배경입니다. 슬라이드보다 높아 위아래로 조금 넘칩니다. */
           <div className="pointer-events-none absolute left-0 top-1/2 z-0 h-[37px] w-full -translate-y-1/2 rounded-full bg-flatGreen-200/15" />
         )}
@@ -122,9 +124,9 @@ const DateWheel = ({
             className={cn(
               "z-10 flex w-full items-center justify-center transition-colors",
               "cursor-default select-none",
-              variant === "overlay"
-                ? "text-h2-regular text-layout-header-default [&.swiper-slide-active]:opacity-100"
-                : "text-h2-medium text-labelsVibrant-tertiary [&.swiper-slide-active]:text-labelsVibrant-primary"
+              variant === "pill"
+                ? "text-h2-medium text-labelsVibrant-tertiary [&.swiper-slide-active]:text-labelsVibrant-primary"
+                : "text-h2-regular text-layout-header-default [&.swiper-slide-active]:opacity-100"
             )}
           >
             <div className="flex-center">
