@@ -890,6 +890,32 @@
       "LOST": "Lost"
     }
   },
+  "NoticeLayout": {
+    "title": "Notices",
+    "titleTemplate": "%s | finditem! Notices",
+    "description": "Check the latest notices from finditem!."
+  },
+  "NoticeSearchForm": {
+    "label": "Search notices",
+    "placeholder": "Search by title or content."
+  },
+  "NoticeSortFilter": {
+    "latest": "Newest",
+    "oldest": "Oldest",
+    "most_viewed": "Most viewed"
+  },
+  "NoticeListItem": {
+    "likeCount": "Likes",
+    "viewCount": "Views"
+  },
+  "NoticeStateMessage": {
+    "emptyTitle": "No notices yet",
+    "emptyDescription": "New notices will appear here.",
+    "errorTitle": "Couldn't load notices",
+    "errorDescription": "Check your network connection\nor try again later.",
+    "refresh": "Refresh",
+    "inquiry": "Contact support"
+  },
   "DatePickerModal": {
     "monthTitle": "{month} {year}",
     "months": [
