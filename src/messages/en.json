@@ -916,6 +916,19 @@
     "refresh": "Refresh",
     "inquiry": "Contact support"
   },
+  "NoticeDetailHeader": {
+    "back": "Go back",
+    "title": "Notices",
+    "share": "Share notice"
+  },
+  "NoticeDetailContent": {
+    "newBadge": "NEW",
+    "likeCount": "Likes {count}",
+    "viewCount": "Views {count}"
+  },
+  "NoticeDetailError": {
+    "loadError": "Couldn't load the notice."
+  },
   "DatePickerModal": {
     "monthTitle": "{month} {year}",
     "months": [

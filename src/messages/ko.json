@@ -916,6 +916,19 @@
     "refresh": "새로고침",
     "inquiry": "고객센터 문의"
   },
+  "NoticeDetailHeader": {
+    "back": "이전으로",
+    "title": "공지사항",
+    "share": "공지사항 공유"
+  },
+  "NoticeDetailContent": {
+    "newBadge": "NEW",
+    "likeCount": "추천 {count}",
+    "viewCount": "조회 {count}"
+  },
+  "NoticeDetailError": {
+    "loadError": "공지사항 불러오기에 실패했어요"
+  },
   "DatePickerModal": {
     "monthTitle": "{year}년 {month}",
     "months": [
