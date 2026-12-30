@@ -742,6 +742,46 @@
     "editProfile": "프로필 수정",
     "profileAlt": "{nickname} 프로필 사진"
   },
+  "MyPageReviewsPage": {
+    "title": "찾길 후기",
+    "description": "찾길에서 주고받은 찾길 후기를 확인해보세요.",
+    "tabListLabel": "찾길 후기 탭",
+    "tabs": {
+      "received": "받은 후기",
+      "sent": "보낸 후기",
+      "hidden": "숨긴 후기"
+    },
+    "countLabel": "후기",
+    "hideSuccess": "후기를 숨겼어요",
+    "empty": {
+      "received": {
+        "title": "아직 받은 후기가 없어요",
+        "description": "후기편지가 도착하면 여기에 후기 목록이 표기돼요."
+      },
+      "sent": {
+        "title": "아직 보낸 후기가 없어요",
+        "description": "후기편지를 보내면 여기에 후기 목록이 표기돼요."
+      },
+      "hidden": {
+        "title": "숨긴 후기가 없어요",
+        "description": "후기는 여기에서 확인하고 언제든 다시 해제할 수 있어요."
+      }
+    }
+  },
+  "ReviewCard": {
+    "profileAlt": "{nickname} 프로필 사진",
+    "withdrawnUser": "탈퇴한 회원",
+    "menuAriaLabel": "{nickname} 후기 더보기 메뉴",
+    "hide": "후기 숨기기",
+    "helpType": {
+      "KIND_AND_WARM": "친절하고 따뜻하게 대해주셨어요.",
+      "TRUSTWORTHY_COMMUNICATION": "믿고 소통할 수 있었어요.",
+      "QUICK_RESPONSE": "빠르게 연락해 주셔서 도움이 됐어요.",
+      "SAFE_STORAGE": "물건을 안전하게 보관해 주셨어요.",
+      "USEFUL_INFORMATION": "물건을 찾을 수 있도록 정보를 알려주셨어요."
+    },
+    "otherHelpCount": "외 {count}개"
+  },
   "MyPageTemperatureCard": {
     "title": "찾길 온도"
   },
