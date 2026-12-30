@@ -1181,6 +1181,30 @@
     "answer29": "사용자를 차단하면 해당 사용자의 게시글과 채팅이 더 이상 표시되지 않아요\n차단한 사용자는 마이페이지의 [차단된 사용자 페이지]에서 확인할 수 있으며, 차단 상태를 변경할 수 있어요",
     "linkText29": "차단된 사용자 바로가기"
   },
+  "InquiryModal": {
+    "openButton": "1:1문의하기",
+    "title": "무엇을 도와드릴까요?",
+    "close": "닫기",
+    "titleLabel": "문의 제목",
+    "titlePlaceholder": "문의 제목을 입력해주세요.",
+    "emailLabel": "답변 받을 이메일",
+    "emailPlaceholder": "이메일을 입력해주세요.",
+    "emailInvalid": "이메일 형식을 입력해 주세요.",
+    "categoryLabel": "카테고리",
+    "categoryPlaceholder": "카테고리를 선택해 주세요.",
+    "category": {
+      "ACCOUNT_LOGIN": "계정",
+      "USAGE": "이용방법",
+      "ETC": "기타"
+    },
+    "contentLabel": "문의 내용",
+    "contentRequired": "문의 내용을 입력해주세요.",
+    "contentPlaceholder": "이용하며 느끼신 불편한 점이나 바라는 점을 알려주세요. 문의 답변은 이메일 또는 고객센터>문의 내역에서 확인 가능합니다. 내용 본문과 이미지에 고객님의 개인정보 (주민번호 등)가 포함되지 않도록 주의해주세요.",
+    "cancel": "취소",
+    "submit": "문의 등록",
+    "submitSucceeded": "1:1 문의를 등록했어요",
+    "submitFailed": "1:1 문의 등록에 실패했어요"
+  },
   "ChatLayout": {
     "title": "채팅 목록",
     "description": "찾길에서 진행 중인 채팅을 확인해보세요."
