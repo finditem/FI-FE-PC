@@ -782,6 +782,38 @@
     },
     "otherHelpCount": "and {count} more"
   },
+  "UserProfilePage": {
+    "metaDescription": "{nickname}'s finditem! profile. See the lost and found posts and reviews.",
+    "profileAlt": "{nickname}'s profile picture",
+    "report": "Report",
+    "tabListLabel": "Profile tabs",
+    "tabs": {
+      "posts": "Posts",
+      "comments": "Comments",
+      "favorites": "Favorites",
+      "reviews": "Reviews"
+    },
+    "likes": "{count, plural, one {# like} other {# likes}}",
+    "loading": "Loading page...",
+    "empty": {
+      "posts": {
+        "title": "No posts yet",
+        "description": "This user hasn't written any posts yet."
+      },
+      "comments": {
+        "title": "No comments yet",
+        "description": "This user hasn't written any comments yet."
+      },
+      "favorites": {
+        "title": "No saved posts yet",
+        "description": "This user hasn't saved any posts yet."
+      },
+      "reviews": {
+        "title": "No reviews received yet",
+        "description": "When a review letter arrives, it will appear here."
+      }
+    }
+  },
   "MyPageTemperatureCard": {
     "title": "Chajgil Temperature"
   },

@@ -782,6 +782,38 @@
     },
     "otherHelpCount": "외 {count}개"
   },
+  "UserProfilePage": {
+    "metaDescription": "{nickname}님의 찾길 프로필이에요. 등록한 분실물·습득물 게시글과 받은 후기를 확인해보세요.",
+    "profileAlt": "{nickname} 프로필 사진",
+    "report": "신고하기",
+    "tabListLabel": "프로필 탭",
+    "tabs": {
+      "posts": "게시글",
+      "comments": "댓글",
+      "favorites": "즐겨찾기",
+      "reviews": "받은 후기"
+    },
+    "likes": "좋아요 {count}",
+    "loading": "페이지 로딩 중...",
+    "empty": {
+      "posts": {
+        "title": "아직 작성한 게시글이 없어요",
+        "description": "해당 유저가 작성한 게시글이 없습니다."
+      },
+      "comments": {
+        "title": "아직 작성한 댓글이 없어요",
+        "description": "해당 유저가 작성한 댓글이 없습니다."
+      },
+      "favorites": {
+        "title": "아직 즐겨찾기한 게시글이 없어요",
+        "description": "해당 유저가 즐겨찾기한 게시글이 없습니다."
+      },
+      "reviews": {
+        "title": "아직 받은 후기가 없어요",
+        "description": "후기편지가 도착하면 여기에 후기 목록이 표기돼요."
+      }
+    }
+  },
   "MyPageTemperatureCard": {
     "title": "찾길 온도"
   },
