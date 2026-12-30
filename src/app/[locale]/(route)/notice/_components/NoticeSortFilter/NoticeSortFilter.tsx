@@ -13,7 +13,7 @@ import parseNoticeQuery from "../../_utils/parseNoticeQuery/parseNoticeQuery";
  *
  * @remarks
  * - 최신순이면 고르지 않은 회색 칩, 다른 정렬이면 짙은 칩으로 그립니다(FI-FE `NoticeFilter`와 같은 기준).
- * - 펼친 메뉴는 공지사항 시안에 없어, 다른 화면과 같은 공통 `FilterMenu`의 기본 모양으로 그립니다.
+ * - 펼친 메뉴는 공지사항 시안에 없어 공통 `FilterMenu`로 그리고, 글자는 댓글 정렬 메뉴 시안처럼 왼쪽에 맞춥니다.
  *
  * @author jikwon
  *
@@ -33,6 +33,7 @@ const NoticeSortFilter = () => {
       options={NOTICE_SORTS.map((sortType) => ({ value: sortType, label: t(sortType) }))}
       onChange={(sortType) => router.replace(buildNoticeHref({ ...query, sortType }))}
       isSelected={query.sortType !== NOTICE_SORTS[0]}
+      optionAlign="start"
     >
       {t(query.sortType)}
     </FilterMenu>

@@ -11,7 +11,7 @@ const SORTS: CommentSort[] = ["LATEST", "OLDEST"];
  *
  * @remarks
  * - 최신순이 기본값이라, 오래된 순을 골랐을 때만 칩이 선택 모양이 됩니다.
- * - 메뉴는 시안처럼 칩의 가운데에 맞추고 15px 아래에 엽니다.
+ * - 메뉴는 시안처럼 칩의 가운데에 맞추고 15px 아래에 엽니다. 글자는 왼쪽에 맞춥니다.
  *
  * @param value - 적용한 정렬
  * @param onChange - 메뉴에서 고른 정렬을 받습니다.
@@ -40,6 +40,7 @@ const CommentSortFilter = ({
       isSelected={value !== "LATEST"}
       className="min-w-[84px]"
       menuClassName="left-1/2 mt-[15px] -translate-x-1/2"
+      optionAlign="start"
     >
       {t(`sort.${value}`)}
     </FilterMenu>
