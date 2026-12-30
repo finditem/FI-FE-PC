@@ -19,7 +19,7 @@ interface CommentListProps {
   /** 댓글·답글 좋아요 버튼을 눌렀을 때 호출합니다. 두 번째 인자는 누르기 전 좋아요 여부입니다. */
   onFavoriteComment?: (commentId: number, isLike: boolean) => void;
   /** 답글 등록 버튼을 눌렀을 때 내용, 답글을 다는 댓글 ID와 함께 호출합니다. 등록에 성공하면 `true`를 돌려주고, 로그인 안내처럼 등록하지 않았으면 `false`를 돌려줍니다. 넘기지 않으면 답글 작성 칸을 열지 않습니다. */
-  onSubmitReply?: (content: string, parentId: number) => Promise<boolean>;
+  onSubmitReply?: (content: string, parentId: number, images: File[]) => Promise<boolean>;
 }
 
 /**
@@ -76,8 +76,8 @@ const CommentList = ({
             }
             onSubmitReply={
               onSubmitReply &&
-              (async (content) => {
-                const isSubmitted = await onSubmitReply(content, comment.id);
+              (async (content, images) => {
+                const isSubmitted = await onSubmitReply(content, comment.id, images);
                 if (isSubmitted) setReplyFormCommentId(null);
                 return isSubmitted;
               })
