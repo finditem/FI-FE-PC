@@ -45,3 +45,16 @@ export const MOCK_LIST_DETAIL_VIEWER = {
   shouldDeleteFail: false,
   shouldStatusChangeFail: false,
 };
+
+/**
+ * 게시글 상세 아래 비슷한 분실물의 mock 데이터. 비슷한 게시글 API를 연결하기 전까지 카드 목록과 이전·다음 버튼을 확인하는 데 쓴다.
+ * 값은 Figma 게시글 상세 시안(FNC-029)의 `분실물 카드` 예시를 따르고, 한 화면(6장 반)을 넘도록 10개를 둔다.
+ */
+export const MOCK_LIST_DETAIL_SIMILAR_ITEMS = Array.from({ length: 10 }, (_, index) => ({
+  postId: 101 + index,
+  postType: index % 3 === 2 ? ("FOUND" as const) : ("LOST" as const),
+  category: index % 2 === 0 ? ("WALLET" as const) : ("ELECTRONICS" as const),
+  title: index % 2 === 0 ? "지갑-노랑색" : "아이폰 13 미드나이트",
+  thumbnailUrl: index % 4 === 1 ? "/mock/home-feed-iphone.webp" : "",
+  createdAt: "2026-07-27",
+}));

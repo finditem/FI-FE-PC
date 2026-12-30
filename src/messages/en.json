@@ -512,6 +512,11 @@
     "viewerLabel": "Full screen post photos",
     "closeViewer": "Close full screen photos"
   },
+  "SimilarItemsSection": {
+    "title": "Similar items",
+    "previous": "Previous items",
+    "next": "Next items"
+  },
   "PostCommentInput": {
     "placeholder": "Write a comment",
     "inputAriaLabel": "Comment input",
