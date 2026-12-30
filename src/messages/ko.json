@@ -809,6 +809,27 @@
   "MyPageTemperatureSkeleton": {
     "loadingLabel": "찾길 온도를 불러오는 중이에요"
   },
+  "MyPageFavoritePlacesLayout": {
+    "title": "찜한 장소",
+    "description": "찾길에서 내가 찜한 장소를 확인해보세요."
+  },
+  "MyPageFavoritePlacesContent": {
+    "listAriaLabel": "내 찜한 장소 목록 영역",
+    "filterAriaLabel": "장소 종류",
+    "filter": {
+      "ALL": "모두보기",
+      "POPUP": "팝업",
+      "CAFE": "카페",
+      "RESTAURANT": "맛집"
+    },
+    "totalCount": "총 <strong>{count}</strong>곳을 찜했어요.",
+    "removeSuccess": "가보고 싶은 장소에서 뺐어요.",
+    "emptyTitle": "아직 찜한 장소가 없어요",
+    "emptyDescription": "마음에 드는 장소를 찜하면 여기에 목록이 표시돼요."
+  },
+  "MyPageFavoritePlacesSkeleton": {
+    "loadingLabel": "찜한 장소를 불러오는 중이에요"
+  },
   "MyPageProfile": {
     "editProfile": "프로필 수정",
     "profileAlt": "{nickname} 프로필 사진"
