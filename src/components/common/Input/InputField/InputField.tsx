@@ -1,7 +1,7 @@
 "use client";
 "use no memo";
 
-import { ReactNode, TextareaHTMLAttributes } from "react";
+import { ReactNode, TextareaHTMLAttributes, useId } from "react";
 import { cn } from "@/utils";
 import { RegisterOptions, useFormContext, useWatch } from "react-hook-form";
 import DeleteButton from "../_internal/DeleteButton/DeleteButton";
@@ -18,6 +18,7 @@ import { useFormInput } from "../_internal/_hooks/useFormInput";
  * - 실시간 검증을 위해 `mode: "onChange"` 설정 및 "use no memo"가 필요할 수 있습니다.
  * - 입력칸 높이는 Figma에 맞춰 120px로 고정되며, 내용이 넘치면 입력칸 안에서 스크롤됩니다.
  * - 입력값이 있으면 테두리가 진해지고 오른쪽 위에 삭제 버튼이 나타납니다. 비활성화되면 삭제 버튼을 숨깁니다.
+ * - 오류가 있으면 `aria-invalid`를 붙이고, 입력칸 아래 안내 문구를 `aria-describedby`로 연결합니다.
  *
  * @author suhyeon
  */
@@ -71,6 +72,7 @@ const InputField = ({
   } = useFormContext();
 
   const { onDelete } = useFormInput();
+  const captionId = useId();
 
   const isValueStr = String(useWatch({ name }) ?? "");
   const hasValue = !!isValueStr.trim();
@@ -88,6 +90,8 @@ const InputField = ({
         <div className="relative">
           <textarea
             id={name}
+            aria-invalid={!!errors[name] || undefined}
+            aria-describedby={captionId}
             {...props}
             disabled={disabled}
             className={cn(
@@ -116,6 +120,7 @@ const InputField = ({
         {/* 안내 문구 */}
         <div className="flex w-full justify-between px-1 text-caption1-regular text-layout-body-default">
           <Caption
+            id={captionId}
             hasError={!!errors[name]}
             errorMessage={errors[name]?.message as string}
             rule={rule}

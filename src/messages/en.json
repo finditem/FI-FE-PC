@@ -758,6 +758,38 @@
     "changeSuccess": "Password changed",
     "changeError": "Password change failed"
   },
+  "MyPageDeleteAccount": {
+    "title": "Delete Account",
+    "description": "Delete your finditem account and stop using the service.",
+    "prev": "Back",
+    "reasonTitle": "Why are you deleting your account?",
+    "selectionLimit": "Select up to 3",
+    "reason": {
+      "notUsing": "I don't use the service often",
+      "lowTrust": "I don't trust the service",
+      "difficultToUse": "The service is difficult to use",
+      "duplicateAccount": "I have another account",
+      "unpleasantUser": "I encountered an unpleasant user",
+      "unfairRestriction": "My access was unfairly restricted",
+      "other": "Other"
+    },
+    "otherLabel": "Other reason",
+    "otherPlaceholder": "Tell us why you're deleting your account.",
+    "otherRequired": "Enter another reason.",
+    "next": "Next",
+    "passwordTitle": "Enter your password.",
+    "passwordPlaceholder": "Enter your current password.",
+    "passwordMismatch": "The password doesn't match",
+    "submit": "Delete Account",
+    "confirmTitle": "Delete your account?",
+    "confirmCancel": "Cancel",
+    "confirmSubmit": "Delete Account"
+  },
+  "MyPageDeleteAccountComplete": {
+    "title": "Your account has been deleted.",
+    "description": "You can't sign up again with the same email for one week.",
+    "homeButton": "Go to Home"
+  },
   "MyPageLayout": {
     "title": "My Page",
     "titleTemplate": "%s | finditem! My Page",
