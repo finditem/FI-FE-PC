@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Icon } from "@/components";
-import HomeItemCard from "../HomeItemCard/HomeItemCard";
+import { PostItemCard } from "@/components/domain";
 import { FEED_PARAM, FEED_PARAM_VALUE } from "../../_constants/HOME_CONST";
 import HomeItemCardSkeleton from "./_internal/HomeItemCardSkeleton/HomeItemCardSkeleton";
 import type { HomeItem } from "../../_types/HomeItem";
@@ -46,7 +46,7 @@ const NeighborhoodItemSection = ({ items }: { items?: readonly HomeItem[] }) => 
         {items ? (
           items.map((item) => (
             <li key={item.postId}>
-              <HomeItemCard item={item} />
+              <PostItemCard item={item} />
             </li>
           ))
         ) : (

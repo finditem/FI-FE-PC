@@ -283,7 +283,7 @@
     "close": "닫기",
     "login": "로그인"
   },
-  "HomeItemCard": {
+  "PostItemCard": {
     "thumbnailAlt": "{title} 사진",
     "postType": {
       "LOST": "분실",
@@ -507,7 +507,15 @@
     "imageAlt": "게시글 사진 {index}/{total}",
     "previous": "이전 사진",
     "next": "다음 사진",
-    "goTo": "{index}번째 사진 보기"
+    "goTo": "{index}번째 사진 보기",
+    "openViewer": "사진 크게 보기",
+    "viewerLabel": "게시글 사진 크게 보기",
+    "closeViewer": "사진 크게 보기 닫기"
+  },
+  "SimilarItemsSection": {
+    "title": "비슷한 분실물",
+    "previous": "이전 분실물",
+    "next": "다음 분실물"
   },
   "PostCommentInput": {
     "placeholder": "댓글을 작성해 보세요",

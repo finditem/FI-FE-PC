@@ -283,7 +283,7 @@
     "close": "Close",
     "login": "Log in"
   },
-  "HomeItemCard": {
+  "PostItemCard": {
     "thumbnailAlt": "Photo of {title}",
     "postType": {
       "LOST": "Lost",
@@ -507,7 +507,15 @@
     "imageAlt": "Post photo {index} of {total}",
     "previous": "Previous photo",
     "next": "Next photo",
-    "goTo": "View photo {index}"
+    "goTo": "View photo {index}",
+    "openViewer": "View photo in full screen",
+    "viewerLabel": "Full screen post photos",
+    "closeViewer": "Close full screen photos"
+  },
+  "SimilarItemsSection": {
+    "title": "Similar items",
+    "previous": "Previous items",
+    "next": "Next items"
   },
   "PostCommentInput": {
     "placeholder": "Write a comment",

@@ -11,8 +11,8 @@ interface HomeItemCardSkeletonProps {
  * 동네 분실물을 불러오는 동안 보여 주는 게시글 카드 스켈레톤입니다. `<ul>` 안에서 사용합니다.
  *
  * @remarks
- * - `HomeItemCard`와 같은 카드 틀(높이 218px, 썸네일 132px)에 Figma 로딩 화면의 글줄 3개를 그려, 게시글이 들어와도 목록이 덜컹거리지 않게 합니다.
- * - Figma 스켈레톤 카드는 테두리 없이 그림자만 있어 `HomeItemCard`의 테두리는 그리지 않습니다.
+ * - `PostItemCard`와 같은 카드 틀(높이 218px, 썸네일 132px)에 Figma 로딩 화면의 글줄 3개를 그려, 게시글이 들어와도 목록이 덜컹거리지 않게 합니다.
+ * - Figma 스켈레톤 카드는 테두리 없이 그림자만 있어 `PostItemCard`의 테두리는 그리지 않습니다.
  *
  * @example
  * ```tsx

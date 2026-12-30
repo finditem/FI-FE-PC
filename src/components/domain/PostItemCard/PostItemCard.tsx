@@ -3,15 +3,16 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Icon } from "@/components";
 import { cn } from "@/utils";
-import { CATEGORY_ICON } from "../../_constants/HOME_CONST";
-import type { HomeItem } from "../../_types/HomeItem";
+import { POST_ITEM_CARD_CATEGORY_ICON } from "./constantPostItemCard";
+import type { PostItemCardPost } from "./PostItemCardTypes";
 
 const TAG_STYLE = "h-5 rounded-full px-2.5 text-[11px] font-semibold leading-[14px] flex-center";
 
 /**
- * 동네 분실물 보관함의 게시글 카드입니다. 썸네일, 분실/발견과 카테고리 태그, 제목, 등록일을 보여 줍니다.
+ * 게시글 썸네일 카드입니다. 썸네일, 분실/발견과 카테고리 태그, 제목, 등록일을 보여 주고 누르면 게시글 상세로 옮깁니다.
  *
  * @remarks
+ * - 홈 동네 분실물 보관함과 게시글 상세의 비슷한 분실물에서 같은 Figma `분실물 카드`를 씁니다. 높이는 218px이고 너비는 부모를 채웁니다.
  * - 썸네일이 없으면 카테고리 아이콘을 회색 배경 가운데에 그립니다.
  * - 태그 글꼴(11px)은 대응하는 타이포 토큰이 없어 값을 그대로 씁니다.
  * - 마우스를 올리면 그림자가 shadow2로 짙어지고, 누르는 동안에는 기본 그림자로 돌아갑니다.
@@ -20,11 +21,11 @@ const TAG_STYLE = "h-5 rounded-full px-2.5 text-[11px] font-semibold leading-[14
  *
  * @example
  * ```tsx
- * <HomeItemCard item={item} />
+ * <PostItemCard item={item} />
  * ```
  */
-const HomeItemCard = ({ item }: { item: HomeItem }) => {
-  const t = useTranslations("HomeItemCard");
+const PostItemCard = ({ item }: { item: PostItemCardPost }) => {
+  const t = useTranslations("PostItemCard");
   const { postId, postType, category, title, thumbnailUrl, createdAt } = item;
 
   return (
@@ -41,7 +42,11 @@ const HomeItemCard = ({ item }: { item: HomeItem }) => {
             className="object-cover"
           />
         ) : (
-          <Icon name={CATEGORY_ICON[category]} size={48} className="text-labelsVibrant-tertiary" />
+          <Icon
+            name={POST_ITEM_CARD_CATEGORY_ICON[category]}
+            size={48}
+            className="text-labelsVibrant-tertiary"
+          />
         )}
       </span>
 
@@ -79,4 +84,4 @@ const HomeItemCard = ({ item }: { item: HomeItem }) => {
   );
 };
 
-export default HomeItemCard;
+export default PostItemCard;
