@@ -28,6 +28,7 @@ export { default as FilterRegionSearch } from "./Modal/FilterModal/FilterRegionS
 export { default as FilterOptionGroup } from "./Modal/FilterModal/FilterOptionGroup/FilterOptionGroup";
 export { default as KebabMenu } from "./Buttons/KebabMenu/KebabMenu";
 export type { KebabMenuItem } from "./Buttons/KebabMenu/KebabMenu";
+export { default as KebabMenuPopover } from "./Buttons/KebabMenuPopover/KebabMenuPopover";
 export { default as SearchBar } from "./SearchBar/SearchBar";
 export { default as InputSearch } from "./Input/InputSearch/InputSearch";
 export { default as CheckBoxButton } from "./CheckBoxButton/CheckBoxButton";

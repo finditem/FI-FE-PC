@@ -6,3 +6,4 @@ export { default as useIsHeaderHidden } from "./useIsHeaderHidden/useIsHeaderHid
 export { default as useObjectURLs } from "./useObjectURLs/useObjectURLs";
 export { default as useHorizontalDragScroll } from "./useHorizontalDragScroll/useHorizontalDragScroll";
 export { default as useRecentPlaceSearch } from "./useRecentPlaceSearch/useRecentPlaceSearch";
+export { default as useTabQuery } from "./useTabQuery/useTabQuery";
