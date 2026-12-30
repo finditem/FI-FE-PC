@@ -344,13 +344,14 @@
     "nextAriaLabel": "Show next place",
     "loadingLabel": "Loading neighborhood places"
   },
-  "HomePlaceCard": {
+  "PlaceCard": {
     "statusOpen": "Open now",
     "statusUpcoming": "Opening soon",
     "statusBreakTime": "On break",
     "statusClosed": "Closed",
     "favoriteAriaLabel": "Add {name} to favorites",
-    "distance": "{distance}m from {station}"
+    "distance": "{station} {distance}m",
+    "openAt": "Opens at {time}"
   },
   "HomeMapArea": {
     "ariaLabel": "Map",
@@ -738,12 +739,293 @@
   "MyPageProfilePage": {
     "title": "Profile Settings"
   },
+  "MyPageProfileForm": {
+    "profileAlt": "Profile",
+    "changePhotoAriaLabel": "Change profile photo",
+    "chooseFromAlbum": "Choose from album",
+    "deletePhoto": "Delete profile photo",
+    "deleteConfirmTitle": "Are you sure you want to delete this?",
+    "deleteConfirmDescription": "This action cannot be undone after deleting the image.",
+    "deleteConfirmSubmit": "Delete",
+    "nickname": "Nickname",
+    "checkDuplicate": "Check",
+    "nicknameRule": "2-10 characters, no special/banned words",
+    "nicknameAvailable": "This nickname is available",
+    "requiredMessage": "Please enter a nickname.",
+    "spacesMessage": "Spaces aren't allowed.",
+    "spacesToast": "Spaces aren't allowed",
+    "lengthMessage": "Nicknames must be 2-10 characters.",
+    "lengthToast": "Nicknames must be 2-10 characters",
+    "invalidCharsMessage": "Nicknames can't contain special characters.",
+    "invalidCharsToast": "Nicknames can't contain special characters",
+    "invalidWordMessage": "This nickname has a restricted word.",
+    "invalidWordToast": "This nickname has a restricted word",
+    "duplicateMessage": "This nickname is already taken.",
+    "duplicateToast": "This nickname is already taken",
+    "submit": "Save",
+    "updateSuccess": "Your profile has been updated."
+  },
+  "MyPageTemperatureLayout": {
+    "title": "Chajgil Temperature",
+    "description": "Check your Chajgil temperature and what raises or lowers it."
+  },
+  "MyPageTemperatureSummaryCard": {
+    "title": "My Chajgil Temperature",
+    "firstTemperature": "Start {value}℃",
+    "message": {
+      "low": "Warm up your temperature again with kind steps",
+      "first": "Post your first found item to raise your temperature",
+      "rising": "You have started finding items for your neighbors",
+      "good": "A neighbor who finds and returns items well",
+      "trusted": "A neighbor everyone can trust",
+      "max": "You reached the highest temperature"
+    }
+  },
+  "MyPageTemperatureGuide": {
+    "title": "What is Chajgil temperature?",
+    "description": "Chajgil temperature shows, as a temperature, the kind acts of posting found items and returning precious belongings to neighbors.",
+    "columnItem": "Activity",
+    "columnValue": "Per activity",
+    "rules": {
+      "foundPost": {
+        "title": "Found item posted",
+        "description": "When you post an item you found"
+      },
+      "returned": {
+        "title": "Item returned",
+        "description": "When a lost item is actually returned"
+      },
+      "review": {
+        "title": "Warm review",
+        "description": "When you receive a review from someone you helped"
+      },
+      "penalty": {
+        "title": "Bad manners or misconduct",
+        "description": "When a report is confirmed as an actual violation"
+      }
+    },
+    "note": "* All activities are counted based on records from the last year."
+  },
+  "MyPageTemperatureSkeleton": {
+    "loadingLabel": "Loading your Chajgil temperature"
+  },
+  "MyPageFavoritePlacesLayout": {
+    "title": "Saved Places",
+    "description": "Check the places you saved on finditem."
+  },
+  "MyPageFavoritePlacesContent": {
+    "listAriaLabel": "My saved places list",
+    "filterAriaLabel": "Place type",
+    "filter": {
+      "ALL": "All",
+      "POPUP": "Pop-up",
+      "CAFE": "Cafe",
+      "RESTAURANT": "Restaurant"
+    },
+    "totalCount": "<strong>{count}</strong> saved places in total",
+    "removeSuccess": "Removed from places you want to visit.",
+    "emptyTitle": "No saved places yet",
+    "emptyDescription": "Save places you like and they will appear here."
+  },
+  "MyPageFavoritePlacesSkeleton": {
+    "loadingLabel": "Loading your saved places"
+  },
   "MyPageProfile": {
     "editProfile": "Edit Profile",
     "profileAlt": "{nickname}'s profile photo"
   },
+  "MyPageReviewsPage": {
+    "title": "Reviews",
+    "description": "View the reviews you've exchanged on finditem.",
+    "tabListLabel": "Review tabs",
+    "tabs": {
+      "received": "Received",
+      "sent": "Sent",
+      "hidden": "Hidden"
+    },
+    "countLabel": "Reviews",
+    "hideSuccess": "Review hidden.",
+    "empty": {
+      "received": {
+        "title": "No reviews received yet",
+        "description": "When a review letter arrives, it will appear here."
+      },
+      "sent": {
+        "title": "No reviews sent yet",
+        "description": "When you send a review letter, it will appear here."
+      },
+      "hidden": {
+        "title": "No hidden reviews",
+        "description": "You can check hidden reviews here and unhide them anytime."
+      }
+    }
+  },
+  "ReviewCard": {
+    "profileAlt": "{nickname}'s profile picture",
+    "withdrawnUser": "Deleted user",
+    "menuAriaLabel": "Options for {nickname}'s review",
+    "hide": "Hide review",
+    "helpType": {
+      "KIND_AND_WARM": "They were kind and warm.",
+      "TRUSTWORTHY_COMMUNICATION": "I felt I could trust and talk with them.",
+      "QUICK_RESPONSE": "They responded quickly, which really helped.",
+      "SAFE_STORAGE": "They kept my item safe.",
+      "USEFUL_INFORMATION": "They shared info that helped me find my item."
+    },
+    "otherHelpCount": "and {count} more"
+  },
+  "UserProfilePage": {
+    "metaDescription": "{nickname}'s finditem! profile. See the lost and found posts and reviews.",
+    "profileAlt": "{nickname}'s profile picture",
+    "report": "Report",
+    "tabListLabel": "Profile tabs",
+    "tabs": {
+      "posts": "Posts",
+      "comments": "Comments",
+      "favorites": "Favorites",
+      "reviews": "Reviews"
+    },
+    "likes": "{count, plural, one {# like} other {# likes}}",
+    "loading": "Loading page...",
+    "empty": {
+      "posts": {
+        "title": "No posts yet",
+        "description": "This user hasn't written any posts yet."
+      },
+      "comments": {
+        "title": "No comments yet",
+        "description": "This user hasn't written any comments yet."
+      },
+      "favorites": {
+        "title": "No saved posts yet",
+        "description": "This user hasn't saved any posts yet."
+      },
+      "reviews": {
+        "title": "No reviews received yet",
+        "description": "When a review letter arrives, it will appear here."
+      }
+    }
+  },
   "MyPageTemperatureCard": {
     "title": "Chajgil Temperature"
+  },
+  "MyPagePostsPage": {
+    "title": "My Posts",
+    "description": "View the lost and found posts you've created on finditem.",
+    "emptyTitle": "No posts yet",
+    "emptyDescription": "Share your first post!"
+  },
+  "MyPageFavoritesPage": {
+    "title": "Favorites",
+    "description": "View the lost and found posts you've saved on finditem.",
+    "emptyTitle": "No saved posts yet",
+    "emptyDescription": "Save posts you'd like to revisit later!"
+  },
+  "MyPageSearch": {
+    "label": "Search",
+    "placeholder": "Enter a title or keyword"
+  },
+  "MyPagePeriodFilter": {
+    "label": "Date"
+  },
+  "MyPagePostFilter": {
+    "groupLabel": "Filters",
+    "title": "Filters",
+    "chip": {
+      "postType": "Type",
+      "category": "Category",
+      "sort": "Newest",
+      "findStatus": "Searching"
+    },
+    "field": {
+      "postType": "Type",
+      "category": "Category",
+      "findStatus": "Status",
+      "sort": "Sort"
+    },
+    "postType": {
+      "ALL": "All",
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ALL": "All",
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID Card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CLOTHING": "Clothing",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "findStatus": {
+      "ALL": "All",
+      "SEARCHING": "Searching",
+      "FOUND": "Found"
+    },
+    "sort": {
+      "LATEST": "Newest",
+      "OLDEST": "Oldest",
+      "MOST_FAVORITED": "Most saved",
+      "MOST_VIEWED": "Most viewed"
+    }
+  },
+  "MyPageCommentsPage": {
+    "title": "My Comments",
+    "description": "View the comments you've posted on finditem."
+  },
+  "MyPageCommentList": {
+    "filterLabel": "Filters",
+    "sortLabel": "Sort",
+    "sort": {
+      "LATEST": "Newest",
+      "OLDEST": "Oldest"
+    },
+    "likeCount": "Likes",
+    "imageAlt": "Comment photo",
+    "emptyTitle": "No comments yet",
+    "emptyDescription": "Leave a comment on a post!"
+  },
+  "MyPageBlockedUsersPage": {
+    "title": "Blocked Accounts"
+  },
+  "MyPageBlockedUserList": {
+    "block": "Block",
+    "unblock": "Unblock",
+    "blockAriaLabel": "Block {nickname}",
+    "unblockAriaLabel": "Unblock {nickname}",
+    "emptyTitle": "No blocked accounts",
+    "emptyDescription": "You haven't blocked anyone yet.\nAccounts you block will appear here."
+  },
+  "MyPageActivitiesPage": {
+    "title": "My Activity",
+    "description": "View your activity history on finditem."
+  },
+  "MyPageActivityList": {
+    "filterLabel": "Filters",
+    "filterTitle": "Filters",
+    "typeLabel": "Type",
+    "type": {
+      "ALL": "All",
+      "POST": "Posts",
+      "COMMENT": "Comments",
+      "FAVORITE": "Favorites",
+      "INQUIRY": "Inquiries",
+      "REPORT": "Reports"
+    },
+    "activity": {
+      "POST": "You created a post.",
+      "COMMENT": "You posted a comment.",
+      "FAVORITE": "You added a post to your favorites.",
+      "INQUIRY_RECEIVED": "You submitted an inquiry.",
+      "INQUIRY_ANSWERED": "Reply to your inquiry posted.",
+      "REPORT_RECEIVED": "Your report was received.",
+      "REPORT_ANSWERED": "Reply to your report posted.",
+      "NOTIFICATION_SETTING": "You changed your notification settings."
+    },
+    "emptyTitle": "No activity yet",
+    "emptyDescription": "Start by writing a post or leaving a comment."
   },
   "MyPageMenu": {
     "shortcutNavLabel": "My Page shortcuts",

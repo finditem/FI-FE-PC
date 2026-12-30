@@ -115,7 +115,7 @@ const ChatRoomMenu = ({ canMarkFound = false }: { canMarkFound?: boolean }) => {
           onClick={() => setIsOpen((prev) => !prev)}
           className="size-10 rounded-full flex-center"
         >
-          <Icon name="AlertCircle" size={24} />
+          <Icon name="AlertCircle" size={24} className="text-neutral-normal-default" />
         </button>
       </div>
 
