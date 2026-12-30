@@ -738,6 +738,32 @@
   "MyPageProfilePage": {
     "title": "프로필 설정"
   },
+  "MyPageProfileForm": {
+    "profileAlt": "프로필",
+    "changePhotoAriaLabel": "프로필 이미지 변경 버튼",
+    "chooseFromAlbum": "내 앨범에서 선택",
+    "deletePhoto": "프로필 이미지 삭제",
+    "deleteConfirmTitle": "정말로 삭제하시겠습니까?",
+    "deleteConfirmDescription": "이미지 삭제 후에는 취소가 불가능합니다.",
+    "deleteConfirmSubmit": "삭제하기",
+    "nickname": "닉네임",
+    "checkDuplicate": "중복 확인",
+    "nicknameRule": "2~10자, 특수문자/금칙어 제한",
+    "nicknameAvailable": "사용할 수 있는 닉네임이에요",
+    "requiredMessage": "닉네임을 입력해 주세요.",
+    "spacesMessage": "공백은 포함할 수 없어요.",
+    "spacesToast": "공백은 포함할 수 없어요",
+    "lengthMessage": "2~10자 사이의 닉네임을 입력해 주세요.",
+    "lengthToast": "2~10자 사이의 닉네임을 입력해 주세요",
+    "invalidCharsMessage": "자음·모음 및 특수문자는 입력할 수 없습니다.",
+    "invalidCharsToast": "자음·모음 및 특수문자는 입력할 수 없습니다",
+    "invalidWordMessage": "사용할 수 없는 단어가 포함되어 있어요.",
+    "invalidWordToast": "사용할 수 없는 단어가 포함되어 있어요",
+    "duplicateMessage": "이미 사용 중인 닉네임이에요.",
+    "duplicateToast": "이미 사용 중인 닉네임이에요",
+    "submit": "설정 완료",
+    "updateSuccess": "프로필을 변경했어요"
+  },
   "MyPageProfile": {
     "editProfile": "프로필 수정",
     "profileAlt": "{nickname} 프로필 사진"
