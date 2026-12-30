@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { MAX_TEMPERATURE } from "@/constants/MAX_TEMPERATURE";
 import { cn } from "@/utils";
@@ -68,8 +69,13 @@ const TemperatureSummaryCard = ({ temperature }: { temperature: number }) => {
             <span className="absolute bottom-0 right-0">{MAX_TEMPERATURE}℃</span>
           </div>
         </div>
-        {/* TODO(지권): 캐릭터 이미지(Figma 21285:190998, 86x111)를 원본으로 내려받으면 이 자리에 넣는다. */}
-        <div aria-hidden={true} className="h-[111px] w-[86px] shrink-0" />
+        <Image
+          src="/mypage/temperature-character.webp"
+          alt=""
+          width={86}
+          height={111}
+          className="shrink-0"
+        />
       </div>
     </section>
   );

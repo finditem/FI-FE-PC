@@ -29,7 +29,13 @@ const ChatIllustration = () => (
       height={56}
       className="absolute left-[241px] top-[97px]"
     />
-    {/* TODO(지권): 채팅방 휴대폰 화면(Figma 21290:75132, 200x270.7)의 원본 이미지를 받으면 왼쪽에서 59.5px 자리에 말풍선 위로 넣는다. */}
+    <Image
+      src="/hello/chat-phone.webp"
+      alt=""
+      width={200}
+      height={271}
+      className="absolute left-[59.5px] top-0"
+    />
   </div>
 );
 
