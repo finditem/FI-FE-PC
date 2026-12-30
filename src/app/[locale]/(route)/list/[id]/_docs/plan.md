@@ -75,7 +75,8 @@ Figma `FNC-029_게시글_상세조회_PC`의 `Comments Section`을 기준으로 
 - [ ] 댓글 이미지 첨부와 미리 보기(FNC-033 이미지첨부 시안)
 - [x] 답글 작성(FNC-033): 공통 `CommentList`의 답글 작성 칸에 `useSubmitComment`를 연결해 mock 답글을 그 댓글의 답글 칸에 붙이기
 - [ ] 답글의 답글 작성
-- [ ] 댓글 메뉴(FNC-034), 댓글 좋아요 요청
+- [ ] 댓글 메뉴(FNC-034)
+- [x] 댓글 좋아요: `useToggleCommentLike`로 로그인 확인 뒤 상태를 먼저 바꾸고 mock 요청이 실패하면 되돌리기, 답글에는 `CommentLikesContext`로 전달
 
 ### 후속 작업
 
@@ -93,4 +94,4 @@ Figma `FNC-029_게시글_상세조회_게시글삭제 및 상태변경_PC`를 �
 - [x] `MOCK_LIST_DETAIL_VIEWER.isPostUnavailable` mock 상태 추가
 - [x] `useToggleFavorite`, `useSubmitComment`에서 경고 토스트를 띄우고 요청하지 않기
 - [x] 네임스페이스 `ListDetail` 문구 ko/en 추가
-- [ ] 댓글 좋아요를 연결할 때 같은 경고 토스트 띄우기
+- [x] 댓글 좋아요를 연결할 때 같은 경고 토스트 띄우기
