@@ -113,3 +113,24 @@ export const MOCK_MYPAGE_BLOCKED_USERS = [1, 2, 3].map((userId) => ({
   nickname: "사용자닉네임최대열자",
   profileImageUrl: userId < 3 ? "/mock/list-detail-avatar.webp" : null,
 }));
+
+/** 내 활동 내역 mock 데이터. 종류, 순서, 문구는 Figma 시안(FNC-050)의 예시를 따른다. */
+export const MOCK_MYPAGE_ACTIVITIES = (
+  [
+    ["2025-10-20", "POST", "여기에 게시글 제목이 표기됩니다."],
+    ["2025-10-20", "COMMENT", "여기에 댓글 내용이 표기됩니다."],
+    ["2025-10-20", "FAVORITE", "여기에 즐겨찾기한 게시글 제목이 표기됩니다."],
+    ["2025-10-20", "INQUIRY_ANSWERED", "여기에 문의 제목이 표기됩니다."],
+    ["2025-10-20", "INQUIRY_RECEIVED", "여기에 문의 제목이 표기됩니다."],
+    ["2025-10-20", "REPORT_RECEIVED", "여기에 신고 유형이 표기됩니다."],
+    ["2025-10-20", "REPORT_ANSWERED", "여기에 신고 처리 결과가 표기됩니다."],
+    ["2025-10-20", "NOTIFICATION_SETTING"],
+    ["2025-10-19", "POST", "여기에 게시글 제목이 표기됩니다."],
+    ["2025-10-19", "COMMENT", "여기에 댓글 내용이 표기됩니다."],
+  ] as const
+).map(([date, type, content], index) => ({
+  activityId: index + 1,
+  type,
+  createdAt: `${date}T18:00:00+09:00`,
+  content,
+}));
