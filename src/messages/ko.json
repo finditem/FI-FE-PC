@@ -776,6 +776,29 @@
     "marketingTerms": "마케팅 수신 약관",
     "contentPolicy": "콘텐츠 활용 동의서"
   },
+  "MyPageSupportHistoryList": {
+    "searchLabel": "제목, 내용 검색",
+    "searchPlaceholder": "제목, 내용을 입력해 주세요.",
+    "status": "상태",
+    "allStatus": "전체",
+    "selectedStatusLabel": "상태 {status}",
+    "imageAlt": "게시글 사진",
+    "postStatus": {
+      "LOST": "분실",
+      "FOUND": "발견",
+      "RETURNED": "되찾음"
+    }
+  },
+  "MyPageReports": {
+    "title": "내 신고 내역",
+    "status": {
+      "PENDING": "접수",
+      "REVIEWED": "검토중",
+      "RESOLVED": "처리 완료"
+    },
+    "emptyTitle": "아직 신고 내역이 없어요",
+    "emptyDescription": "아직 신고 내역이 없습니다.\n이용 중 불편 사항이 있을 경우 신고할 수 있어요."
+  },
   "ChatLayout": {
     "title": "채팅 목록",
     "description": "찾길에서 진행 중인 채팅을 확인해보세요."

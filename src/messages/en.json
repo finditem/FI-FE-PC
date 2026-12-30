@@ -776,6 +776,29 @@
     "marketingTerms": "Marketing Consent",
     "contentPolicy": "Content Usage Agreement"
   },
+  "MyPageSupportHistoryList": {
+    "searchLabel": "Search titles and content",
+    "searchPlaceholder": "Enter a title or keyword",
+    "status": "Status",
+    "allStatus": "All",
+    "selectedStatusLabel": "Status {status}",
+    "imageAlt": "Post photo",
+    "postStatus": {
+      "LOST": "Lost",
+      "FOUND": "Found",
+      "RETURNED": "Recovered"
+    }
+  },
+  "MyPageReports": {
+    "title": "My Reports",
+    "status": {
+      "PENDING": "Received",
+      "REVIEWED": "In Progress",
+      "RESOLVED": "Resolved"
+    },
+    "emptyTitle": "No reports yet",
+    "emptyDescription": "You can report anything that's giving you trouble."
+  },
   "ChatLayout": {
     "title": "Chats",
     "description": "Check your ongoing chats on finditem."
