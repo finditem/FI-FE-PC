@@ -27,7 +27,7 @@ const MyPageTemperatureCard = ({ temperature }: { temperature: number }) => {
   return (
     <Link
       href="/mypage/temperature"
-      className="flex h-[72px] items-center gap-3 rounded-2xl border-[0.5px] border-labelsVibrant-quaternary px-[14.5px] transition-colors duration-150 bg-fill-neutral-normal-default hover:bg-fill-neutral-subtle-hover"
+      className="flex h-[72px] items-center gap-3 rounded-2xl border-[0.5px] border-labelsVibrant-quaternary px-[14.5px] transition-colors duration-200 ease-out bg-fill-neutral-normal-default hover:bg-fill-neutral-subtle-hover"
     >
       <span className="shrink-0 text-body2-semibold text-neutral-strong-default">{t("title")}</span>
       <span aria-hidden={true} className="relative h-4 w-[180px] min-w-0">

@@ -10,7 +10,7 @@ import { MYPAGE_MENU_LIST } from "../../../../_constants/MYPAGE_ROUTE_CONFIG";
 type MyPageMenuKey = (typeof MYPAGE_MENU_LIST)[number]["key"];
 
 const ITEM_STYLE =
-  "flex h-11 w-full items-center justify-between rounded-[10px] pl-4 text-body1-medium text-neutral-normal-default transition-colors duration-150";
+  "flex h-11 w-full items-center justify-between rounded-[10px] pl-4 text-body1-medium text-neutral-normal-default transition-colors duration-150 ease-out";
 
 /**
  * 사이드 패널의 펼침 메뉴입니다. 다섯 묶음의 제목을 누르면 하위 메뉴가 펼쳐집니다.
@@ -54,14 +54,21 @@ const MyPageMenuSection = () => {
                 aria-controls={isOpen ? listId : undefined}
                 onClick={() => setToggledMenus((prev) => ({ ...prev, [key]: !isOpen }))}
                 className={cn(
-                  "flex w-full items-start justify-between text-h3-semibold transition-colors duration-150",
+                  "flex w-full items-start justify-between text-h3-semibold transition-colors duration-150 ease-out",
                   isOpen
                     ? "text-brand-strongUseThis-default"
                     : "text-neutral-strong-default hover:text-glassGreen-500"
                 )}
               >
                 {t(key)}
-                <Icon name="ChevronRight" size={24} className={cn(isOpen && "rotate-90")} />
+                <Icon
+                  name="ChevronRight"
+                  size={24}
+                  className={cn(
+                    "transition-transform duration-150 ease-out motion-reduce:transition-none",
+                    isOpen && "rotate-90"
+                  )}
+                />
               </button>
 
               {isOpen && (

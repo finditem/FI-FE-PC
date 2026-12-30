@@ -26,7 +26,7 @@ const MyPageIconNav = () => {
           <li key={key}>
             <Link
               href={pageLink}
-              className="h-[76px] gap-2 rounded-2xl text-body2-medium text-neutral-strong-default transition-colors duration-150 bg-fill-neutral-strong-default flex-col-center hover:bg-[#eceeed]"
+              className="h-[76px] gap-2 rounded-2xl text-body2-medium text-neutral-strong-default transition-colors duration-150 ease-out bg-fill-neutral-strong-default flex-col-center hover:bg-[#eceeed]"
             >
               <Icon name={iconName} size={24} className="text-neutral-strong-placeholder" />
               {t(key)}
