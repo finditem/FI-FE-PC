@@ -283,7 +283,7 @@
     "close": "닫기",
     "login": "로그인"
   },
-  "HomeItemCard": {
+  "PostItemCard": {
     "thumbnailAlt": "{title} 사진",
     "postType": {
       "LOST": "분실",

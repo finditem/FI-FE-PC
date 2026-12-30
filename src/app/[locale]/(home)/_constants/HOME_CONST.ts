@@ -20,17 +20,6 @@ export const LOST_FIND_ACTIONS = [
   },
 ] as const;
 
-/** 썸네일이 없는 게시글 카드에 보여 줄 카테고리 아이콘 */
-export const CATEGORY_ICON = {
-  ELECTRONICS: "CategoryElectronics",
-  WALLET: "CategoryWallet",
-  ID_CARD: "CategoryIdCard",
-  JEWELRY: "CategoryJewelry",
-  BAG: "CategoryBag",
-  CARD: "CategoryCard",
-  ETC: "CategoryEtc",
-} as const satisfies Record<HomeItemCategory, string>;
-
 /**
  * 동네 분실물 보관함 더보기와 지도 위 칩으로 여는 게시글 목록 패널의 열림 표시 파라미터. FI-FE `FEED_PARAM`과 같다.
  * `?feed=post`면 왼쪽 패널이 게시글 목록으로 바뀌고, 목록에서 카테고리 없이 "모두보기"를 다시 누르면 지워져 기본 패널로 돌아간다.
