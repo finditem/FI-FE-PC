@@ -1,4 +1,5 @@
 import ReactDOM from "react-dom";
+import Script from "next/script";
 import "../globals.css";
 import localFont from "next/font/local";
 import { Metadata } from "next";
@@ -102,6 +103,13 @@ export default async function RootLayout({
             <Header />
             <main className="w-full flex-1">{children}</main>
           </ToastProvider>
+          {/* 공유 모달의 카카오톡 공유에 쓰는 카카오 SDK. FI-FE와 같은 버전과 무결성 값을 쓴다. */}
+          <Script
+            src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.7/kakao.min.js"
+            integrity="sha384-tJkjbtDbvoxO+diRuDtwRO9JXR7pjWnfjfRn5ePUpl7e7RJCxKCwwnfqUAdXh53p"
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
         </NextIntlClientProvider>
       </body>
     </html>
