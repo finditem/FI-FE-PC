@@ -5,3 +5,6 @@ export type { PostListCardPost, PostType } from "./PostListCard/PostListCardType
 export { default as GuestLoginModal } from "./GuestLoginModal/GuestLoginModal";
 export { default as CommentList } from "./CommentList/CommentList";
 export type { CommentPage, UseFetchReplies } from "./CommentList/CommentListTypes";
+export { default as MyPagePanelLayout } from "./MyPagePanelLayout/MyPagePanelLayout";
+export { default as MyPageSidePanel } from "./MyPageSidePanel/MyPageSidePanel";
+export type { MyPageUser } from "./MyPageSidePanel/MyPageSidePanelTypes";

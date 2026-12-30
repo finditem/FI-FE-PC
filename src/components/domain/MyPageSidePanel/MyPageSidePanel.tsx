@@ -1,4 +1,4 @@
-import type { MyPageUser } from "../../_types/MyPageUser";
+import type { MyPageUser } from "./MyPageSidePanelTypes";
 import MyPageIconNav from "./_internal/MyPageIconNav/MyPageIconNav";
 import MyPageMenuSection from "./_internal/MyPageMenuSection/MyPageMenuSection";
 import MyPageProfile from "./_internal/MyPageProfile/MyPageProfile";
@@ -9,8 +9,8 @@ import MyPageTemperatureCard from "./_internal/MyPageTemperatureCard/MyPageTempe
  *
  * @remarks
  * - 위에서부터 프로필 카드, 바로가기 세 칸, 찾길 온도 카드, 펼침 메뉴 순서입니다.
- * - 패널 높이는 옆 콘텐츠를 따라 늘어나고, 스크롤은 페이지 전체가 함께 움직입니다.
- * - 오른쪽 구분선 1px이 너비 안에 들어가므로 오른쪽 여백을 39px로 두어 안쪽 너비를 360px로 맞춥니다.
+ * - 높이는 부모를 따르고, 옆 콘텐츠를 스크롤해도 움직이지 않습니다. 메뉴를 펼쳐 창보다 길어졌을 때만 패널 안에서 스크롤합니다.
+ * - 오른쪽 여백은 스크롤바 자리 14px, 구분선 1px, 나머지 25px로 나뉘어 안쪽 너비가 360px입니다. 메뉴를 펼쳐도 너비가 바뀌지 않게 스크롤바 자리를 항상 비워 둡니다.
  *
  * @param user - 패널에 보여 줄 내 정보
  *
@@ -22,7 +22,7 @@ import MyPageTemperatureCard from "./_internal/MyPageTemperatureCard/MyPageTempe
  * ```
  */
 const MyPageSidePanel = ({ user }: { user: MyPageUser }) => (
-  <aside className="w-[440px] shrink-0 border-r border-[#efefef] bg-white pb-11 pl-10 pr-[39px] pt-10">
+  <aside className="relative w-[440px] shrink-0 overflow-y-scroll border-r border-[#efefef] bg-white pb-11 pl-10 pr-[25px] pt-10 pc-scrollbar">
     <div className="flex flex-col gap-4">
       <MyPageProfile
         nickname={user.nickname}

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Icon } from "@/components";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/utils";
-import { MYPAGE_MENU_LIST } from "../../../../_constants/MYPAGE_ROUTE_CONFIG";
+import { MYPAGE_MENU_LIST } from "../../_constants/MYPAGE_ROUTE_CONFIG";
 
 type MyPageMenuKey = (typeof MYPAGE_MENU_LIST)[number]["key"];
 
