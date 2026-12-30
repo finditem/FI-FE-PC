@@ -428,6 +428,19 @@
     "foundWarningTitle": "Please check before writing a post!",
     "foundWarningContent": "Before posting a found item,\nplease report it to the police first."
   },
+  "PeriodModal": {
+    "title": "Select date range",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "yearLabel": "{value}",
+    "monthLabel": "{value, select, 1 {Jan} 2 {Feb} 3 {Mar} 4 {Apr} 5 {May} 6 {Jun} 7 {Jul} 8 {Aug} 9 {Sep} 10 {Oct} 11 {Nov} other {Dec}}",
+    "dayLabel": "{value}",
+    "yearWheelLabel": "Select year",
+    "monthWheelLabel": "Select month",
+    "dayWheelLabel": "Select day",
+    "apply": "Apply",
+    "invalidRange": "End date can't be before the start date"
+  },
   "FilterModal": {
     "close": "Close filter",
     "region": "Region",
