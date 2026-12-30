@@ -1071,6 +1071,12 @@
       "RETURNED": "되찾음"
     }
   },
+  "MyPageSupportHistoryDetail": {
+    "backLabel": "목록으로 돌아가기",
+    "admin": "관리자",
+    "adminName": "찾길 관리자",
+    "imageAlt": "게시글 사진"
+  },
   "MyPageReports": {
     "title": "내 신고 내역",
     "status": {
@@ -1079,7 +1085,9 @@
       "RESOLVED": "처리 완료"
     },
     "emptyTitle": "아직 신고 내역이 없어요",
-    "emptyDescription": "아직 신고 내역이 없습니다.\n이용 중 불편 사항이 있을 경우 신고할 수 있어요."
+    "emptyDescription": "아직 신고 내역이 없습니다.\n이용 중 불편 사항이 있을 경우 신고할 수 있어요.",
+    "targetHeading": "신고한 게시글",
+    "resultHeading": "처리 결과"
   },
   "ChatLayout": {
     "title": "채팅 목록",

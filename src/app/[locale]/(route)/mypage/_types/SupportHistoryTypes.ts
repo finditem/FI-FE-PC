@@ -28,6 +28,13 @@ export interface SupportHistoryRecord {
   image: SupportHistoryImage | null;
 }
 
+/** 관리자가 남긴 답변입니다. */
+export interface SupportHistoryAnswer {
+  content: string;
+  /** 답변한 시각(ISO 8601) */
+  answeredAt: string;
+}
+
 /** 상태 필터에 그릴 항목이자, 처리 상태 칩의 문구입니다. */
 export interface SupportStatusOption {
   value: string;

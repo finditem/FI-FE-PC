@@ -1071,6 +1071,12 @@
       "RETURNED": "Recovered"
     }
   },
+  "MyPageSupportHistoryDetail": {
+    "backLabel": "Back to list",
+    "admin": "Admin",
+    "adminName": "finditem Admin",
+    "imageAlt": "Post photo"
+  },
   "MyPageReports": {
     "title": "My Reports",
     "status": {
@@ -1079,7 +1085,9 @@
       "RESOLVED": "Resolved"
     },
     "emptyTitle": "No reports yet",
-    "emptyDescription": "You can report anything that's giving you trouble."
+    "emptyDescription": "You can report anything that's giving you trouble.",
+    "targetHeading": "Reported post",
+    "resultHeading": "Outcome"
   },
   "ChatLayout": {
     "title": "Chats",
