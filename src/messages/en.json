@@ -745,6 +745,58 @@
   "MyPageTemperatureCard": {
     "title": "Chajgil Temperature"
   },
+  "MyPagePostsPage": {
+    "title": "My Posts",
+    "description": "View the lost and found posts you've created on finditem.",
+    "emptyTitle": "No posts yet",
+    "emptyDescription": "Share your first post!"
+  },
+  "MyPagePeriodFilter": {
+    "label": "Date"
+  },
+  "MyPagePostFilter": {
+    "groupLabel": "Filters",
+    "title": "Filters",
+    "chip": {
+      "postType": "Type",
+      "category": "Category",
+      "sort": "Newest",
+      "findStatus": "Searching"
+    },
+    "field": {
+      "postType": "Type",
+      "category": "Category",
+      "findStatus": "Status",
+      "sort": "Sort"
+    },
+    "postType": {
+      "ALL": "All",
+      "LOST": "Lost",
+      "FOUND": "Found"
+    },
+    "category": {
+      "ALL": "All",
+      "ELECTRONICS": "Electronics",
+      "WALLET": "Wallet",
+      "ID_CARD": "ID Card",
+      "JEWELRY": "Jewelry",
+      "BAG": "Bag",
+      "CLOTHING": "Clothing",
+      "CARD": "Card",
+      "ETC": "Other"
+    },
+    "findStatus": {
+      "ALL": "All",
+      "SEARCHING": "Searching",
+      "FOUND": "Found"
+    },
+    "sort": {
+      "LATEST": "Newest",
+      "OLDEST": "Oldest",
+      "MOST_FAVORITED": "Most saved",
+      "MOST_VIEWED": "Most viewed"
+    }
+  },
   "MyPageMenu": {
     "shortcutNavLabel": "My Page shortcuts",
     "menuNavLabel": "My Page menu",

@@ -745,6 +745,58 @@
   "MyPageTemperatureCard": {
     "title": "찾길 온도"
   },
+  "MyPagePostsPage": {
+    "title": "내가 쓴 게시글",
+    "description": "찾길에서 내가 작성한 분실 및 발견 게시글을 확인해 보세요.",
+    "emptyTitle": "아직 작성한 게시글이 없어요",
+    "emptyDescription": "아직 작성한 게시글이 없습니다.\n지금 바로 글을 남겨보세요!"
+  },
+  "MyPagePeriodFilter": {
+    "label": "기간"
+  },
+  "MyPagePostFilter": {
+    "groupLabel": "필터 영역",
+    "title": "필터",
+    "chip": {
+      "postType": "분류",
+      "category": "카테고리",
+      "sort": "최신순",
+      "findStatus": "찾아요"
+    },
+    "field": {
+      "postType": "분류",
+      "category": "카테고리",
+      "findStatus": "찾음 여부",
+      "sort": "정렬"
+    },
+    "postType": {
+      "ALL": "전체",
+      "LOST": "분실",
+      "FOUND": "발견"
+    },
+    "category": {
+      "ALL": "전체",
+      "ELECTRONICS": "전자기기",
+      "WALLET": "지갑",
+      "ID_CARD": "신분증",
+      "JEWELRY": "귀금속",
+      "BAG": "가방",
+      "CLOTHING": "의류",
+      "CARD": "카드",
+      "ETC": "기타"
+    },
+    "findStatus": {
+      "ALL": "전체",
+      "SEARCHING": "찾아요",
+      "FOUND": "찾았어요"
+    },
+    "sort": {
+      "LATEST": "최신순",
+      "OLDEST": "오래된 순",
+      "MOST_FAVORITED": "즐겨찾기 많은 순",
+      "MOST_VIEWED": "조회 많은 순"
+    }
+  },
   "MyPageMenu": {
     "shortcutNavLabel": "마이페이지 바로가기",
     "menuNavLabel": "마이페이지 메뉴",
