@@ -738,6 +738,32 @@
   "MyPageProfilePage": {
     "title": "Profile Settings"
   },
+  "MyPageProfileForm": {
+    "profileAlt": "Profile",
+    "changePhotoAriaLabel": "Change profile photo",
+    "chooseFromAlbum": "Choose from album",
+    "deletePhoto": "Delete profile photo",
+    "deleteConfirmTitle": "Are you sure you want to delete this?",
+    "deleteConfirmDescription": "This action cannot be undone after deleting the image.",
+    "deleteConfirmSubmit": "Delete",
+    "nickname": "Nickname",
+    "checkDuplicate": "Check",
+    "nicknameRule": "2-10 characters, no special/banned words",
+    "nicknameAvailable": "This nickname is available",
+    "requiredMessage": "Please enter a nickname.",
+    "spacesMessage": "Spaces aren't allowed.",
+    "spacesToast": "Spaces aren't allowed",
+    "lengthMessage": "Nicknames must be 2-10 characters.",
+    "lengthToast": "Nicknames must be 2-10 characters",
+    "invalidCharsMessage": "Nicknames can't contain special characters.",
+    "invalidCharsToast": "Nicknames can't contain special characters",
+    "invalidWordMessage": "This nickname has a restricted word.",
+    "invalidWordToast": "This nickname has a restricted word",
+    "duplicateMessage": "This nickname is already taken.",
+    "duplicateToast": "This nickname is already taken",
+    "submit": "Save",
+    "updateSuccess": "Your profile has been updated."
+  },
   "MyPageProfile": {
     "editProfile": "Edit Profile",
     "profileAlt": "{nickname}'s profile photo"
