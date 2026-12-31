@@ -57,6 +57,8 @@ interface KebabMenuProps {
   items: KebabMenuItem[];
   /** 메뉴 크기 (default: 'medium') */
   size?: "medium" | "small";
+  /** 행 안에서 글자를 놓을 자리. Figma 댓글 정렬 메뉴처럼 왼쪽에 맞추는 시안은 'start'를 씁니다. (default: 'center') */
+  align?: "center" | "start";
   /** 메뉴 컨테이너에 더할 클래스 (위치 지정 등) */
   className?: string;
 }
@@ -74,7 +76,7 @@ interface KebabMenuProps {
  * />
  * ```
  */
-const KebabMenu = ({ items, size = "medium", className }: KebabMenuProps) => {
+const KebabMenu = ({ items, size = "medium", align = "center", className }: KebabMenuProps) => {
   return (
     // TODO(수현): Figma 그림자는 값을 읽을 수 없어 내보낸 이미지에서 잰 값이다. 시안 값을 받으면 바꾼다.
     <div
@@ -99,7 +101,8 @@ const KebabMenu = ({ items, size = "medium", className }: KebabMenuProps) => {
             aria-label={item.ariaLabel}
             aria-busy={item.loading || undefined}
             className={cn(
-              "flex items-center justify-center gap-2 transition-colors duration-150 active:bg-fill-neutral-subtle-pressed disabled:bg-fill-neutral-subtle-disabled",
+              "flex items-center gap-2 transition-colors duration-150 active:bg-fill-neutral-subtle-pressed disabled:bg-fill-neutral-subtle-disabled",
+              align === "center" && "justify-center",
               ITEM_SIZE_STYLES[size],
               index < items.length - 1 && "border-b border-white",
               item.textColor ?? (item.danger ? DANGER_TEXT_COLOR : DEFAULT_TEXT_COLOR)

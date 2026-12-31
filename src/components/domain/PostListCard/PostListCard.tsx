@@ -1,7 +1,16 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Badge, Chip, Icon, ListItemImage } from "@/components/common";
+import { cn } from "@/utils";
 import type { PostListCardPost } from "./PostListCardTypes";
+
+// Figma는 테두리를 카드 안쪽에 그려 높이가 197px이므로, 여백을 테두리 두께만큼 줄인다.
+const VARIANT_STYLE = {
+  list: "gap-3 border-b px-10 pb-[29px] pt-[30px]",
+  raised:
+    "gap-3 rounded-2xl border-b-[0.5px] px-10 pb-[29.5px] pt-[30px] shadow-[0_0_12px_rgba(0,0,0,0.04)]",
+  outlined: "gap-5 rounded-2xl border-[0.5px] px-[31.5px] py-[29.5px]",
+} as const;
 
 /**
  * 썸네일이 왼쪽에 있는 게시글 카드입니다. Figma 메인홈 컴포넌트의 List Container를 따릅니다.
@@ -9,11 +18,14 @@ import type { PostListCardPost } from "./PostListCardTypes";
  * @remarks
  * - 메인홈 마커 게시글 요약처럼 분실/발견 게시글을 한 줄씩 보여 주는 목록에서 씁니다. 썸네일이 오른쪽에 있고 진행 상태 칩을 쓰는 게시글 목록은 `PostListItem`을 씁니다.
  * - 너비는 부모를 따르고, 높이는 Figma대로 197px입니다.
+ * - `variant`가 `list`이면 아래 구분선만 있는 줄입니다. 카드 사이를 띄우는 목록에서는 마이페이지 게시글처럼 옅은 그림자가 있는 `raised`나, 사용자 프로필처럼 테두리가 있는 `outlined`를 씁니다.
+ * - 분실 칩은 빨간색이고, `outlined`에서는 사용자 프로필 시안대로 발견과 같은 초록색입니다.
  * - 왼쪽에 137px 썸네일, 오른쪽에 분실/발견과 카테고리 칩, NEW/HOT 뱃지와 제목, 장소·등록일, 요약, 찜·조회 수를 둡니다.
  * - 마우스를 올리면 배경이 연한 회색으로 바뀌고, 누르면 게시글 상세(`/list/{postId}`)로 이동합니다.
  * - 목록 안에서 쓰도록 `li`로 감싸져 있으므로 `ul`의 자식으로 둡니다.
  *
  * @param post - 보여 줄 게시글
+ * @param variant - 바깥 모양 (default: "list")
  *
  * @author suhyeon
  *
@@ -26,7 +38,13 @@ import type { PostListCardPost } from "./PostListCardTypes";
  * </ul>
  * ```
  */
-const PostListCard = ({ post }: { post: PostListCardPost }) => {
+const PostListCard = ({
+  post,
+  variant = "list",
+}: {
+  post: PostListCardPost;
+  variant?: keyof typeof VARIANT_STYLE;
+}) => {
   const t = useTranslations("PostListCard");
   const {
     postId,
@@ -51,11 +69,13 @@ const PostListCard = ({ post }: { post: PostListCardPost }) => {
 
   return (
     <li>
-      {/* Figma는 아래 테두리를 카드 안쪽에 그려 높이가 197px이므로, 아래 여백을 테두리 1px만큼 줄인다.
-          찜·조회 수의 sr-only 텍스트(absolute)가 목록 밖 문서 높이를 늘리지 않도록 기준 위치를 링크로 둔다. */}
+      {/* 찜·조회 수의 sr-only 텍스트(absolute)가 목록 밖 문서 높이를 늘리지 않도록 기준 위치를 링크로 둔다. */}
       <Link
         href={`/list/${postId}`}
-        className="relative flex gap-3 border-b border-labelsVibrant-quaternary px-10 pb-[29px] pt-[30px] transition-colors duration-150 bg-fill-neutral-normal-default hover:bg-fill-neutral-subtle-hover"
+        className={cn(
+          "relative flex border-labelsVibrant-quaternary transition-colors duration-150 bg-fill-neutral-normal-default hover:bg-fill-neutral-subtle-hover",
+          VARIANT_STYLE[variant]
+        )}
       >
         <ListItemImage
           src={thumbnailUrl}
@@ -72,7 +92,7 @@ const PostListCard = ({ post }: { post: PostListCardPost }) => {
           <span className="flex gap-2">
             <Chip
               label={t(`postType.${postType}`)}
-              type={postType === "LOST" ? "lost" : "brandSubtle"}
+              type={postType === "LOST" && variant !== "outlined" ? "lost" : "brandSubtle"}
             />
             <Chip label={t(`category.${category}`)} type="neutralStrong" />
           </span>

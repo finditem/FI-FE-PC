@@ -17,7 +17,7 @@ import HeaderSearch from "./_internal/HeaderSearch/HeaderSearch";
  * - `HEADER_HIDDEN_PATHS`에 있는 경로(로그인, 회원가입)에서는 그리지 않습니다.
  * - 높이는 80px로 고정이며, 아래 콘텐츠는 `h-[calc(100vh-80px)]`처럼 헤더 높이를 빼서 맞춥니다.
  * - 위치 검색창은 포커스하면 최근 검색·자동 완성 드롭다운과 화면 딤을 띄웁니다(`HeaderSearch`).
- * - 알림, 마이페이지는 아직 연결된 화면이 없어 모양만 있습니다.
+ * - 알림은 아직 연결된 화면이 없어 모양만 있습니다.
  *
  * @author suhyeon
  *
@@ -57,14 +57,14 @@ const Header = () => {
           >
             <Icon name="HeaderBell" size={24} className="text-labelsVibrant-primary" />
           </button>
-          {/* TODO(수현): 마이페이지를 옮길 때 로그인 상태에 따라 마이페이지 또는 로그인 화면으로 이동한다. */}
-          <button
-            type="button"
+          {/* TODO(지권): 로그인을 옮길 때 로그인하지 않았으면 마이페이지 대신 로그인 화면으로 이동한다. */}
+          <Link
+            href="/mypage"
             aria-label={t("mypageAriaLabel")}
             className="size-10 rounded-full bg-fill-neutral-strong-default flex-center"
           >
             <Icon name="HeaderMypage" size={22} className="text-labelsVibrant-primary" />
-          </button>
+          </Link>
         </div>
       </div>
     </header>
