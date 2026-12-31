@@ -96,7 +96,8 @@ const TermsModal = ({ termName, onAgree, onClose }: TermsModalProps) => {
                     "text-body2-semibold text-layout-header-default"
                 )}
               >
-                {line}
+                {/* 줄 앞의 탭은 약관 화면에서만 쓰는 번호 항목 표시라 지운다. */}
+                {line.replace(/^\t+/, "")}
               </p>
             ))}
           </div>

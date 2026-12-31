@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { TERM_CONTENTS } from "@/constants/TERM_CONTENTS";
-import { TermConsent } from "./_components";
+import { TermConsent, TermContent } from "./_components";
 import { TERM_PAGE_LIST } from "./_constants/TERM_PAGE_LIST";
 
 interface PageProps {
@@ -43,12 +43,7 @@ export default async function Page({ params }: PageProps) {
       <div>
         {/* key가 없으면 선택 약관끼리 옮겨 갈 때 앞 약관의 체크 상태가 남는다. */}
         {isOptional && <TermConsent key={termKey} id={termKey} label={t(`consent.${route}`)} />}
-        <div
-          lang="ko"
-          className="w-[720px] whitespace-pre-wrap break-words text-body2-regular text-layout-body-default"
-        >
-          {TERM_CONTENTS[termKey].content}
-        </div>
+        <TermContent content={TERM_CONTENTS[termKey].content} />
       </div>
     </div>
   );
