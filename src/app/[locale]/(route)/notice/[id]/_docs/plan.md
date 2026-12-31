@@ -12,5 +12,23 @@ Figma 공지사항 상세(22006:72122), 실패(22191:80078), 로딩(22191:81225)
 - [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] Figma 시안과 빌드 결과의 위치, 크기, 색 비교
-- [ ] 댓글 영역: 댓글 PR(#159, #165, #168, #169)이 머지된 뒤 붙인다
 - [ ] 공지사항 상세, 추천 API 연결
+
+## 댓글 영역 퍼블리싱 (PC)
+
+Figma 공지사항 상세의 `List`(22006:72298)와 `Comment Composer`(22006:71021), 로딩(22191:81225)을 기준으로 한다. 공통 `CommentList`는 다른 PR(#159, #162, #165, #168, #169)이 함께 고치고 있어 건드리지 않고 그대로 쓴다.
+
+- [x] `_components/NoticeComments`: 댓글 목록, 답글 펼침과 답글 작성, 등록한 댓글과 답글 붙이기
+- [x] `NoticeComments/_internal/NoticeCommentInput`: 댓글 입력 칸
+- [x] `_hooks/useNoticeComments`, `useNoticeReplies`, `useSubmitNoticeComment`: mock 댓글 불러오기와 등록
+- [x] `src/mock/data/notice.data.ts`: 댓글, 답글, 쓰는 사람
+- [x] `_components/NoticeDetailSkeleton`: 댓글 자리 스켈레톤
+- [x] 네임스페이스 정하기: `NoticeCommentInput`. ko, en에 함께 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] Figma 시안과 빌드 결과의 위치, 크기, 색 비교
+
+## 후속 작업 (별도 PR)
+
+- [ ] 댓글 PR(#159, #162, #165, #168, #169)이 머지되면 좋아요, 신고·차단·삭제 메뉴, 이미지 첨부와 미리 보기 연결
+- [ ] 답글에 다는 답글(시안의 답글 2번): 공통 `CommentList`에 아직 없다
+- [ ] 댓글 목록, 등록, 답글 API 연결

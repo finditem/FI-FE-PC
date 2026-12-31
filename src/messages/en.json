@@ -1431,6 +1431,15 @@
     "likeCount": "Likes {count}",
     "viewCount": "Views {count}"
   },
+  "NoticeCommentInput": {
+    "placeholder": "Write a comment",
+    "inputAriaLabel": "Comment input",
+    "profileAlt": "My profile photo",
+    "attachAriaLabel": "Attach image",
+    "submit": "Post comment",
+    "submitError": "Couldn't post your comment. Please try again later.",
+    "replySubmitError": "Couldn't post your reply. Please try again later."
+  },
   "NoticeDetailError": {
     "loadError": "Couldn't load the notice."
   },
