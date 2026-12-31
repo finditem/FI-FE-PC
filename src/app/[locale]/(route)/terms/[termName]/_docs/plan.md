@@ -12,7 +12,7 @@ Figma 개인정보처리방침(23534:185422), 서비스 이용 약관(23534:1860
 - [x] 네임스페이스 정하기: `TermsPage`
 - [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
-- [ ] Figma 시안과 빌드 결과의 위치, 크기, 색 비교
+- [x] Figma 시안과 빌드 결과의 위치, 크기, 색 비교
 
 ## 후속 작업 (별도 PR)
 
