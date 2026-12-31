@@ -1,6 +1,7 @@
 import type { MyPageUser } from "./MyPageSidePanelTypes";
 import MyPageIconNav from "./_internal/MyPageIconNav/MyPageIconNav";
 import MyPageMenuSection from "./_internal/MyPageMenuSection/MyPageMenuSection";
+import MyPagePanelScrollArea from "./_internal/MyPagePanelScrollArea/MyPagePanelScrollArea";
 import MyPageProfile from "./_internal/MyPageProfile/MyPageProfile";
 import MyPageTemperatureCard from "./_internal/MyPageTemperatureCard/MyPageTemperatureCard";
 
@@ -22,7 +23,7 @@ import MyPageTemperatureCard from "./_internal/MyPageTemperatureCard/MyPageTempe
  * ```
  */
 const MyPageSidePanel = ({ user }: { user: MyPageUser }) => (
-  <aside className="relative w-[440px] shrink-0 overflow-y-scroll border-r border-[#efefef] bg-white pb-11 pl-10 pr-[25px] pt-10 pc-scrollbar">
+  <MyPagePanelScrollArea>
     <div className="flex flex-col gap-4">
       <MyPageProfile
         nickname={user.nickname}
@@ -33,7 +34,7 @@ const MyPageSidePanel = ({ user }: { user: MyPageUser }) => (
       <MyPageTemperatureCard temperature={user.temperature} />
     </div>
     <MyPageMenuSection />
-  </aside>
+  </MyPagePanelScrollArea>
 );
 
 export default MyPageSidePanel;
