@@ -1426,6 +1426,19 @@
   "NoticeDetailError": {
     "loadError": "Couldn't load the notice."
   },
+  "TermsPage": {
+    "title": {
+      "privacy": "Privacy Policy",
+      "service": "Terms of Service",
+      "marketing": "Marketing Consent",
+      "contentPolicy": "Content Usage Agreement"
+    },
+    "description": "Read the {title} for finditem.",
+    "consent": {
+      "marketing": "Marketing communications (optional)",
+      "contentPolicy": "Content policy (optional)"
+    }
+  },
   "HelloPage": {
     "metaTitle": "About Our Service",
     "metaDescription": "The fastest, easiest lost-and-found center. From police lost-and-found reports to items nearby, check them all on the map!"
