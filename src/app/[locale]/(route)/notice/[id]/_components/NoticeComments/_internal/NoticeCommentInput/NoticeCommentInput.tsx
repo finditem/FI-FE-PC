@@ -86,7 +86,7 @@ const NoticeCommentInput = ({ onSubmit }: NoticeCommentInputProps) => {
             aria-label={t("attachAriaLabel")}
             className={cn(ACTION_BUTTON_STYLE, "w-12 bg-fill-neutral-strong-default")}
           >
-            <Icon name="Image" size={20} />
+            <Icon name="Image" size={20} className="text-neutral-normal-default" />
           </button>
           <button
             type="submit"

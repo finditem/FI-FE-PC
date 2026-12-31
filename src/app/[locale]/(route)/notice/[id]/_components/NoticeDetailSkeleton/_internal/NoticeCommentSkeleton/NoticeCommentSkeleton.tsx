@@ -67,7 +67,7 @@ const NoticeCommentSkeleton = () => {
         </div>
         <div className="mt-7 flex justify-end gap-3.5">
           <div className={cn(ACTION_BUTTON_STYLE, "w-12 bg-fill-neutral-strong-default")}>
-            <Icon name="Image" size={20} />
+            <Icon name="Image" size={20} className="text-neutral-normal-default" />
           </div>
           <div
             className={cn(
