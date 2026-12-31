@@ -737,9 +737,17 @@
     "legend": "언어 선택",
     "changeButton": "변경하기"
   },
+  "MyPageAccount": {
+    "title": "계정 설정",
+    "description": "비밀번호를 변경하거나 회원탈퇴, 로그아웃을 할 수 있어요.",
+    "changePassword": "비밀번호 변경",
+    "deleteAccount": "회원탈퇴",
+    "logout": "로그아웃"
+  },
   "MyPageChangePassword": {
     "metaTitle": "비밀번호 변경 | 찾길 마이페이지",
     "metaDescription": "찾길 계정의 비밀번호를 안전하게 변경해 보세요.",
+    "back": "이전으로",
     "title": "비밀번호 변경",
     "currentPasswordLabel": "현재 비밀번호",
     "currentPasswordPlaceholder": "현재 비밀번호를 입력해 주세요.",
@@ -1105,9 +1113,9 @@
     "myReports": "내 신고 내역",
     "myInquiries": "내 문의 내역",
     "faq": "자주 묻는 질문",
-    "accountManagement": "계정 설정",
+    "accountManagement": "설정",
     "languageSettings": "언어 설정",
-    "accountSettings": "계정 설정",
+    "accountSettings": "계정 관리",
     "logout": "로그아웃",
     "servicePolicy": "서비스 정책",
     "notice": "공지사항",

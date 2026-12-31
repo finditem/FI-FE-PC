@@ -136,6 +136,8 @@
   "MypageFaq": "mypage-faq",
   "MypageLanguageSettings": "mypage-language-settings",
   "MypageAccountSettings": "mypage-account-settings",
+  "MypageChangePassword": "mypage-change-password",
+  "MypageDeleteAccount": "mypage-delete-account",
   "MypageLogout": "mypage-logout",
   "MypageNotice": "mypage-notice",
   "MypageServiceIntro": "mypage-service-intro",
