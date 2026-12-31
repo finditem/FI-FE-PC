@@ -21,7 +21,7 @@ FI-FE `origin/develop`의 `sign-up`을 기준으로 PC 디자인에 맞춰 화�
 - [x] `_hooks`: `useSignUpFlow`, `useRoutingGard`, `useSignUpInputConfig`를 가져오고, `useSignUpBtnClick`은 API 없이 버튼 상태만 남긴다.
 - [x] `_components/SignUpItem`, `_components/SignUpField`: 제목, 입력칸 5개(높이 100px, 간격 20px), 다음 버튼
 - [x] `_components/TermsAgreement`: 이전으로, 제목, 안내 문구, 전체 동의, 약관 5개, 가입 완료 버튼
-- [x] `_components/TermsModal`과 `_constants/TERM_CONTENTS`: 약관 전문 모달(제목, 닫기, 스크롤 본문, 동의 버튼)
+- [x] `_components/TermsModal`과 `src/constants/TERM_CONTENTS`: 약관 전문 모달(제목, 닫기, 스크롤 본문, 동의 버튼)
 - [x] `_components/SignUpContainer`: 단계(`step`)와 약관 상세(`term`) 쿼리로 화면을 전환한다.
 
 ### 번역

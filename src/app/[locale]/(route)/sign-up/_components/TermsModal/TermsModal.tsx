@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import { ARTICLE_HEADING_PATTERN, TERM_CONTENTS } from "../../_constants/TERM_CONTENTS";
 import { SIGN_UP_SUBMIT_BUTTON_STYLE } from "../../_constants/SIGN_UP_BUTTON_STYLE";
 import { Button, Icon } from "@/components";
+import { ARTICLE_HEADING_PATTERN, TERM_CONTENTS } from "@/constants/TERM_CONTENTS";
 import { cn } from "@/utils";
 
 interface TermsModalProps {

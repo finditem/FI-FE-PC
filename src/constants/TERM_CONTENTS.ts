@@ -1,5 +1,6 @@
 /* eslint-disable i18n/no-korean-literal -- 약관 전문은 한국어 원문만 있어 번역 키로 옮기지 않는다. FI-FE와 같은 내용이다. */
 
+/** 약관 전문. 회원가입 약관 모달과 약관 화면(`/terms/{약관}`)이 함께 쓴다. */
 export const TERM_CONTENTS: Record<string, { termHeader: string; title: string; content: string }> =
   {
     privacyPolicyAgreed: {
