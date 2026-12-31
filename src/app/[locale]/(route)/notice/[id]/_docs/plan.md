@@ -25,7 +25,7 @@ Figma 공지사항 상세의 `List`(22006:72298)와 `Comment Composer`(22006:710
 - [x] `_components/NoticeDetailSkeleton`: 댓글 자리 스켈레톤
 - [x] 네임스페이스 정하기: `NoticeCommentInput`. ko, en에 함께 추가
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
-- [ ] Figma 시안과 빌드 결과의 위치, 크기, 색 비교
+- [x] Figma 시안과 빌드 결과의 위치, 크기, 색 비교
 
 ## 후속 작업 (별도 PR)
 
