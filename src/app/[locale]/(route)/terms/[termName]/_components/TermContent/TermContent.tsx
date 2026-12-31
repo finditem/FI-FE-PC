@@ -20,7 +20,10 @@ const LEVEL_STYLE = ["", "pl-[21px]", "pl-[42px]"];
  * ```
  */
 const TermContent = ({ content }: { content: string }) => (
-  <div lang="ko" className="w-[720px] break-words text-body2-regular text-layout-body-default">
+  <div
+    lang="ko"
+    className="w-full max-w-[720px] break-words text-body2-regular text-layout-body-default"
+  >
     {parseTermLines(content).map(({ text, level, marker, isAfterItem }, index) => (
       <p
         key={index}
