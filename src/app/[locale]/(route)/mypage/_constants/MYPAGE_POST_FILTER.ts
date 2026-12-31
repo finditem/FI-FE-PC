@@ -29,8 +29,8 @@ export const MYPAGE_POST_FILTER_CHIPS = ["postType", "category", "sort", "findSt
 export const MYPAGE_POST_FILTER_SECTIONS = [
   { key: "postType" },
   { key: "category", optionsClassName: "w-[350px]" },
-  { key: "findStatus" },
   { key: "sort" },
+  { key: "findStatus" },
 ] as const;
 
 /** 필터를 고르지 않았거나 초기화했을 때의 값입니다. */
