@@ -1,4 +1,5 @@
 import { cn } from "@/utils";
+import NoticeCommentSkeleton from "./_internal/NoticeCommentSkeleton/NoticeCommentSkeleton";
 
 const BLOCK = "bg-labelsVibrant-quaternary skeleton-animation";
 const TEXT_LINES = ["w-[343px]", "w-[343px]", "w-[343px]", "w-[286px]"];
@@ -15,7 +16,6 @@ const COUNT_BLOCKS = ["w-4 rounded-full", "w-8 rounded", "w-4 rounded-full", "w-
  * ```
  */
 const NoticeDetailSkeleton = () => (
-  // TODO(지권): 댓글을 붙일 때 시안의 댓글 스켈레톤도 이 아래에 그린다.
   <div aria-hidden={true} className="mx-auto w-[1140px] px-5 py-[70px]">
     <div className={cn(BLOCK, "h-[21px] w-[39px] rounded-full")} />
     <div className={cn(BLOCK, "mt-3 h-6 w-[343px] rounded")} />
@@ -33,6 +33,7 @@ const NoticeDetailSkeleton = () => (
         <div key={index} className={cn(BLOCK, "h-4", size)} />
       ))}
     </div>
+    <NoticeCommentSkeleton />
   </div>
 );
 
