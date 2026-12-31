@@ -4,7 +4,11 @@ import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { SIGN_UP_SUBMIT_BUTTON_STYLE } from "../../_constants/SIGN_UP_BUTTON_STYLE";
 import { Button, Icon } from "@/components";
-import { ARTICLE_HEADING_PATTERN, TERM_CONTENTS } from "@/constants/TERM_CONTENTS";
+import {
+  ARTICLE_HEADING_PATTERN,
+  TERM_CONTENTS,
+  TERM_ITEM_PATTERN,
+} from "@/constants/TERM_CONTENTS";
 import { cn } from "@/utils";
 
 interface TermsModalProps {
@@ -96,8 +100,8 @@ const TermsModal = ({ termName, onAgree, onClose }: TermsModalProps) => {
                     "text-body2-semibold text-layout-header-default"
                 )}
               >
-                {/* 줄 앞의 탭은 약관 화면에서만 쓰는 번호 항목 표시라 지운다. */}
-                {line.replace(/^\t+/, "")}
+                {/* 번호 항목 표시는 약관 화면에서만 쓰므로 지운다. */}
+                {line.replace(TERM_ITEM_PATTERN, "")}
               </p>
             ))}
           </div>
