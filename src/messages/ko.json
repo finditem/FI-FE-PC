@@ -1548,5 +1548,11 @@
     "submitHint": "만남 평가와 도움 항목을 골라야 후기를 남길 수 있어요.",
     "cancel": "취소",
     "submit": "후기 남기기"
+  },
+  "ReviewCompleteModal": {
+    "title": "우리 동네에서\n따뜻한 마음을 전한 이웃",
+    "description": "소중한 후기, 잘 전달됐어요.",
+    "confirm": "확인",
+    "viewSentReview": "보낸 후기 보기"
   }
 }

@@ -19,6 +19,9 @@ Figma `FNC-040_후기_작성_선택_PC`(21631:188111)와 빈 상태 `FNC-040_후
 
 ## 다음 작업
 
-- [ ] 후기 남기기 완료 팝업(21713:189151)과 채팅방 메뉴 '후기 남기기'에서 이 화면으로 이동
+- [x] 후기 남기기 완료 팝업(21713:189151): `ReviewWriteForm/_internal/ReviewCompleteModal`, 하트 그림은 Figma 그림을 WebP로 바꿔 `public/review/review-thanks.webp`에 둔다
+- [x] 완료 팝업의 '확인'은 이전 화면, '보낸 후기 보기'는 `/mypage/reviews?tab=sent`로 이동
+- [x] 번역: `ReviewCompleteModal` 네임스페이스를 ko, en 동시 추가
+- [ ] 채팅방 메뉴 '후기 남기기'에서 이 화면으로 이동 (`design/chat-report`의 `roomId` prop 위에서 진행)
 - [ ] 후기 도착 화면(21713:189556, 21801:72303)과 로딩(21801:183877)
 - [ ] 후기 등록 API, 채팅방 API, 내 정보 API 연결

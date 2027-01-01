@@ -1548,5 +1548,11 @@
     "submitHint": "Choose how the meetup felt and the help you got to leave a review.",
     "cancel": "Cancel",
     "submit": "Leave a review"
+  },
+  "ReviewCompleteModal": {
+    "title": "A neighbor who shared\nwarmth in our town",
+    "description": "Your review has been delivered.",
+    "confirm": "OK",
+    "viewSentReview": "View sent reviews"
   }
 }
