@@ -85,3 +85,12 @@ Figma `FNC-029_게시글_상세조회_PC`의 `Comments Section`을 기준으로 
 - [ ] 즐겨찾기 API와 로그인 상태 연동(`useToggleFavorite`의 mock 요청 교체)
 - [ ] 로그인 상태를 옮긴 뒤 로그인한 사용자는 모달 없이 채팅방으로 이동
 - [ ] 등록 시각을 "6일 전" 같은 경과 시간 표기로 변경
+
+## 삭제되거나 상태가 바뀐 게시글 (mock)
+
+Figma `FNC-029_게시글_상세조회_게시글삭제 및 상태변경_PC`를 기준으로 한다. 즐겨찾기, 댓글 좋아요, 댓글·답글 등록을 했을 때 게시글이 그새 삭제되었거나 상태가 바뀌었으면 경고 토스트를 띄운다.
+
+- [x] `MOCK_LIST_DETAIL_VIEWER.isPostUnavailable` mock 상태 추가
+- [x] `useToggleFavorite`, `useSubmitComment`에서 경고 토스트를 띄우고 요청하지 않기
+- [x] 네임스페이스 `ListDetail` 문구 ko/en 추가
+- [ ] 댓글 좋아요를 연결할 때 같은 경고 토스트 띄우기
