@@ -523,6 +523,9 @@
     "next": "다음 사진",
     "goTo": "{index}번째 사진 보기"
   },
+  "ListDetail": {
+    "postUnavailable": "상태가 변경되었거나 삭제된 게시글이에요"
+  },
   "PostCommentInput": {
     "placeholder": "댓글을 작성해 보세요",
     "inputAriaLabel": "댓글 입력",
