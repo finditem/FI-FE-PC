@@ -521,7 +521,10 @@
     "imageAlt": "Post photo {index} of {total}",
     "previous": "Previous photo",
     "next": "Next photo",
-    "goTo": "View photo {index}"
+    "goTo": "View photo {index}",
+    "openViewer": "View photo in full screen",
+    "viewerLabel": "Full screen post photos",
+    "closeViewer": "Close full screen photos"
   },
   "PostCommentInput": {
     "placeholder": "Write a comment",
