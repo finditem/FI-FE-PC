@@ -4,9 +4,9 @@ import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Icon } from "@/components/common";
 import { useModalLockAndEsc } from "@/hooks";
 import { cn } from "@/utils";
+import Icon from "../../Icon/Icon";
 
 // Figma 시안의 닫기·이전·다음 아이콘은 모두 흰색 70% 불투명도다.
 const ICON_BUTTON_STYLE = "text-white/70 flex-center";
@@ -16,7 +16,7 @@ const NAV_BUTTONS = [
   { direction: 1, label: "next", icon: "ChevronRight" },
 ] as const;
 
-interface PostImageViewerProps {
+interface ImageViewerModalProps {
   /** 보여 줄 사진 주소 */
   imageUrls: readonly string[];
   /** 지금 보여 주는 사진 순서 */
@@ -28,20 +28,20 @@ interface PostImageViewerProps {
 }
 
 /**
- * 게시글 사진을 화면 전체에 크게 보여 주는 뷰어입니다. Figma `FNC-029_게시글_상세조회_이미지 선택_PC`를 따릅니다.
+ * 사진을 화면 전체에 크게 보여 주는 뷰어입니다. Figma `FNC-029_게시글_상세조회_이미지 선택_PC`를 따르고, 게시글 상세 캐러셀과 채팅 사진에서 함께 씁니다.
  *
  * @remarks
  * - 화면 전체를 어두운 바탕(`bg-dimOpaque`)으로 덮고, 위 100px 줄 오른쪽에 닫기 버튼, 그 아래 680px 칸에 사진을 잘리지 않게 맞춰 보여 줍니다.
  * - 사진이 두 장 이상이면 사진 칸 가운데 640px 너비 양 끝에 이전·다음 버튼을, 사진 칸 40px 아래에 점을 둡니다. 캐러셀처럼 끝에서 처음으로 돌아갑니다.
  * - 열려 있는 동안 페이지 스크롤을 막고, Esc로 닫고 좌우 방향키로 사진을 바꿉니다.
- * - 순서는 부모가 관리합니다. 캐러셀과 같은 상태를 넘기면 뷰어에서 바꾼 사진이 닫은 뒤에도 캐러셀에 그대로 남습니다.
+ * - 열림 여부와 순서는 부모가 관리하고, 열려 있을 때만 그립니다. 캐러셀과 같은 상태를 넘기면 뷰어에서 바꾼 사진이 닫은 뒤에도 캐러셀에 그대로 남습니다.
  *
  * @author suhyeon
  *
  * @example
  * ```tsx
  * {isViewerOpen && (
- *   <PostImageViewer
+ *   <ImageViewerModal
  *     imageUrls={imageUrls}
  *     currentIndex={currentIndex}
  *     onIndexChange={setCurrentIndex}
@@ -50,13 +50,13 @@ interface PostImageViewerProps {
  * )}
  * ```
  */
-const PostImageViewer = ({
+const ImageViewerModal = ({
   imageUrls,
   currentIndex,
   onIndexChange,
   onClose,
-}: PostImageViewerProps) => {
-  const t = useTranslations("PostImageCarousel");
+}: ImageViewerModalProps) => {
+  const t = useTranslations("ImageViewerModal");
   const hasMultiple = imageUrls.length > 1;
 
   const move = (direction: -1 | 1) =>
@@ -79,13 +79,13 @@ const PostImageViewer = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={t("viewerLabel")}
+      aria-label={t("label")}
       className="fixed inset-0 z-50 flex flex-col bg-dimOpaque"
     >
       <div className="relative h-[100px] shrink-0">
         <button
           type="button"
-          aria-label={t("closeViewer")}
+          aria-label={t("close")}
           onClick={onClose}
           autoFocus
           className={cn(ICON_BUTTON_STYLE, "absolute right-10 top-[38px] size-6")}
@@ -145,4 +145,4 @@ const PostImageViewer = ({
   );
 };
 
-export default PostImageViewer;
+export default ImageViewerModal;

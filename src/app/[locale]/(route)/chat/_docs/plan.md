@@ -124,7 +124,7 @@ Figma `FNC-036_채팅_사진 전송 (전송)_PC`(21242:216117, 21242:216492), `(
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [x] 시안 대조 수정: 사진 옆 시각과 '전송실패'를 사진에서 8px 띄우고, 다시 보내기 아이콘을 Figma `arrow-rotate-left-02` SVG(`ArrowRotateLeft`)로, 로딩 아이콘을 회색 `LoadingGray`로 바꾼다
-- [ ] 사진을 누르면 크게 보는 창(FI-FE `ImageViewerModal`), 다시 보내기 연결 (후속 작업)
+- [ ] 다시 보내기 연결 (후속 작업)
 
 ## 채팅방 더보기 메뉴와 나가기 (PC)
 
@@ -152,3 +152,13 @@ Figma `FNC-039_채팅_찾음완료_PC` 두 장(21534:160411, 21606:65587)을 기
 - [x] `npm run test`, `npm run build` 통과
 - [x] 시안 대조 수정: 메뉴 아이콘 색을 Figma에 맞춘다. `check-broken`은 #009e53에서 #00b76e로, `logout`은 #ff4242에서 #ff383c로 바꾼다. 두 아이콘은 이 메뉴에서만 쓴다
 - [ ] 찾기 완료 API 연결, 후기 남기기에서 후기 작성 화면(FNC-040)으로 이동 (후속 작업)
+
+## 사진 크게 보기 (PC)
+
+Figma 채팅 섹션에는 뷰어 시안이 없어 상세페이지 섹션의 `FNC-029_게시글_상세조회_이미지 선택_PC`(20053:34313)를 따른다. 게시글 상세의 `PostImageViewer`를 공통 `src/components/common/Modal/ImageViewerModal`로 옮겨 함께 쓴다.
+
+- [x] `PostImageViewer`를 공통 `ImageViewerModal`로 옮기고, 게시글 상세 캐러셀이 공통 컴포넌트를 쓰게 바꾸기
+- [x] `ChatMessageList/_internal/ChatImageGroup`: 보낸 사진을 누르면 그 사진부터 뷰어를 연다. 보내는 중이거나 실패한 사진은 누를 수 없다
+- [x] 번역: 뷰어 키를 `ImageViewerModal` 네임스페이스로 옮기고, 사진 버튼 이름 `ChatImageGroup.open`을 ko, en 동시 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
