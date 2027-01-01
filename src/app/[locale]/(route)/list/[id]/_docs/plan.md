@@ -93,3 +93,4 @@ Figma `FNC-029_게시글_상세조회_PC`의 `Comments Section`을 기준으로 
 - [x] 캐러셀 사진을 누르면 지금 사진부터 뷰어로 열고, 뷰어에서 바꾼 사진을 캐러셀에도 남기기
 - [x] Esc로 닫고 좌우 방향키로 사진 바꾸기, 열려 있는 동안 페이지 스크롤 막기
 - [x] 번역: `PostImageCarousel` 네임스페이스에 뷰어 키를 ko, en 동시 추가
+- [x] 채팅 사진에서도 쓰도록 `PostImageViewer`를 공통 `src/components/common/Modal/ImageViewerModal`로 옮기기

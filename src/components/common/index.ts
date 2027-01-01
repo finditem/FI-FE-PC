@@ -20,6 +20,7 @@ export { default as ConfirmModal } from "./Modal/ConfirmModal";
 export { default as ContentShareModal } from "./Modal/ContentShareModal/ContentShareModal";
 export { default as ReportModal } from "./Modal/ReportModal/ReportModal";
 export { default as ManualModal } from "./Modal/ManualModal/ManualModal";
+export { default as ImageViewerModal } from "./Modal/ImageViewerModal/ImageViewerModal";
 export { default as FilterModal } from "./Modal/FilterModal/FilterModal";
 export { default as FilterRegionSearch } from "./Modal/FilterModal/FilterRegionSearch/FilterRegionSearch";
 export { default as FilterOptionGroup } from "./Modal/FilterModal/FilterOptionGroup/FilterOptionGroup";

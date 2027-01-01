@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Icon } from "@/components/common";
+import { Icon, ImageViewerModal } from "@/components/common";
 import { cn } from "@/utils";
-import PostImageViewer from "./_internal/PostImageViewer/PostImageViewer";
 
 const NAV_BUTTON_STYLE =
   "absolute top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-lg bg-flatGray-800/50 text-white";
@@ -22,7 +21,7 @@ const NAV_BUTTONS = [
  * - 크기는 Figma대로 525x541px이고, 사진은 칸을 채우도록 잘라 보여 줍니다.
  * - 사진이 두 장 이상일 때만 이전·다음 버튼과 아래쪽 점을 보여 줍니다. 버튼은 끝에서 처음으로 돌아갑니다.
  * - 점을 누르면 그 사진으로 바로 이동합니다.
- * - 사진을 누르면 지금 사진부터 `PostImageViewer`로 화면 전체에 크게 보여 줍니다. 뷰어에서 바꾼 사진은 닫은 뒤 캐러셀에도 남습니다.
+ * - 사진을 누르면 지금 사진부터 공통 `ImageViewerModal`로 화면 전체에 크게 보여 줍니다. 뷰어에서 바꾼 사진은 닫은 뒤 캐러셀에도 남습니다.
  *
  * @param imageUrls - 보여 줄 사진 주소. 첫 장이 처음 보입니다.
  *
@@ -101,7 +100,7 @@ const PostImageCarousel = ({ imageUrls }: { imageUrls: readonly string[] }) => {
       )}
 
       {isViewerOpen && (
-        <PostImageViewer
+        <ImageViewerModal
           imageUrls={imageUrls}
           currentIndex={currentIndex}
           onIndexChange={setCurrentIndex}

@@ -1,6 +1,9 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Icon } from "@/components";
+import { Icon, ImageViewerModal } from "@/components";
 import { cn } from "@/utils";
 import type { ChatMessage } from "../../../../_types/ChatMessage";
 
@@ -20,6 +23,7 @@ const getRowSizes = (count: number) => {
  * - 360px 너비 안에 사진을 8px 간격으로 줄마다 나눠 담고, 모서리는 16px입니다. 줄 높이는 114px이고, 한 장이면 237px로 크게 그립니다.
  * - Figma는 5장만 그렸습니다. 4장은 2장씩 두 줄, 3장 이하는 한 줄로 그립니다.
  * - 올라가는 중(`SENDING`)이면 사진을 흐리게 하고 아래에 로딩 아이콘을 둡니다. 실패(`FAILED`)면 흐린 사진 가운데에 다시 보내기 버튼을 둡니다.
+ * - 보낸 사진을 누르면 공통 `ImageViewerModal`로 그 사진부터 크게 보여 줍니다. 올라가는 중이거나 실패한 사진은 누를 수 없습니다.
  * - 다시 보내기 아이콘은 Figma `arrow-rotate-left-02`를 내려받은 `ArrowRotateLeft`이고, 로딩 아이콘은 Figma와 같은 회색인 `LoadingGray`입니다.
  *
  * @param message - 사진 메시지 값
@@ -35,6 +39,7 @@ const ChatImageGroup = ({ message }: { message: ChatMessage }) => {
   const t = useTranslations("ChatImageGroup");
   const imageUrls = message.imageUrls ?? [];
   const isPending = message.status !== undefined;
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   let start = 0;
   const rows = getRowSizes(imageUrls.length).map((size) => {
     const row = imageUrls
@@ -50,8 +55,12 @@ const ChatImageGroup = ({ message }: { message: ChatMessage }) => {
         {rows.map((row) => (
           <div key={row[0].index} className="flex gap-2">
             {row.map(({ src, index }) => (
-              <div
+              <button
                 key={index}
+                type="button"
+                disabled={isPending}
+                aria-label={t("open", { index: index + 1 })}
+                onClick={() => setViewerIndex(index)}
                 className={cn(
                   "relative flex-1 overflow-hidden rounded-2xl bg-flatGray-50",
                   imageUrls.length === 1 ? "h-[237px]" : "h-[114px]"
@@ -64,7 +73,7 @@ const ChatImageGroup = ({ message }: { message: ChatMessage }) => {
                   sizes="180px"
                   className={cn("object-cover", isPending && "opacity-50")}
                 />
-              </div>
+              </button>
             ))}
           </div>
         ))}
@@ -84,6 +93,14 @@ const ChatImageGroup = ({ message }: { message: ChatMessage }) => {
           <Icon name="LoadingGray" size={24} className="animate-spin" />
           <span className="sr-only">{t("sending")}</span>
         </span>
+      )}
+      {viewerIndex !== null && (
+        <ImageViewerModal
+          imageUrls={imageUrls}
+          currentIndex={viewerIndex}
+          onIndexChange={setViewerIndex}
+          onClose={() => setViewerIndex(null)}
+        />
       )}
     </div>
   );

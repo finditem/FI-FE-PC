@@ -508,9 +508,15 @@
     "previous": "Previous photo",
     "next": "Next photo",
     "goTo": "View photo {index}",
-    "openViewer": "View photo in full screen",
-    "viewerLabel": "Full screen post photos",
-    "closeViewer": "Close full screen photos"
+    "openViewer": "View photo in full screen"
+  },
+  "ImageViewerModal": {
+    "label": "Full screen photos",
+    "close": "Close full screen photos",
+    "imageAlt": "Photo {index} of {total}",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "goTo": "View photo {index}"
   },
   "PostCommentInput": {
     "placeholder": "Write a comment",
@@ -813,6 +819,7 @@
   },
   "ChatImageGroup": {
     "imageAlt": "Photo {index}",
+    "open": "View photo {index} in full screen",
     "retry": "Resend photos",
     "sending": "Sending photos"
   },

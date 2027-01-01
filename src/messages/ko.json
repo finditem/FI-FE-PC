@@ -508,9 +508,15 @@
     "previous": "이전 사진",
     "next": "다음 사진",
     "goTo": "{index}번째 사진 보기",
-    "openViewer": "사진 크게 보기",
-    "viewerLabel": "게시글 사진 크게 보기",
-    "closeViewer": "사진 크게 보기 닫기"
+    "openViewer": "사진 크게 보기"
+  },
+  "ImageViewerModal": {
+    "label": "사진 크게 보기",
+    "close": "사진 크게 보기 닫기",
+    "imageAlt": "사진 {index}/{total}",
+    "previous": "이전 사진",
+    "next": "다음 사진",
+    "goTo": "{index}번째 사진 보기"
   },
   "PostCommentInput": {
     "placeholder": "댓글을 작성해 보세요",
@@ -813,6 +819,7 @@
   },
   "ChatImageGroup": {
     "imageAlt": "{index}번째 사진",
+    "open": "{index}번째 사진 크게 보기",
     "retry": "사진 다시 보내기",
     "sending": "사진을 보내는 중"
   },
