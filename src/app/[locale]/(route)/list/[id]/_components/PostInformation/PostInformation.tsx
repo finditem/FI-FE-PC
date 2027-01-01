@@ -22,7 +22,7 @@ const formatCount = (count: number) =>
  * - 너비는 560px이고, 위에서부터 칩과 버튼, 제목, 작성자, 본문, 등록 시각과 조회·즐겨찾기 수, 장소·날짜 칸을 둡니다.
  * - 첫 칩은 찾는 중이면 분실·발견을, 찾았음 상태면 되찾음을 보여 줍니다. 내 게시글 메뉴에서 상태를 바꾸면 칩도 함께 바뀝니다.
  * - 버튼 위 467px 안에서만 세로로 스크롤되고, 아래 끝은 흰색으로 흐려 다음 내용이 있음을 보여 줍니다.
- * - 맨 아래에 채팅하러 가기 버튼을 고정해 둡니다. 누르면 로그인 안내 모달이 열립니다.
+ * - 맨 아래에 채팅하러 가기 버튼을 고정해 둡니다. 로그인하지 않았으면 로그인 안내 모달을 열고, 로그인했으면 채팅 목록이나 이 게시글의 채팅방으로 이동합니다.
  *
  * @param post - 보여 줄 게시글
  *
@@ -125,7 +125,7 @@ const PostInformation = ({ post }: { post: ListDetailPost }) => {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[52px] bg-gradient-to-b from-white/0 to-white opacity-90" />
       </div>
 
-      <PostChatButton />
+      <PostChatButton postId={post.postId} />
     </div>
   );
 };
