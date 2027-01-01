@@ -90,6 +90,11 @@
     "imageAlt": "Comment photo {number}",
     "deleteAriaLabel": "Remove photo"
   },
+  "CommentImagePreviewList": {
+    "listAriaLabel": "Attached photos",
+    "imageAlt": "Attached photo {number}",
+    "deleteAriaLabel": "Remove attached photo {number}"
+  },
   "ViewMoreComment": {
     "moreComments": "View {count, plural, one {# more comment} other {# more comments}}"
   },

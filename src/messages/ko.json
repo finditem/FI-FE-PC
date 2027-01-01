@@ -90,6 +90,11 @@
     "imageAlt": "댓글 이미지 {number}",
     "deleteAriaLabel": "댓글 이미지 삭제"
   },
+  "CommentImagePreviewList": {
+    "listAriaLabel": "첨부한 이미지 목록",
+    "imageAlt": "첨부한 이미지 {number}",
+    "deleteAriaLabel": "첨부한 이미지 {number} 삭제"
+  },
   "ViewMoreComment": {
     "moreComments": "댓글 {count}개 더 보기"
   },
