@@ -1523,5 +1523,30 @@
     "cancelReply": "Cancel",
     "attachAriaLabel": "Attach image",
     "submitReply": "Post reply"
+  },
+  "ReviewWritePage": {
+    "title": "finditem! Review",
+    "greeting": "Hi {myNickname}, how was your meetup with {opponentNickname}?",
+    "feelingsAriaLabel": "Select how the meetup made you feel",
+    "feelings": {
+      "touched": "Touched",
+      "grateful": "Grateful",
+      "heartFlutter": "Heart flutter"
+    },
+    "helpQuestion": "What kind of help did you get?",
+    "helpLimit": "You can choose up to 3.",
+    "helpItems": {
+      "kind": "They were kind and warm.",
+      "trustworthy": "I felt I could trust and talk with them.",
+      "quickResponse": "They responded quickly, which really helped.",
+      "safeKeeping": "They kept my item safe.",
+      "helpfulInfo": "They shared info that helped me find my item."
+    },
+    "reviewLabel": "Leave a review.",
+    "reviewOptional": "(Optional)",
+    "reviewPlaceholder": "Tell us what you're grateful for.",
+    "submitHint": "Choose how the meetup felt and the help you got to leave a review.",
+    "cancel": "Cancel",
+    "submit": "Leave a review"
   }
 }
