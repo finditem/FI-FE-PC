@@ -152,3 +152,16 @@ Figma `FNC-039_채팅_찾음완료_PC` 두 장(21534:160411, 21606:65587)을 기
 - [x] `npm run test`, `npm run build` 통과
 - [x] 시안 대조 수정: 메뉴 아이콘 색을 Figma에 맞춘다. `check-broken`은 #009e53에서 #00b76e로, `logout`은 #ff4242에서 #ff383c로 바꾼다. 두 아이콘은 이 메뉴에서만 쓴다
 - [ ] 찾기 완료 API 연결, 후기 남기기에서 후기 작성 화면(FNC-040)으로 이동 (후속 작업)
+
+## 게시글 줄 되찾음 칩 (PC)
+
+Figma `FNC-036_채팅_입력_찾았음_PC`(21242:211684)를 기준으로 한다. 게시글이 찾았음 상태면 게시글 줄의 분실/발견 칩 뒤에 회색 '되찾음' 칩을 붙인다.
+
+- [x] `_types/ChatRoom`: 게시글 상태(`postInfo.postStatus`)를 더한다
+- [x] mock: 3번 채팅방 게시글을 찾았음 상태로 둔다
+- [x] `_components/ChatRoomHeader`: '되찾음' 칩(높이 18px, `bg-toast`, 흰 글자, 좌우 4px)
+- [x] 네임스페이스 정하기: `ChatRoomHeader.recovered`
+- [x] `src/messages/ko.json`, `en.json`에 키를 동시에 추가
+- [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
+- [x] `npm run test`, `npm run build` 통과
+- [ ] 채팅방 API를 옮길 때 게시글 상태를 응답 값으로 바꾸고, 찾기 완료 후 칩을 바로 붙인다 (후속 작업)

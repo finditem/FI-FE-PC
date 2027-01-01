@@ -1313,6 +1313,7 @@
   },
   "ChatRoomHeader": {
     "withdrawnUser": "탈퇴한 회원",
+    "recovered": "되찾음",
     "postType": {
       "LOST": "분실",
       "FOUND": "발견"
