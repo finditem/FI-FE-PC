@@ -14,13 +14,13 @@ import { useRouter } from "@/i18n/navigation";
  * - 버튼을 누르면 버튼 오른쪽 끝에 맞춰 바로 아래에 공통 `KebabMenu`를 엽니다. 다시 누르거나 바깥을 누르거나 Esc를 누르면 닫힙니다.
  * - 상대 게시글이면 Figma `FNC-036_채팅_신고하기_PC`처럼 글자만 있는 small(행 52px, 글자 16px) 메뉴를,
  *   내 게시글이면 `FNC-039_채팅_찾음완료_PC`처럼 아이콘이 있는 medium(행 57px, 글자 18px) 메뉴에 '분실물 찾기 완료'를 더해 엽니다.
- * - '분실물 찾기 완료'를 누르면 후기를 남길지 묻는 모달을 열고, 메뉴에서 그 항목을 뺍니다. 모달의 48px 그림은 공통 `ConfirmModal` 아이콘(20px 원형)과 달라 제목 위에 직접 그립니다.
+ * - '분실물 찾기 완료'를 누르면 후기를 남길지 묻는 모달을 열고, 메뉴에서 그 항목을 뺍니다. 모달의 '후기 남기기'를 누르면 후기 작성 화면(`/write/review/[roomId]`)으로 옮깁니다. 모달의 48px 그림은 공통 `ConfirmModal` 아이콘(20px 원형)과 달라 제목 위에 직접 그립니다.
  * - '차단, 신고하기'를 누르면 공통 `ReportModal`을 채팅방 신고(`CHAT`)로 엽니다. 신고가 접수되면 모달이 '신고가 접수되었어요' 토스트를 띄웁니다.
  * - '채팅방 나가기'는 `ConfirmModal`로 한 번 더 묻고, 나가기를 누르면 채팅방을 닫고 채팅 목록만 남깁니다.
  * - '채팅방 나가기' 글자색은 Figma `Accents/Red`(#ff383c)입니다. 공통 `danger`(#ff4242)와 달라 값을 그대로 씁니다.
  * - 더보기 버튼 아이콘은 Figma `icon/alert-circle`(24px)을 내려받은 `AlertCircle`입니다.
  *
- * @param roomId - 신고할 채팅방 ID
+ * @param roomId - 신고하거나 후기를 남길 채팅방 ID
  * @param canMarkFound - 내 게시글이라 찾기 완료로 바꿀 수 있는지 여부 (default: false)
  *
  * @author suhyeon
@@ -73,7 +73,7 @@ const ChatRoomMenu = ({
 
   const goToReview = () => {
     closeReviewPrompt();
-    // TODO(수현): 후기 작성 화면(FNC-040)을 옮길 때 그 화면으로 이동한다.
+    router.push(`/write/review/${roomId}`);
   };
 
   const menuItems: KebabMenuItem[] = isOwnPostMenu

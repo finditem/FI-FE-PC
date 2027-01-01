@@ -152,4 +152,5 @@ Figma `FNC-039_채팅_찾음완료_PC` 두 장(21534:160411, 21606:65587)을 기
 - [x] `npm run lint:i18n-literal`, `npm run check:i18n-keys` 통과 확인
 - [x] `npm run test`, `npm run build` 통과
 - [x] 시안 대조 수정: 메뉴 아이콘 색을 Figma에 맞춘다. `check-broken`은 #009e53에서 #00b76e로, `logout`은 #ff4242에서 #ff383c로 바꾼다. 두 아이콘은 이 메뉴에서만 쓴다
-- [ ] 찾기 완료 API 연결, 후기 남기기에서 후기 작성 화면(FNC-040)으로 이동 (후속 작업)
+- [x] 후기 모달의 '후기 남기기'에서 후기 작성 화면(FNC-040, `/write/review/[roomId]`)으로 이동
+- [ ] 찾기 완료 API 연결 (후속 작업)
