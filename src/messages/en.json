@@ -516,6 +516,10 @@
   "ListDetailLayout": {
     "title": "Post details"
   },
+  "ListDetailSkeleton": {
+    "loadingAriaLabel": "Loading post",
+    "loadError": "Couldn't load the post"
+  },
   "PostImageCarousel": {
     "label": "Post photos",
     "imageAlt": "Post photo {index} of {total}",
