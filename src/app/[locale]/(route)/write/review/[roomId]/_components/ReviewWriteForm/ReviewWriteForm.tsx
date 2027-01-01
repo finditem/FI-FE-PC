@@ -8,6 +8,7 @@ import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/utils";
 import type { ReviewFeelingValue } from "../../_types/ReviewFeelingValue";
 import type { ReviewHelpItemValue } from "../../_types/ReviewHelpItemValue";
+import ReviewCompleteModal from "./_internal/ReviewCompleteModal/ReviewCompleteModal";
 import ReviewFeelingSelect from "./_internal/ReviewFeelingSelect/ReviewFeelingSelect";
 import ReviewHelpChecklist from "./_internal/ReviewHelpChecklist/ReviewHelpChecklist";
 
@@ -32,6 +33,7 @@ interface ReviewWriteFormProps {
  * - 840px 너비에 제목, 만남 평가, 받은 도움, 후기 입력칸을 64px 간격으로 두고, 화면 아래에 100px 높이의 줄을 붙여 둡니다.
  * - 만남 평가(1개)와 받은 도움(1개 이상)을 골라야 '후기 남기기'가 켜지고, 후기 글은 비워도 됩니다. 꺼진 버튼은 Figma대로 회색입니다.
  * - 취소를 누르면 이전 화면으로 돌아갑니다.
+ * - '후기 남기기'를 누르면 완료 팝업을 띄웁니다. 팝업의 '확인'은 이전 화면으로, '보낸 후기 보기'는 마이페이지 보낸 후기 탭으로 옮깁니다.
  *
  * @author suhyeon
  *
@@ -46,11 +48,22 @@ const ReviewWriteForm = ({ myNickname, opponentNickname }: ReviewWriteFormProps)
   const [feeling, setFeeling] = useState<ReviewFeelingValue | null>(null);
   const [helpItems, setHelpItems] = useState<ReviewHelpItemValue[]>([]);
   const [content, setContent] = useState("");
+  const [isCompleteOpen, setIsCompleteOpen] = useState(false);
 
   const canSubmit = feeling !== null && helpItems.length > 0;
 
-  // TODO(수현): 후기 등록 API(FI-FE `usePostReview`)를 옮길 때 감정, 도움 항목, 후기 글을 보내고 성공하면 완료 팝업을 연다.
-  const submitReview = () => {};
+  // TODO(수현): 후기 등록 API(FI-FE `usePostReview`)를 옮길 때 감정, 도움 항목, 후기 글을 보내고 성공 응답 뒤에 완료 팝업을 연다.
+  const submitReview = () => setIsCompleteOpen(true);
+
+  const confirmComplete = () => {
+    setIsCompleteOpen(false);
+    router.back();
+  };
+
+  const viewSentReview = () => {
+    setIsCompleteOpen(false);
+    router.push("/mypage/reviews?tab=sent");
+  };
 
   return (
     <>
@@ -126,6 +139,12 @@ const ReviewWriteForm = ({ myNickname, opponentNickname }: ReviewWriteFormProps)
           </div>
         </div>
       </div>
+
+      <ReviewCompleteModal
+        isOpen={isCompleteOpen}
+        onConfirm={confirmComplete}
+        onViewSentReview={viewSentReview}
+      />
     </>
   );
 };
